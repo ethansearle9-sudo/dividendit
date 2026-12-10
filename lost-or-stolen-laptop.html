@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost or Stolen Work Laptop: What to Do | Dividend IT</title>
+  <meta name="description" content="A lost or stolen work laptop can be a hardware bill or a reportable data breach. What to do in the first hour, and the controls that keep company data off the device." />
+  <link rel="canonical" href="https://dividendit.com/lost-or-stolen-laptop" />
+  <meta property="og:title" content="Lost or stolen work laptop: what it means for your business" />
+  <meta property="og:description" content="A lost or stolen work laptop can be a hardware bill or a reportable data breach. What to do in the first hour, and the controls that keep company data off the device." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/lost-or-stolen-laptop" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lost or stolen work laptop: a hardware bill, or a data breach?", "description": "A lost or stolen work laptop can be a hardware bill or a reportable data breach. What to do in the first hour, and the controls that keep company data off the device.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/lost-or-stolen-laptop", "url": "https://dividendit.com/lost-or-stolen-laptop", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Managing cyber risk", "item": "https://dividendit.com/cyber-risk-management"}, {"@type": "ListItem", "position": 4, "name": "Lost or stolen laptop", "item": "https://dividendit.com/lost-or-stolen-laptop"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should I do if a work laptop is stolen?", "acceptedAnswer": {"@type": "Answer", "text": "Report it to IT straight away so it can be locked and wiped remotely, reset the user&rsquo;s passwords and sign them out everywhere, check whether any unencrypted personal data was on it, record the incident and report the theft to the police."}}, {"@type": "Question", "name": "Is a stolen encrypted laptop a data breach?", "acceptedAnswer": {"@type": "Answer", "text": "If the laptop was fully encrypted and the key or password was not compromised, the risk to individuals is usually low and it is often not reportable. It should still be recorded in your breach log, with the reasoning."}}, {"@type": "Question", "name": "Can a lost laptop be wiped remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if it was enrolled in a central device management system before it was lost. The wipe happens the next time the laptop connects to the internet."}}, {"@type": "Question", "name": "How do I stop staff saving files on their laptops?", "acceptedAnswer": {"@type": "Answer", "text": "Redirect the desktop and documents folders to company cloud storage, so files saved there are automatically stored, synced and backed up centrally. Staff keep working the same way, but nothing important lives only on the device."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span><a href="/cyber-risk-management">Managing cyber risk</a><span>/</span>Lost or stolen laptop</div>
+  <div class="label">Cyber risk management</div>
+  <h1>Lost or stolen work laptop: <em>a hardware bill, or a data breach?</em></h1>
+  <p class="ar-sub">Laptops get left in taxis and lifted from cars every day. Whether that costs you the price of a new laptop or turns into a reportable data breach depends almost entirely on decisions made months before: encryption, where files are saved, and whether the device can be wiped remotely.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>7 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#answer">The short answer</a></li><li><a href="#first-hour">What to do in the first hour</a></li><li><a href="#controls">Four controls that turn a breach into a hardware bill</a></li><li><a href="#leavers">The same controls protect you when people leave</a></li><li><a href="#value">Why this matters more than the laptop</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="answer"><div class="wrap"><div class="narrow">
+<h2>The short answer</h2>
+
+<p><strong>If a work laptop is lost or stolen, report it at once so it can be locked and wiped remotely, and reset the user&rsquo;s passwords.</strong> If it was encrypted, centrally managed and kept files in company cloud storage, you have lost some hardware. If not, you may have a data breach to report within 72 hours.</p>
+
+</div></div></section>
+<section class="ar-sec" id="first-hour"><div class="wrap"><div class="narrow">
+<h2>What to do in the first hour</h2>
+
+<ol>
+<li><strong>Report it.</strong> The user tells IT immediately, not after the weekend. Make it clear there is no blame for reporting quickly.</li>
+<li><strong>Lock and wipe it remotely.</strong> A centrally managed laptop can be locked and erased the next time it connects to the internet.</li>
+<li><strong>Reset passwords and sign-ins.</strong> Sign the user out of email and cloud services everywhere, and reset their password from another device.</li>
+<li><strong>Work out what was on it.</strong> Was it encrypted? Were there files saved only on the laptop? Did it hold customer or staff personal data?</li>
+<li><strong>Record it.</strong> Every lost device goes in your breach record, even if you decide it is not reportable.</li>
+<li><strong>Report a theft to the police,</strong> and if unencrypted personal data was on it, take advice on notifying the regulator. See <a href="/data-breach-notification">data breach notification</a>.</li>
+</ol>
+
+</div></div></section>
+<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">Would a straight answer on your own setup help?</p><p>Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.</p>
+  <a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'mid-article'})">Book a 20-minute call</a>
+</div></div></aside>
+<section class="ar-sec" id="controls"><div class="wrap"><div class="narrow">
+<h2>Four controls that turn a breach into a hardware bill</h2>
+
+<h3>1. Encryption on every laptop</h3>
+<p>Encryption scrambles everything on the disk, so without the user&rsquo;s sign-in it is unreadable. It is built into Windows and macOS and costs nothing extra. The question is whether it is switched on for every device, and whether someone can prove it.</p>
+<h3>2. Company files in the cloud, not on the laptop</h3>
+<p>Staff save to the desktop and documents folder because it is easy. Folder redirection quietly moves those folders into secure company cloud storage, so files are synced, backed up and controlled centrally. If the laptop disappears, nothing is lost and the files can be cut off from it.</p>
+<h3>3. Central management and automatic security policy</h3>
+<p>Every laptop is enrolled in a management system from the day it arrives. Security settings, protection software and updates are applied automatically, and it can be located, locked or wiped remotely. A new laptop comes out of the box and secures itself as soon as the user signs in.</p>
+<h3>4. Two-step sign-in</h3>
+<p>Even if someone gets past the laptop, they still cannot get into email or company systems without the user&rsquo;s second factor. See <a href="/iam">identity and access management</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="leavers"><div class="wrap"><div class="narrow">
+<h2>The same controls protect you when people leave</h2>
+
+<p>The controls that protect a lost laptop also protect the business when an employee leaves. If company data lives in company cloud storage and the laptop is centrally managed, cutting off access on someone&rsquo;s last day takes minutes and nothing walks out of the door on a personal device.</p>
+
+</div></div></section>
+<section class="ar-sec" id="value"><div class="wrap"><div class="narrow">
+<h2>Why this matters more than the laptop</h2>
+
+<p>A replacement laptop costs around a thousand. A reportable breach costs legal advice, notifying customers, time with the regulator and, in businesses that are trusted with sensitive information, customer confidence. The controls that make the difference are mostly already in the software you pay for; they just need to be switched on and checked.</p>
+<p>These controls are part of step four, protection, in our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>. See also <a href="/endpoint-security">endpoint security</a>, and try the <a href="/cyber-risk-calculator">cyber risk calculator</a> to see what a breach would cost your business.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>What should I do if a work laptop is stolen?</h3></summary><div class="a"><p>Report it to IT straight away so it can be locked and wiped remotely, reset the user&rsquo;s passwords and sign them out everywhere, check whether any unencrypted personal data was on it, record the incident and report the theft to the police.</p></div></details>
+<details><summary><h3>Is a stolen encrypted laptop a data breach?</h3></summary><div class="a"><p>If the laptop was fully encrypted and the key or password was not compromised, the risk to individuals is usually low and it is often not reportable. It should still be recorded in your breach log, with the reasoning.</p></div></details>
+<details><summary><h3>Can a lost laptop be wiped remotely?</h3></summary><div class="a"><p>Yes, if it was enrolled in a central device management system before it was lost. The wipe happens the next time the laptop connects to the internet.</p></div></details>
+<details><summary><h3>How do I stop staff saving files on their laptops?</h3></summary><div class="a"><p>Redirect the desktop and documents folders to company cloud storage, so files saved there are automatically stored, synced and backed up centrally. Staff keep working the same way, but nothing important lives only on the device.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification" target="_blank" rel="noopener">Data Protection Commission (Ireland), Breach Notification</a></li><li><a href="https://ico.org.uk/for-organisations/report-a-breach/" target="_blank" rel="noopener">Information Commissioner&rsquo;s Office (UK), Report a breach</a></li><li><a href="https://www.ncsc.gov.uk/collection/small-business-guide" target="_blank" rel="noopener">NCSC (UK), Small Business Guide</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/cyber-risk-management"><span class="rk">Pillar guide</span><span class="rt">A Business Owner&#x27;s Guide to Managing Cyber Risk</span><span class="rd">Assess, measure, recover, protect, detect and govern, in plain English.</span></a><a class="rc" href="/data-breach-notification"><span class="rk">Guide</span><span class="rt">Data Breach Notification</span><span class="rd">The regulator, your customers and the press: who to tell, when and what to say.</span></a><a class="rc" href="/endpoint-security"><span class="rk">Cyber security service</span><span class="rt">Endpoint Security</span><span class="rd">Every laptop and server protected, patched and watched.</span></a><a class="rc" href="/iam"><span class="rk">Cyber security service</span><span class="rt">Identity and Access Management</span><span class="rd">Make sure a stolen password is never enough to get in.</span></a><a class="rc" href="/cyber-risk-calculator"><span class="rk">Tool</span><span class="rt">Cyber Risk Calculator</span><span class="rd">What an attack would cost you, how likely it is, and what it does to business value.</span></a><a class="rc" href="/signs-your-business-has-been-hacked"><span class="rk">Incident guide</span><span class="rt">How to Tell If Your Business Has Been Hacked</span><span class="rd">Twelve warning signs and a 15-minute check you can run today.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Would a lost laptop be a breach for you?</h2>
+  <p>A 20-minute call to check whether your laptops are encrypted, managed and keeping company data where it belongs.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/endpoint-security">See endpoint security</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-11-09">9 November 2026</time> &middot; Updated <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

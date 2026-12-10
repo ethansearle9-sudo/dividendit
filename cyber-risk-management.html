@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Managing Cyber Risk: A Business Owner&#x27;s Guide | Dividend IT</title>
+  <meta name="description" content="Cyber risk management for business owners: assess and measure your exposure, make sure you can recover, protect what matters and plan for the day it goes wrong." />
+  <link rel="canonical" href="https://dividendit.com/cyber-risk-management" />
+  <meta property="og:title" content="A business owner&#x27;s guide to managing cyber risk" />
+  <meta property="og:description" content="Cyber risk management for business owners: assess and measure your exposure, make sure you can recover, protect what matters and plan for the day it goes wrong." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/cyber-risk-management" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A business owner&rsquo;s guide to managing cyber risk", "description": "Cyber risk management for business owners: assess and measure your exposure, make sure you can recover, protect what matters and plan for the day it goes wrong.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/cyber-risk-management", "url": "https://dividendit.com/cyber-risk-management", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Managing cyber risk", "item": "https://dividendit.com/cyber-risk-management"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is cyber risk management?", "acceptedAnswer": {"@type": "Answer", "text": "Cyber risk management is the ongoing process of identifying what a cyber attack would cost your business, reducing the chance of it happening, and making sure you can recover and keep customer trust when it does. For a smaller business it comes down to six steps: assess, measure, make sure you can recover, protect, detect and respond, and govern."}}, {"@type": "Question", "name": "Who is responsible for cyber risk in a small business?", "acceptedAnswer": {"@type": "Answer", "text": "The directors. Day-to-day work can be done by an internal IT person or an outsourced partner, but accountability for how the business manages risk stays with the board. One named director should own it and receive a short monthly report."}}, {"@type": "Question", "name": "What should a small business do first about cyber security?", "acceptedAnswer": {"@type": "Answer", "text": "Make sure you can recover. Backups that cannot be deleted, tested by actually restoring from them, limit how bad any attack can get. Then turn on two-step sign-in everywhere and add a phone call-back check before any change of bank details is paid."}}, {"@type": "Question", "name": "How much should a business spend on cyber security?", "acceptedAnswer": {"@type": "Answer", "text": "Work it out from the risk rather than a percentage of revenue. Estimate what your most likely incidents would cost and how likely they are, then compare that with the cost of the controls that prevent them. For most smaller businesses, properly managed security costs a small fraction of a single serious incident."}}, {"@type": "Question", "name": "Is cyber risk mainly a financial risk or a reputational one?", "acceptedAnswer": {"@type": "Answer", "text": "Both, but owners tend to underestimate the reputational side. The direct costs of an incident are often survivable and partly insurable. The loss of customer trust, especially in businesses that hold money or sensitive information, can last far longer and shows up in the value of the business."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span>Managing cyber risk</div>
+  <div class="label">Cyber risk management</div>
+  <h1>A business owner&rsquo;s guide to <em>managing cyber risk</em></h1>
+  <p class="ar-sub">Cyber risk is a business risk, like a key customer leaving or a fire in the warehouse. It belongs on the owner&rsquo;s desk, not just the IT person&rsquo;s. This guide sets out a six-step way to manage it, written for the person whose money, reputation and business value are on the line.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>18 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#short-answer">Managing cyber risk in one paragraph</a></li><li><a href="#money">What a cyber incident would actually cost you</a></li><li><a href="#assess">Step 1: Assess your cyber risk</a></li><li><a href="#measure">Step 2: Measure it every month</a></li><li><a href="#recover">Step 3: Make sure you can recover (start here)</a></li><li><a href="#protect">Step 4: Protect the business</a></li><li><a href="#detect">Step 5: Detect and respond, around the clock</a></li><li><a href="#govern">Step 6: Govern it like any other business risk</a></li><li><a href="#when-it-happens">When it happens: the regulator, the press and your customers</a></li><li><a href="#value">What good cyber risk management is worth</a></li><li><a href="#start">Where to start this month</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="short-answer"><div class="wrap"><div class="narrow">
+<h2>Managing cyber risk in one paragraph</h2>
+
+<p><strong>Managing cyber risk means knowing what an attack would cost your business, cutting the odds of it happening, and making sure that when it does happen you can recover quickly and keep the trust of your customers.</strong> In practice it comes down to six steps, in this order:</p>
+<ol>
+<li><strong>Assess.</strong> Work out what you would lose, and how likely it is. Our <a href="/cyber-risk-calculator">cyber risk calculator</a> gives you a first number in five minutes.</li>
+<li><strong>Measure.</strong> Track a handful of simple numbers every month, so you know whether risk is going up or down.</li>
+<li><strong>Make sure you can recover.</strong> Start with <a href="/immutable-backups">backups that cannot be deleted, tested by actually restoring from them</a>. This caps the worst case whatever else fails.</li>
+<li><strong>Protect.</strong> Put the controls in place that stop the common attacks: two-step sign-in, protected email, modern device protection, patching, training and tight access.</li>
+<li><strong>Detect and respond.</strong> Have people watching around the clock, with tools that act in seconds.</li>
+<li><strong>Govern.</strong> Give the risk an owner, write down the rules, and have a plan for the day it goes wrong, including what you will say to the regulator, your customers and the press.</li>
+</ol>
+<p>The rest of this guide takes each step in turn, in plain English, with the questions to ask whoever runs your IT.</p>
+
+</div></div></section>
+<section class="ar-sec" id="money"><div class="wrap"><div class="narrow">
+<h2>What a cyber incident would actually cost you</h2>
+
+<p>Most owners have never put a number on it, so cyber security gets treated as an IT cost to be kept down. Once you see the number, it becomes a business decision like any other.</p>
+<p>The UK Government&rsquo;s 2025/2026 survey found that <strong>43% of businesses identified a cyber breach or attack in the previous year, rising to 65% of medium-sized businesses</strong>. Most of those were phishing emails that were caught or did little harm. The ones that do harm cost money in five places:</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Where the money goes</th><th>What it looks like</th></tr>
+<tr><td>Payment fraud</td><td>A genuine supplier payment sent to a criminal&rsquo;s account. Often the largest single loss, and rarely recovered in full.</td></tr>
+<tr><td>Downtime</td><td>Staff paid to wait, orders not shipped, invoices not sent. Days, not hours, if the backups fail.</td></tr>
+<tr><td>Recovery</td><td>Specialists, rebuilding systems, legal advice, notifying people.</td></tr>
+<tr><td>Lost customers</td><td>Clients who quietly move to a competitor they trust more.</td></tr>
+<tr><td>Business value</td><td>Lost profit multiplied at exit, plus a discount a buyer applies for the risk.</td></tr>
+</table></div>
+<p>Here is what surprises owners. Leaders who have been through a public breach often say the direct financial hit was survivable. What took far longer to repair was the damage to the brand and to customer trust. In businesses built on trust, such as financial services, professional advice and healthcare, that is the cost that matters most, and it is the one no insurance policy pays back.</p>
+<div class="note"><p><strong>Put your own number on it.</strong> The <a href="/cyber-risk-calculator">cyber risk calculator</a> estimates the cost of your most likely incidents, the chance of each, and the effect on what your business is worth. For the research behind the five costs, see <a href="/true-cost">the true cost of a cyber attack</a>.</p></div>
+
+</div></div></section>
+<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">Would a straight answer on your own setup help?</p><p>Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.</p>
+  <a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'mid-article'})">Book a 20-minute call</a>
+</div></div></aside>
+<section class="ar-sec" id="assess"><div class="wrap"><div class="narrow">
+<h2>Step 1: Assess your cyber risk</h2>
+
+<p>A risk assessment answers three questions in business terms, not technical ones.</p>
+<h3>What would hurt most?</h3>
+<p>Start with the business, not the technology. List the things you could not trade without for a week: the money flows (who can pay, who can change bank details), the systems that take orders and send invoices, the customer data you are trusted with, and the people whose mailbox would give a criminal the most leverage, usually the owner and the finance team.</p>
+<h3>How would it happen?</h3>
+<p>In smaller businesses almost every serious incident starts in one of four ways: a stolen password, a convincing email, an unpatched weakness, or a mistake by someone with too much access. Ask which of those your business is most exposed to today.</p>
+<h3>What is it worth to fix?</h3>
+<p>Rate each risk by what it would cost and how likely it is, then fix the biggest first. That is the whole discipline. You do not need a hundred-page report; you need a short list in priority order with a cost against each line.</p>
+<p>The calculator gives you a first view. A proper <a href="/cyber-risk-assessment">cyber security risk assessment</a> checks the answers rather than taking them on trust, and turns them into a 90-day plan.</p>
+
+</div></div></section>
+<section class="ar-sec" id="measure"><div class="wrap"><div class="narrow">
+<h2>Step 2: Measure it every month</h2>
+
+<p>What gets measured gets managed. Most owners receive no cyber reporting at all, or a dashboard full of numbers that mean nothing to them. These eight numbers are enough, and anyone running your IT should be able to give them to you monthly.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>The number</th><th>What good looks like</th><th>Why it matters</th></tr>
+<tr><td>Date of the last successful test restore</td><td>Within the last 90 days</td><td>Proves you can recover, rather than hoping</td></tr>
+<tr><td>Accounts without two-step sign-in</td><td>Zero</td><td>Stolen passwords are the most common way in</td></tr>
+<tr><td>Devices with security updates more than 14 days late</td><td>Under 5%</td><td>Old weaknesses are what attackers scan for</td></tr>
+<tr><td>Devices without active protection</td><td>Zero</td><td>One unprotected laptop is a door left open</td></tr>
+<tr><td>People with admin rights</td><td>A handful, named</td><td>Limits the damage any one stolen account can do</td></tr>
+<tr><td>Staff who clicked the last simulated phishing email</td><td>Falling, and under 5%</td><td>Shows whether training is working</td></tr>
+<tr><td>Email domain protection (DMARC)</td><td>Set to reject fakes</td><td>Stops criminals emailing your customers as you</td></tr>
+<tr><td>Serious alerts, and time to deal with them</td><td>Minutes, around the clock</td><td>An attacker caught in the first hour costs far less</td></tr>
+</table></div>
+<p>If the answer to any of these is &ldquo;we don&rsquo;t know&rdquo;, that is your first finding.</p>
+
+</div></div></section>
+<section class="ar-sec" id="recover"><div class="wrap"><div class="narrow">
+<h2>Step 3: Make sure you can recover (start here)</h2>
+
+<p>If you do one thing after reading this guide, make it this. Every other control reduces the chance of an attack. Good backups are the only control that limits how bad it gets once an attack has succeeded. They turn a ransomware attack from a crisis that can close a business into a few days of disruption.</p>
+<p>The catch is that criminals know this. In a Sophos study, <strong>94% of organisations hit by ransomware said the attackers tried to compromise their backups, and 57% of those attempts succeeded</strong>. Where the backups were compromised, the median recovery cost was <strong>eight times higher</strong>.</p>
+<p>So &ldquo;we have backups&rdquo; is not the answer. You need three things:</p>
+<ul>
+<li><strong>Immutable backups.</strong> Copies that cannot be changed or deleted for a set period, by anyone, including someone using your own administrator&rsquo;s password.</li>
+<li><strong>Automated test restores.</strong> The backup system regularly restores files and whole systems on its own and proves they work, with a report you can see.</li>
+<li><strong>Recovery targets you have agreed.</strong> How much work you can afford to lose, and how long you can be down, decided by the business and written down.</li>
+</ul>
+<p>Read more in <a href="/immutable-backups">immutable backups and test restores, explained for owners</a>, and see our <a href="/backup-dr">backup and disaster recovery service</a>.</p>
+<div class="pull">Everyone sells you the promise that nothing will go wrong. Something always will. What protects the business is how fast you can get back to work.</div>
+
+</div></div></section>
+<section class="ar-sec" id="protect"><div class="wrap"><div class="narrow">
+<h2>Step 4: Protect the business</h2>
+
+<p>Protection is where most of the technology sits, and where most of the jargon lives. Here is what each piece does, in plain terms, and the question to ask about it.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Control</th><th>What it does for you</th><th>The question to ask</th></tr>
+<tr><td><a href="/iam">Identity and access management</a></td><td>Makes sure only the right people get in. Two-step sign-in on every account, and people only see what their job needs (least privileged access).</td><td>&ldquo;Is there any account, including mine, that can sign in with just a password?&rdquo;</td></tr>
+<tr><td><a href="/endpoint-security">Endpoint security and EDR</a></td><td>Protection on every laptop and server that spots suspicious behaviour, not just known viruses, and can isolate a device in seconds.</td><td>&ldquo;If a laptop was infected at 2am on Saturday, who would know, and what would happen?&rdquo;</td></tr>
+<tr><td>Patching</td><td>Applies security updates to every device and application on a schedule, with proof.</td><td>&ldquo;What percentage of our devices are fully up to date today?&rdquo;</td></tr>
+<tr><td>Email security</td><td>Filters fake senders and dangerous links before they reach staff, and warns on outside email.</td><td>&ldquo;What happens to an email that pretends to be from me?&rdquo;</td></tr>
+<tr><td>Email domain protection (DMARC)</td><td>Stops criminals sending email that appears to come from your own domain, to your customers and suppliers. A specialist DMARC service monitors and enforces it.</td><td>&ldquo;Is our DMARC policy set to reject, and who checks the reports?&rdquo;</td></tr>
+<tr><td>Staff training</td><td>Short, regular training and simulated phishing tests, plus an easy way to report something odd without embarrassment.</td><td>&ldquo;What was our click rate on the last test, and is it falling?&rdquo;</td></tr>
+<tr><td><a href="/network-security">Network security</a></td><td>Firewalls, secure Wi-Fi and filtering that block known bad websites and keep guests off the business network.</td><td>&ldquo;Is our guest Wi-Fi separate from the systems that run the business?&rdquo;</td></tr>
+<tr><td>Automated security policy</td><td>Every new laptop gets the same security settings and software automatically the moment it is switched on, so nothing depends on someone remembering.</td><td>&ldquo;If we gave a new starter a laptop tomorrow, how would we know it was secure?&rdquo;</td></tr>
+<tr><td>Company data in the cloud, not on PCs</td><td>Desktop and document folders redirect to secure company cloud storage, so nothing important lives only on one laptop.</td><td>&ldquo;If a laptop was stolen tonight, what would we lose?&rdquo;</td></tr>
+<tr><td>Encryption</td><td>Scrambles the data on every device and in storage, so a lost laptop or a stolen disk is unreadable.</td><td>&ldquo;Is every laptop encrypted, and can you prove it?&rdquo;</td></tr>
+</table></div>
+<p>The last three are what turn a lost or stolen laptop from a reportable data breach into a replacement-hardware bill. See <a href="/lost-or-stolen-laptop">what to do when a work laptop is lost or stolen</a>.</p>
+<p>None of this needs fifty products. It needs a small number of well-chosen ones, set up properly and checked every month. For the fuller picture, see our <a href="/outsourced-cyber">owner&rsquo;s guide to cyber security for small business</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="detect"><div class="wrap"><div class="narrow">
+<h2>Step 5: Detect and respond, around the clock</h2>
+
+<p>Attacks rarely happen at 10am on a Tuesday when everyone is at their desk. They happen overnight, at weekends and over bank holidays, because that is when nobody is watching.</p>
+<p>Two pieces of technology do the watching:</p>
+<ul>
+<li><strong>SIEM</strong> (security information and event management) collects the warning signs from every device, mailbox and system into one place, so a pattern that looks harmless in one place and suspicious across three gets spotted.</li>
+<li><strong>SOAR</strong> (security orchestration, automation and response) takes the first actions automatically, in seconds: locking a compromised account, isolating an infected laptop, blocking a malicious sender.</li>
+</ul>
+<p>The technology is only half of it. Someone has to look at the alert and decide what it means, at 3am on a Sunday. That is the part a smaller business cannot sensibly staff itself, and the main reason to use a partner. See <a href="/detection-response">detection and response</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="govern"><div class="wrap"><div class="narrow">
+<h2>Step 6: Govern it like any other business risk</h2>
+
+<p>Governance sounds like paperwork. It is really just answering four questions and writing the answers down.</p>
+<h3>Who owns the risk?</h3>
+<p>One named director, not &ldquo;IT&rdquo;. Only 31% of UK businesses have a board member or trustee responsible for cyber security. Directors stay accountable whoever does the work, and under the EU&rsquo;s NIS2 rules management can be held personally responsible in sectors that are in scope.</p>
+<h3>What are the rules?</h3>
+<p>A short set of policies people actually follow: who can approve payments, how bank detail changes are checked, who gets admin access, what happens when someone leaves, how suppliers with access to your systems are vetted.</p>
+<h3>What happens on the bad day?</h3>
+<p>Three related plans, each with a different job:</p>
+<ul>
+<li>An <a href="/cyber-incident-response-plan">incident response plan</a> deals with the attack itself: who leads, who to call, how to contain it.</li>
+<li>A disaster recovery plan gets the systems and data back. See <a href="/backup-dr">backup and disaster recovery</a>.</li>
+<li>A business continuity plan keeps you trading while that happens: how orders are taken and staff are paid with the systems down.</li>
+</ul>
+<p>Only a quarter of UK businesses have a formal incident response plan. Among small businesses, the share with a continuity plan that covers cyber fell from 53% to 44% in a year.</p>
+<h3>How do you prove it?</h3>
+<p>Insurers, auditors, large customers and buyers all now ask. A monthly report and a yearly review give you the evidence. See <a href="/governance-cyber">cyber security governance</a> and <a href="/cyber-insurance">what insurers ask for</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="when-it-happens"><div class="wrap"><div class="narrow">
+<h2>When it happens: the regulator, the press and your customers</h2>
+
+<p>How you handle the first 72 hours decides most of the reputational damage. Businesses rarely lose customers because they were attacked. They lose them because they went quiet, said too little too late, or were found to have played it down.</p>
+<ul>
+<li><strong>The regulator.</strong> If personal data is involved and there is a risk to people, the Data Protection Commission in Ireland or the ICO in the UK must normally be told within 72 hours of you becoming aware.</li>
+<li><strong>Your customers.</strong> If the risk to them is high, they must be told without undue delay. Tell them what happened, what it means for them, what to do, and what you are doing about it.</li>
+<li><strong>The press and your community.</strong> Have one spokesperson and a short holding statement ready before anyone calls. Brief staff, because they will be asked.</li>
+<li><strong>Your insurer, bank and the police.</strong> Often the first calls, especially where money has moved.</li>
+</ul>
+<p>The detail, with a holding statement you can adapt, is in <a href="/data-breach-notification">data breach notification: the regulator, your customers and the press</a>. If you think something is wrong right now, go to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="value"><div class="wrap"><div class="narrow">
+<h2>What good cyber risk management is worth</h2>
+
+<p>Owners usually see cyber security as the cost of staying safe. It is also one of the few areas of technology that shows up directly in what the business is worth.</p>
+<ul>
+<li><strong>It protects earnings.</strong> One diverted payment or a week offline can wipe out a quarter&rsquo;s profit.</li>
+<li><strong>It protects the multiple.</strong> A business is valued on a multiple of its profit. Buyers now examine cyber security in due diligence, and a recent breach or weak controls is a reason to lower the offer, hold back part of the price or walk away. Clean, evidenced controls remove that reason.</li>
+<li><strong>It protects the brand.</strong> Trust takes years to build and one badly handled incident to lose. That is goodwill, and goodwill is on the balance sheet when you sell.</li>
+<li><strong>It keeps doors open.</strong> Insurers, banks and larger customers increasingly ask for evidence before they will cover you, lend to you or buy from you.</li>
+</ul>
+<p>Our <a href="/value-calculator">exit value calculator</a> shows what a change in profit or risk does to the value of your business. It is the same discipline we apply to <a href="/guide">every technology decision</a>: what it costs, and what it does to the value of the business.</p>
+
+</div></div></section>
+<section class="ar-sec" id="start"><div class="wrap"><div class="narrow">
+<h2>Where to start this month</h2>
+
+<p>If this all feels like a lot, start with five things. Most businesses can do all of them within 30 days.</p>
+<ol>
+<li><strong>Run the <a href="/cyber-risk-calculator">calculator</a></strong> and share the number with your fellow directors.</li>
+<li><strong>Ask when the backups were last test-restored,</strong> and whether they can be deleted by someone with an admin password.</li>
+<li><strong>Turn on two-step sign-in for every account,</strong> starting with yours and the finance team&rsquo;s.</li>
+<li><strong>Introduce a call-back rule</strong> for any change of bank details, using a number you already hold, never one from the email.</li>
+<li><strong>Write a one-page incident plan:</strong> who decides, who to call, and where the phone numbers are kept if email is down.</li>
+</ol>
+<p>Then ask for the eight monthly numbers above. If nobody can give them to you, that tells you as much as any assessment.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>What is cyber risk management?</h3></summary><div class="a"><p>Cyber risk management is the ongoing process of identifying what a cyber attack would cost your business, reducing the chance of it happening, and making sure you can recover and keep customer trust when it does. For a smaller business it comes down to six steps: assess, measure, make sure you can recover, protect, detect and respond, and govern.</p></div></details>
+<details><summary><h3>Who is responsible for cyber risk in a small business?</h3></summary><div class="a"><p>The directors. Day-to-day work can be done by an internal IT person or an outsourced partner, but accountability for how the business manages risk stays with the board. One named director should own it and receive a short monthly report.</p></div></details>
+<details><summary><h3>What should a small business do first about cyber security?</h3></summary><div class="a"><p>Make sure you can recover. Backups that cannot be deleted, tested by actually restoring from them, limit how bad any attack can get. Then turn on two-step sign-in everywhere and add a phone call-back check before any change of bank details is paid.</p></div></details>
+<details><summary><h3>How much should a business spend on cyber security?</h3></summary><div class="a"><p>Work it out from the risk rather than a percentage of revenue. Estimate what your most likely incidents would cost and how likely they are, then compare that with the cost of the controls that prevent them. For most smaller businesses, properly managed security costs a small fraction of a single serious incident.</p></div></details>
+<details><summary><h3>Is cyber risk mainly a financial risk or a reputational one?</h3></summary><div class="a"><p>Both, but owners tend to underestimate the reputational side. The direct costs of an incident are often survivable and partly insurable. The loss of customer trust, especially in businesses that hold money or sensitive information, can last far longer and shows up in the value of the business.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026" target="_blank" rel="noopener">UK Government, Cyber Security Breaches Survey 2025/2026</a></li><li><a href="https://www.sophos.com/en-gb/blog/the-impact-of-compromised-backups-on-ransomware-outcomes" target="_blank" rel="noopener">Sophos, The Impact of Compromised Backups on Ransomware Outcomes (2024)</a></li><li><a href="https://www.hiscoxgroup.com/cyber-readiness" target="_blank" rel="noopener">Hiscox Cyber Readiness Report</a></li><li><a href="https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification" target="_blank" rel="noopener">Data Protection Commission (Ireland), Breach Notification</a></li><li><a href="https://ico.org.uk/for-organisations/report-a-breach/" target="_blank" rel="noopener">Information Commissioner&rsquo;s Office (UK), Report a breach</a></li><li><a href="https://www.ncsc.gov.uk/collection/small-business-guide" target="_blank" rel="noopener">NCSC (UK), Small Business Guide</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/cyber-risk-calculator"><span class="rk">Tool</span><span class="rt">Cyber Risk Calculator</span><span class="rd">What an attack would cost you, how likely it is, and what it does to business value.</span></a><a class="rc" href="/immutable-backups"><span class="rk">Guide</span><span class="rt">Immutable Backups and Test Restores</span><span class="rd">Why attackers go after backups first, and how to make sure yours survive.</span></a><a class="rc" href="/cyber-incident-response-plan"><span class="rk">Guide</span><span class="rt">Cyber Incident Response Plan</span><span class="rd">Who leads, who to call, and what to do in the first hours of an attack.</span></a><a class="rc" href="/data-breach-notification"><span class="rk">Guide</span><span class="rt">Data Breach Notification</span><span class="rd">The regulator, your customers and the press: who to tell, when and what to say.</span></a><a class="rc" href="/lost-or-stolen-laptop"><span class="rk">Guide</span><span class="rt">Lost or Stolen Work Laptop</span><span class="rd">What to do in the first hour, and how to make it a hardware bill, not a breach.</span></a><a class="rc" href="/outsourced-cyber"><span class="rk">Pillar guide</span><span class="rt">Cyber Security for Small Business: The Owner&#x27;s Guide</span><span class="rd">What actually goes wrong, the controls that matter, and when to outsource.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Want a straight read on your cyber risk?</h2>
+  <p>Twenty minutes, no jargon, no obligation. You will leave knowing where the business is exposed, what it could cost, and what to fix first.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/cyber-risk-calculator">Run the cyber risk calculator</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

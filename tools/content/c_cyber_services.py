@@ -312,7 +312,7 @@ svc('backup-dr', 'Backup and Disaster Recovery',
     problem_h="An untested backup is a hope, not a plan.",
     problem=[
         "Almost every business has a backup of some kind. Far fewer have ever restored from it. The first real test tends to happen on the worst day, with the business stopped and everyone watching.",
-        "Attackers know this too. In a ransomware attack, one of the first things criminals look for is the backups, so they can delete them before locking everything else. A backup they can reach is a backup you cannot rely on.",
+        "Attackers know this too. In a ransomware attack, one of the first things criminals look for is the backups, so they can delete them before locking everything else. A backup they can reach is a backup you cannot rely on. <a href=\"/immutable-backups\">Immutable backups and test restores, explained for owners</a>.",
         "Recovery is a business question before it is a technical one: <strong>how much data can you afford to lose, and how long can you afford to be down?</strong> The answers decide how backup should be designed."],
     included_h="Recovery you can count on",
     included=[

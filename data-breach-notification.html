@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Breach Notification in Ireland and the UK | Dividend IT</title>
+  <meta name="description" content="What to do about data breach notification in Ireland and the UK: when to tell the DPC or ICO, what to tell customers, how to handle the press, and how to protect your reputation." />
+  <link rel="canonical" href="https://dividendit.com/data-breach-notification" />
+  <meta property="og:title" content="Data breach notification: the regulator, your customers and the press" />
+  <meta property="og:description" content="What to do about data breach notification in Ireland and the UK: when to tell the DPC or ICO, what to tell customers, how to handle the press, and how to protect your reputation." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/data-breach-notification" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Data breach notification: the regulator, your customers and the press", "description": "What to do about data breach notification in Ireland and the UK: when to tell the DPC or ICO, what to tell customers, how to handle the press, and how to protect your reputation.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/data-breach-notification", "url": "https://dividendit.com/data-breach-notification", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Managing cyber risk", "item": "https://dividendit.com/cyber-risk-management"}, {"@type": "ListItem", "position": 4, "name": "Data breach notification", "item": "https://dividendit.com/data-breach-notification"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long do I have to report a data breach in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Where a personal data breach presents a risk to the people affected, the Data Protection Commission must be notified within 72 hours of you becoming aware of it. You can submit what you know and update the notification later."}}, {"@type": "Question", "name": "Do I have to report every data breach to the ICO?", "acceptedAnswer": {"@type": "Answer", "text": "No. You must report a personal data breach to the ICO within 72 hours if it is likely to result in a risk to people&rsquo;s rights and freedoms. You must keep an internal record of every breach, including the reasons for not reporting one."}}, {"@type": "Question", "name": "Do I have to tell customers about a data breach?", "acceptedAnswer": {"@type": "Answer", "text": "You must tell affected individuals without undue delay where the breach is likely to result in a high risk to them. Even where it is not legally required, telling key customers early and honestly usually protects the relationship."}}, {"@type": "Question", "name": "Is a lost laptop a data breach?", "acceptedAnswer": {"@type": "Answer", "text": "It can be. If the laptop held personal data and was not encrypted, it is likely to be a reportable breach. If it was encrypted and the data was also held securely in the cloud, the risk is usually low, but it should still be recorded."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span><a href="/cyber-risk-management">Managing cyber risk</a><span>/</span>Data breach notification</div>
+  <div class="label">Cyber risk management</div>
+  <h1>Data breach notification: <em>the regulator, your customers and the press</em></h1>
+  <p class="ar-sub">Businesses rarely lose customers because they were attacked. They lose them because of how they handled it. Here is who you must tell, by when, and how to say it in a way that protects the trust you have built.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>9 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#answer">The short answer</a></li><li><a href="#regulator">The regulator: what the law expects</a></li><li><a href="#others">The other calls to make</a></li><li><a href="#customers">Telling your customers</a></li><li><a href="#press">The press, social media and your community</a></li><li><a href="#reputation">Why handling it well is worth so much</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="answer"><div class="wrap"><div class="narrow">
+<h2>The short answer</h2>
+
+<p><strong>If a breach involves personal data and poses a risk to people, you must normally tell the data protection regulator within 72 hours of becoming aware of it: the Data Protection Commission (DPC) in Ireland, or the Information Commissioner&rsquo;s Office (ICO) in the UK. If the risk to individuals is high, you must also tell them without undue delay.</strong> You must keep an internal record of every breach, even the ones you decide not to report.</p>
+<p>This guide is practical, not legal advice. For anything serious, take advice from a solicitor who handles data protection, and check what your cyber insurance policy requires before you act.</p>
+
+</div></div></section>
+<section class="ar-sec" id="regulator"><div class="wrap"><div class="narrow">
+<h2>The regulator: what the law expects</h2>
+
+<div class="tbl-wrap"><table class="cmp">
+<tr><th></th><th>Ireland</th><th>United Kingdom</th></tr>
+<tr><td>Regulator</td><td>Data Protection Commission</td><td>Information Commissioner&rsquo;s Office</td></tr>
+<tr><td>When to notify</td><td>Where the breach presents a risk to the people affected</td><td>Where the breach is likely to result in a risk to people&rsquo;s rights and freedoms</td></tr>
+<tr><td>Deadline</td><td>Within 72 hours of becoming aware</td><td>Within 72 hours of becoming aware</td></tr>
+<tr><td>Tell the individuals</td><td>If the risk to them is high, without undue delay</td><td>If the risk to them is high, without undue delay</td></tr>
+<tr><td>Record-keeping</td><td>Record every breach, including why you did not report one</td><td>Record every breach, including why you did not report one</td></tr>
+</table></div>
+<p>Three points that catch owners out:</p>
+<ul>
+<li><strong>The clock starts when you become aware,</strong> not when the investigation finishes. You can notify with what you know and update the regulator later.</li>
+<li><strong>A breach is not only a hack.</strong> An email sent to the wrong person, a lost unencrypted laptop or a former employee who kept access can all count.</li>
+<li><strong>If you are in a NIS2 sector,</strong> such as energy, transport, health, digital services, manufacturing of certain products or food distribution, there are extra reporting duties: an early warning to the national authority within 24 hours of a significant incident, a fuller notification within 72 hours and a final report within a month.</li>
+</ul>
+
+</div></div></section>
+<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">Would a straight answer on your own setup help?</p><p>Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.</p>
+  <a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'mid-article'})">Book a 20-minute call</a>
+</div></div></aside>
+<section class="ar-sec" id="others"><div class="wrap"><div class="narrow">
+<h2>The other calls to make</h2>
+
+<ul>
+<li><strong>Your bank,</strong> immediately, if any money has moved. Speed is the biggest factor in getting it back.</li>
+<li><strong>Your cyber insurer,</strong> before you appoint anyone. Many policies require you to use their incident responders and lawyers.</li>
+<li><strong>The police.</strong> In Ireland, your local Garda station, which can involve the Garda National Cyber Crime Bureau. In the UK, Report Fraud, the service that replaced Action Fraud.</li>
+<li><strong>The National Cyber Security Centre,</strong> in Ireland or the UK, which can offer guidance and in some cases direct help.</li>
+<li><strong>Key suppliers and partners,</strong> especially if criminals may use your systems or email to target them next.</li>
+</ul>
+
+</div></div></section>
+<section class="ar-sec" id="customers"><div class="wrap"><div class="narrow">
+<h2>Telling your customers</h2>
+
+<p>This is where reputations are won or lost. Customers forgive a business that was attacked and handled it well. They do not forgive one that was slow, vague or found to have played it down.</p>
+<p>A good customer notice answers four questions, in this order:</p>
+<ol>
+<li><strong>What happened?</strong> In plain words, without jargon or minimising.</li>
+<li><strong>What does it mean for you?</strong> Which of their information was involved, and which was not.</li>
+<li><strong>What should you do?</strong> Specific steps: be wary of emails asking for payment, check bank details by phone, change a password.</li>
+<li><strong>What are we doing about it?</strong> What you have done already and what you will do next, with a named contact.</li>
+</ol>
+<p>Phone your most important customers before they read it anywhere else. A call from the owner does more for trust than any letter.</p>
+
+</div></div></section>
+<section class="ar-sec" id="press"><div class="wrap"><div class="narrow">
+<h2>The press, social media and your community</h2>
+
+<p>Most small business breaches never make the news. Some do, especially in a small town, a tight-knit industry or where customer data is sensitive. Be ready anyway.</p>
+<ul>
+<li><strong>One spokesperson.</strong> Everyone else, including staff, refers questions to them.</li>
+<li><strong>A holding statement ready before anyone calls.</strong> Short, factual and calm.</li>
+<li><strong>Brief your staff</strong> on what has happened and what to say, because customers and friends will ask them.</li>
+<li><strong>Do not speculate</strong> on who did it or how much was taken until you know.</li>
+<li><strong>Keep the regulator, customers and public statements consistent.</strong> Contradictions do more harm than the breach.</li>
+</ul>
+<div class="note"><p><strong>A holding statement you can adapt:</strong> &ldquo;On [date] we identified a cyber security incident affecting some of our systems. We acted immediately to contain it and are working with specialist advisers. We have informed the relevant authorities. Protecting our customers&rsquo; information is our priority, and we are contacting anyone affected directly. We will share more when we can.&rdquo;</p></div>
+
+</div></div></section>
+<section class="ar-sec" id="reputation"><div class="wrap"><div class="narrow">
+<h2>Why handling it well is worth so much</h2>
+
+<p>The direct cost of a breach is often survivable and partly insurable. The loss of trust is neither. Hiscox found that 26% of businesses that suffered an attack faced negative publicity and 29% lost business opportunities or partnerships. In businesses that hold clients&rsquo; money or sensitive information, a badly handled breach can affect revenue for years and shows up in what a buyer will pay.</p>
+<p>The businesses that come through best share three habits: they had a plan, they told people quickly and honestly, and they could show what they had done to stop it happening again.</p>
+<p>Communication is the last part of a <a href="/cyber-incident-response-plan">cyber incident response plan</a>, and part of step six in our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>. To see what lost trust could cost your business, try the <a href="/cyber-risk-calculator">cyber risk calculator</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>How long do I have to report a data breach in Ireland?</h3></summary><div class="a"><p>Where a personal data breach presents a risk to the people affected, the Data Protection Commission must be notified within 72 hours of you becoming aware of it. You can submit what you know and update the notification later.</p></div></details>
+<details><summary><h3>Do I have to report every data breach to the ICO?</h3></summary><div class="a"><p>No. You must report a personal data breach to the ICO within 72 hours if it is likely to result in a risk to people&rsquo;s rights and freedoms. You must keep an internal record of every breach, including the reasons for not reporting one.</p></div></details>
+<details><summary><h3>Do I have to tell customers about a data breach?</h3></summary><div class="a"><p>You must tell affected individuals without undue delay where the breach is likely to result in a high risk to them. Even where it is not legally required, telling key customers early and honestly usually protects the relationship.</p></div></details>
+<details><summary><h3>Is a lost laptop a data breach?</h3></summary><div class="a"><p>It can be. If the laptop held personal data and was not encrypted, it is likely to be a reportable breach. If it was encrypted and the data was also held securely in the cloud, the risk is usually low, but it should still be recorded.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification" target="_blank" rel="noopener">Data Protection Commission (Ireland), Breach Notification</a></li><li><a href="https://ico.org.uk/for-organisations/report-a-breach/" target="_blank" rel="noopener">Information Commissioner&rsquo;s Office (UK), Report a breach</a></li><li><a href="https://eur-lex.europa.eu/eli/dir/2022/2555/oj" target="_blank" rel="noopener">Directive (EU) 2022/2555 (NIS2), Article 23</a></li><li><a href="https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/" target="_blank" rel="noopener">City of London Police, Report Fraud service</a></li><li><a href="https://www.ncsc.gov.ie/" target="_blank" rel="noopener">National Cyber Security Centre (Ireland)</a></li><li><a href="https://www.hiscoxgroup.com/cyber-readiness" target="_blank" rel="noopener">Hiscox Cyber Readiness Report</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/cyber-risk-management"><span class="rk">Pillar guide</span><span class="rt">A Business Owner&#x27;s Guide to Managing Cyber Risk</span><span class="rd">Assess, measure, recover, protect, detect and govern, in plain English.</span></a><a class="rc" href="/cyber-incident-response-plan"><span class="rk">Guide</span><span class="rt">Cyber Incident Response Plan</span><span class="rd">Who leads, who to call, and what to do in the first hours of an attack.</span></a><a class="rc" href="/been-hacked-first-24-hours"><span class="rk">Incident guide</span><span class="rt">Been Hacked? What to Do in the First 24 Hours</span><span class="rd">A calm, hour-by-hour plan for owners who think something is wrong.</span></a><a class="rc" href="/lost-or-stolen-laptop"><span class="rk">Guide</span><span class="rt">Lost or Stolen Work Laptop</span><span class="rd">What to do in the first hour, and how to make it a hardware bill, not a breach.</span></a><a class="rc" href="/governance-cyber"><span class="rk">Cyber security service</span><span class="rt">Cyber Security Governance</span><span class="rd">Policies, supplier risk, board reporting and evidence that stands up.</span></a><a class="rc" href="/cyber-insurance"><span class="rk">Owner guide</span><span class="rt">Cyber Insurance for Small Business</span><span class="rd">What it covers, what it excludes, and what insurers now expect you to have in place.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Want a plan in place before you need it?</h2>
+  <p>A 20-minute call to talk through how your business would handle a breach, and what to put in place now. No jargon, no obligation.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/been-hacked-first-24-hours">Read: been hacked? The first 24 hours</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

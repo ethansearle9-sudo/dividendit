@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Small Business Cyber Incident Response Plan | Dividend IT</title>
+  <meta name="description" content="How to write a cyber incident response plan for a small business: who leads, who to call, how to contain an attack, and how it fits with disaster recovery and business continuity." />
+  <link rel="canonical" href="https://dividendit.com/cyber-incident-response-plan" />
+  <meta property="og:title" content="A cyber incident response plan for small business" />
+  <meta property="og:description" content="How to write a cyber incident response plan for a small business: who leads, who to call, how to contain an attack, and how it fits with disaster recovery and business continuity." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/cyber-incident-response-plan" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A cyber incident response plan for small business", "description": "How to write a cyber incident response plan for a small business: who leads, who to call, how to contain an attack, and how it fits with disaster recovery and business continuity.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/cyber-incident-response-plan", "url": "https://dividendit.com/cyber-incident-response-plan", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Managing cyber risk", "item": "https://dividendit.com/cyber-risk-management"}, {"@type": "ListItem", "position": 4, "name": "Incident response plan", "item": "https://dividendit.com/cyber-incident-response-plan"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a small business need an incident response plan?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It does not need to be long, but it needs to exist before an attack. A one-page plan with named roles, working phone numbers and first-hour steps prevents most of the costly mistakes made under pressure."}}, {"@type": "Question", "name": "What is the difference between an incident response plan and a disaster recovery plan?", "acceptedAnswer": {"@type": "Answer", "text": "An incident response plan deals with the attack itself: who leads, who to call and how to contain it. A disaster recovery plan gets your systems and data back afterwards. A business continuity plan keeps you trading while that happens."}}, {"@type": "Question", "name": "How often should an incident response plan be tested?", "acceptedAnswer": {"@type": "Answer", "text": "At least once a year, through a short exercise where the people named in the plan talk through a realistic scenario. Update the plan after every exercise and every real incident."}}, {"@type": "Question", "name": "Who should I call first after a cyber attack?", "acceptedAnswer": {"@type": "Answer", "text": "If money has moved, your bank, immediately. Otherwise your IT or security partner and your cyber insurer, before you hire anyone else, because many policies require you to use the insurer&rsquo;s own responders."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span><a href="/cyber-risk-management">Managing cyber risk</a><span>/</span>Incident response plan</div>
+  <div class="label">Cyber risk management</div>
+  <h1>A cyber incident response plan <em>for small business</em></h1>
+  <p class="ar-sub">When an attack happens, the first few hours decide most of the cost. Businesses with a plan make fewer bad decisions under pressure. Only a quarter of UK businesses have one. Here is what it needs to cover, in plain English.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>9 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#answer">What is a cyber incident response plan?</a></li><li><a href="#three-plans">Incident response, disaster recovery and business continuity</a></li><li><a href="#parts">What the plan needs to cover</a></li><li><a href="#rehearse">Rehearse it once a year</a></li><li><a href="#template">A one-page plan to start from</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="answer"><div class="wrap"><div class="narrow">
+<h2>What is a cyber incident response plan?</h2>
+
+<p><strong>A cyber incident response plan is a short written document that sets out who does what when the business suffers a cyber attack: who leads, who decides, who to call, how to stop the damage spreading, and what to tell people.</strong> It is written before anything goes wrong, kept somewhere you can reach if your systems are down, and rehearsed at least once a year.</p>
+<p>The UK Government&rsquo;s 2025/2026 survey found that only <strong>25% of businesses have a formal incident response plan</strong>, rising to 57% of medium-sized ones. Most smaller businesses would be making it up as they go.</p>
+
+</div></div></section>
+<section class="ar-sec" id="three-plans"><div class="wrap"><div class="narrow">
+<h2>Incident response, disaster recovery and business continuity</h2>
+
+<p>These three plans get confused. They work together, but each has a different job.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Plan</th><th>Its job</th><th>The question it answers</th></tr>
+<tr><td>Incident response plan</td><td>Deal with the attack</td><td>&ldquo;Something is wrong. What do we do right now?&rdquo;</td></tr>
+<tr><td>Disaster recovery plan</td><td>Get systems and data back</td><td>&ldquo;How do we restore what we lost, and how long will it take?&rdquo;</td></tr>
+<tr><td>Business continuity plan</td><td>Keep trading meanwhile</td><td>&ldquo;How do we take orders, pay people and serve customers while the systems are down?&rdquo;</td></tr>
+</table></div>
+<p>A small business can keep all three in one document. What matters is that each question has an answer before you need it.</p>
+
+</div></div></section>
+<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">Would a straight answer on your own setup help?</p><p>Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.</p>
+  <a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'mid-article'})">Book a 20-minute call</a>
+</div></div></aside>
+<section class="ar-sec" id="parts"><div class="wrap"><div class="narrow">
+<h2>What the plan needs to cover</h2>
+
+<h3>1. Roles</h3>
+<p>Name an incident lead who runs the response, a decision-maker with authority to spend money and shut systems down (usually a director), and a communications lead who speaks for the business. In a small firm one person may hold two roles. Name a deputy for each.</p>
+<h3>2. Contacts that work when email does not</h3>
+<p>Mobile numbers for the team, your IT or security partner, your cyber insurer&rsquo;s incident line, your bank&rsquo;s fraud team, your solicitor and your data protection lead. Keep a printed copy and a copy on personal phones. If your email is compromised, you cannot rely on it to co-ordinate.</p>
+<h3>3. What counts as an incident</h3>
+<p>Give staff simple examples so they report early: a strange login alert, a request to change bank details, files that will not open, a laptop that has been lost, an email they clicked and then regretted. Make reporting easy and blame-free.</p>
+<h3>4. The first hour</h3>
+<p>Contain, do not destroy. Disconnect affected devices from the network but leave them switched on. Reset compromised passwords from a clean device. Call the bank at once if money has moved. Call your insurer before you hire anyone, because many policies require you to use their responders. Start a written log of what happened and when.</p>
+<h3>5. Recovery</h3>
+<p>Restore from backups you know are clean, in an agreed order of priority. This is where your <a href="/immutable-backups">immutable backups and test restores</a> pay for themselves.</p>
+<h3>6. Communication</h3>
+<p>Who must be told and by when: the regulator within 72 hours if personal data is at risk, affected customers if the risk to them is high, plus staff, key suppliers and possibly the press. See <a href="/data-breach-notification">data breach notification: the regulator, your customers and the press</a>.</p>
+<h3>7. Review</h3>
+<p>Afterwards, write down what went well, what did not, and what changes. Then update the plan.</p>
+
+</div></div></section>
+<section class="ar-sec" id="rehearse"><div class="wrap"><div class="narrow">
+<h2>Rehearse it once a year</h2>
+
+<p>A plan nobody has practised fails in the first ten minutes. Once a year, gather the people named in it for 90 minutes and walk through a realistic scenario: &ldquo;It is Friday at 4pm and the finance manager says a supplier is chasing a payment we made to them last week.&rdquo; Talk through who does what. You will find gaps: a phone number nobody has, a decision nobody is sure they can make, a system nobody knew was critical.</p>
+<p>Insurers and larger customers increasingly ask whether you have tested your plan. A short record of the exercise is good evidence.</p>
+
+</div></div></section>
+<section class="ar-sec" id="template"><div class="wrap"><div class="narrow">
+<h2>A one-page plan to start from</h2>
+
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Section</th><th>What to write</th></tr>
+<tr><td>Incident lead and deputy</td><td>Names and mobile numbers</td></tr>
+<tr><td>Decision-maker and deputy</td><td>Names, mobile numbers, spending limit they can approve</td></tr>
+<tr><td>Communications lead</td><td>Name and mobile number</td></tr>
+<tr><td>External numbers</td><td>IT or security partner, insurer incident line and policy number, bank fraud line, solicitor, data protection lead</td></tr>
+<tr><td>How staff report something</td><td>One phone number, one rule: report it now, no blame</td></tr>
+<tr><td>First-hour steps</td><td>Disconnect, do not switch off; reset passwords from a clean device; call bank and insurer; start a log</td></tr>
+<tr><td>Critical systems and order of recovery</td><td>The systems you cannot trade without, in order</td></tr>
+<tr><td>Who must be told</td><td>Regulator (72 hours), customers, staff, suppliers, police</td></tr>
+<tr><td>Where this plan is kept</td><td>Printed copy location, and on the phones of everyone above</td></tr>
+</table></div>
+<p>The plan is part of step six, governance, in our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>. If something is happening right now, go straight to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>Does a small business need an incident response plan?</h3></summary><div class="a"><p>Yes. It does not need to be long, but it needs to exist before an attack. A one-page plan with named roles, working phone numbers and first-hour steps prevents most of the costly mistakes made under pressure.</p></div></details>
+<details><summary><h3>What is the difference between an incident response plan and a disaster recovery plan?</h3></summary><div class="a"><p>An incident response plan deals with the attack itself: who leads, who to call and how to contain it. A disaster recovery plan gets your systems and data back afterwards. A business continuity plan keeps you trading while that happens.</p></div></details>
+<details><summary><h3>How often should an incident response plan be tested?</h3></summary><div class="a"><p>At least once a year, through a short exercise where the people named in the plan talk through a realistic scenario. Update the plan after every exercise and every real incident.</p></div></details>
+<details><summary><h3>Who should I call first after a cyber attack?</h3></summary><div class="a"><p>If money has moved, your bank, immediately. Otherwise your IT or security partner and your cyber insurer, before you hire anyone else, because many policies require you to use the insurer&rsquo;s own responders.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026" target="_blank" rel="noopener">UK Government, Cyber Security Breaches Survey 2025/2026</a></li><li><a href="https://www.ncsc.gov.uk/collection/small-business-guide" target="_blank" rel="noopener">NCSC (UK), Small Business Guide</a></li><li><a href="https://www.ncsc.gov.ie/" target="_blank" rel="noopener">National Cyber Security Centre (Ireland)</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/cyber-risk-management"><span class="rk">Pillar guide</span><span class="rt">A Business Owner&#x27;s Guide to Managing Cyber Risk</span><span class="rd">Assess, measure, recover, protect, detect and govern, in plain English.</span></a><a class="rc" href="/been-hacked-first-24-hours"><span class="rk">Incident guide</span><span class="rt">Been Hacked? What to Do in the First 24 Hours</span><span class="rd">A calm, hour-by-hour plan for owners who think something is wrong.</span></a><a class="rc" href="/data-breach-notification"><span class="rk">Guide</span><span class="rt">Data Breach Notification</span><span class="rd">The regulator, your customers and the press: who to tell, when and what to say.</span></a><a class="rc" href="/immutable-backups"><span class="rk">Guide</span><span class="rt">Immutable Backups and Test Restores</span><span class="rd">Why attackers go after backups first, and how to make sure yours survive.</span></a><a class="rc" href="/governance-cyber"><span class="rk">Cyber security service</span><span class="rt">Cyber Security Governance</span><span class="rd">Policies, supplier risk, board reporting and evidence that stands up.</span></a><a class="rc" href="/cyber-insurance"><span class="rk">Owner guide</span><span class="rt">Cyber Insurance for Small Business</span><span class="rd">What it covers, what it excludes, and what insurers now expect you to have in place.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Want help writing your plan?</h2>
+  <p>A 20-minute call to talk through what your incident response plan needs and who should be in it. No jargon, no obligation.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/governance-cyber">See cyber security governance</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>
