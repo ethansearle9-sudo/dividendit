@@ -116,3 +116,44 @@
     });
   });
 })();
+
+/* Spam trap for every form that posts to Formspree.
+   Bots fill every field and submit within a second or two; people do neither.
+   1. A hidden "_gotcha" field is added to every form. People never see it.
+   2. If it has been filled, or the form is sent less than 3 seconds after the
+      page loaded, the submission is dropped here and the bot is shown the
+      normal "thanks" message, so it has no reason to try again.
+   3. Otherwise the field is passed on, and Formspree drops anything where it
+      is filled in as a second check.
+   It wraps fetch rather than editing each page, so the nine hand-built forms
+   and any added later are all covered. */
+(function(){
+  var start = Date.now(), lastForm = null;
+  function addTrap(f){
+    if (f.querySelector('input[name="_gotcha"]')) return;
+    var w = document.createElement('div');
+    w.setAttribute('aria-hidden', 'true');
+    w.style.cssText = 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden';
+    w.innerHTML = '<label>Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>';
+    f.appendChild(w);
+  }
+  document.querySelectorAll('form').forEach(addTrap);
+  document.addEventListener('submit', function(e){ lastForm = e.target; }, true);
+  var realFetch = window.fetch;
+  if (!realFetch) return;
+  window.fetch = function(url, opts){
+    try {
+      if (typeof url === 'string' && url.indexOf('formspree.io') > -1) {
+        var trap = lastForm && lastForm.querySelector('input[name="_gotcha"]');
+        var filled = trap && trap.value;
+        if (filled || Date.now() - start < 3000) {
+          return Promise.resolve(new Response('{"ok":true}', {status: 200, headers: {'Content-Type': 'application/json'}}));
+        }
+        if (opts && typeof opts.body === 'string' && opts.body.charAt(0) === '{') {
+          var b = JSON.parse(opts.body); b._gotcha = ''; opts.body = JSON.stringify(b);
+        }
+      }
+    } catch (x) {}
+    return realFetch.apply(this, arguments);
+  };
+})();

@@ -91,3 +91,12 @@
   to = "/404.html"
   status = 404
   force = true
+
+# Let browsers keep the shared CSS and JS for a week instead of re-checking on
+# every page view (PageSpeed flagged ~94 KiB of repeat downloads). Not marked
+# immutable because the file names are not versioned: a change still reaches
+# visitors within a week, and immediately for anyone with an empty cache.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"

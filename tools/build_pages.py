@@ -95,6 +95,8 @@ def head(p, schema):
       }} catch (e) {{}}
     }})();
   </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -384,6 +386,7 @@ def build_article(p, cards):
         crumbs_schema(p['trail'])]
     if p.get('faqs'):
         schema.append(faq_schema(p['faqs']))
+    schema += p.get('extra_schema', [])
     if p.get('howto'):
         schema.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': p['howto']['name'],
                        'step': [{'@type': 'HowToStep', 'name': n, 'text': t} for n, t in p['howto']['steps']]})
