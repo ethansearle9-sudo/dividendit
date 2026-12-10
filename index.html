@@ -2573,6 +2573,7 @@
     currentSegment = name;
     renderSegment(name, changed);
     trackEvent('who_we_serve_tab', { audience: name });
+    trackEvent('wws_tab_' + String(name).replace(/-/g, '_'));
   }
   /* Reveal on scroll — makes .reveal elements visible as they enter the viewport */
   (function(){

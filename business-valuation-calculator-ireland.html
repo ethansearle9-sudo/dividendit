@@ -206,6 +206,8 @@
 .bv-out .k{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
 .bv-out .v{font-size:1.15rem;font-weight:600;color:var(--text-dark)}
 .bv-out p{font-size:.97rem;margin:.9rem 0 0}
+.bv-cta{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center}
+.bv-cta span{font-size:.9rem;color:var(--text-muted);flex:1 1 240px}
 .bv-warn{display:none;margin-top:.9rem;font-size:.93rem;color:var(--warn)}
 </style>
 <div class="bv" id="bv">
@@ -238,6 +240,7 @@
       <div><div class="k">To you, after net debt</div><div class="v" id="bv-eq">&ndash;</div></div>
     </div>
     <p id="bv-gap"></p>
+    <div class="bv-cta"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'valuation-calculator-result'})">Talk through your number: 20 minutes, free</a><span>We&rsquo;ll go through which of the five a buyer would mark you down on, and what it would take to fix it. No obligation.</span></div>
     <p class="bv-warn" id="bv-small">Below about &euro;200,000 of EBITDA, small businesses are often sold on a multiple of the owner&rsquo;s total earnings rather than EBITDA, and the published figures thin out. Treat this result as a rough guide only.</p>
   </div>
 </div>
