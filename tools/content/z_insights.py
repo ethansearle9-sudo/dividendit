@@ -26,6 +26,14 @@ PAGES = [dict(
             ('how-to-spot-a-phishing-email', '8 min read', False),
             ('email-interception-man-in-the-middle', '8 min read', False),
         ]),
+        ('Managing cyber risk', 'Put a number on your exposure, make sure you can recover, and be ready for the day it goes wrong.', [
+            ('cyber-risk-management', '18 min read', True),
+            ('cyber-risk-calculator', 'Calculator', False),
+            ('immutable-backups', '8 min read', False),
+            ('cyber-incident-response-plan', '9 min read', False),
+            ('data-breach-notification', '9 min read', False),
+            ('lost-or-stolen-laptop', '7 min read', False),
+        ]),
         ('Cyber security for owners', 'The controls that matter, what they are worth and how to fund them sensibly.', [
             ('outsourced-cyber', '16 min read', True),
             ('cyber-insurance', '9 min read', False),
@@ -46,6 +54,7 @@ PAGES = [dict(
         ('Tools', 'Run the numbers on your own business.', [
             ('cost-calculator', 'Calculator', False),
             ('value-calculator', 'Calculator', False),
+            ('cyber-risk-calculator', 'Calculator', False),
         ]),
     ],
 )]

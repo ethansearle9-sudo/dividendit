@@ -42,7 +42,7 @@ PAGES = [dict(
 <li><strong>A team that can spot fraud.</strong> Short, regular, practical training and a simple way to report something suspicious without embarrassment.</li>
 <li><strong>A plan for the first hour.</strong> Who does what when something goes wrong, written down, with phone numbers that work if email is down.</li>
 </ol>
-<p>Each of these is covered in more depth on our service pages: <a href="/iam">identity and access</a>, <a href="/endpoint-security">endpoint security</a>, <a href="/detection-response">detection and response</a>, <a href="/backup-dr">backup and recovery</a> and <a href="/governance-cyber">governance</a>.</p>
+<p>Each of these is covered in more depth on our service pages: <a href="/iam">identity and access</a>, <a href="/endpoint-security">endpoint security</a>, <a href="/detection-response">detection and response</a>, <a href="/backup-dr">backup and recovery</a> and <a href="/governance-cyber">governance</a>. For a step-by-step way to assess, measure and govern the risk as an owner, see our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>, or put a number on your own exposure with the <a href="/cyber-risk-calculator">cyber risk calculator</a>.</p>
 '''),
         ('in-house-or-outsourced', 'In-house or outsourced cyber security?', '''
 <p>Running these controls properly needs three things: the tools, the skills to configure them, and people watching around the clock. That third one is where in-house security usually breaks down for smaller businesses. One IT person cannot watch alerts 24 hours a day, take holidays and stay current on how attacks are changing.</p>
@@ -98,7 +98,7 @@ PAGES = [dict(
         ('What is the difference between managed IT and managed cyber security?', 'Managed IT keeps your systems running and your people productive. Managed cyber security protects them from attack and fraud and responds when something happens. They overlap heavily, which is why we deliver them together under one partner rather than splitting responsibility between two.'),
     ],
     sources=[CSBS + ', published April 2025.'],
-    related=['been-hacked-first-24-hours', 'invoice-fraud', 'fully-managed-cyber', 'co-managed-cyber', 'cyber-insurance', 'true-cost'],
+    related=['cyber-risk-management', 'cyber-risk-calculator', 'been-hacked-first-24-hours', 'invoice-fraud', 'fully-managed-cyber', 'co-managed-cyber'],
     cta_h='Find out where you are exposed.',
     cta_p='A 20-minute call to walk through the eight controls and where you stand on each. You will leave knowing what to fix first, whether or not you work with us.',
     cta_secondary=('Or start with a cyber risk assessment', '/cyber-risk-assessment'),

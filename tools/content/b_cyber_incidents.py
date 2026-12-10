@@ -59,7 +59,7 @@ dict(
 <h3>Customers and suppliers</h3>
 <p>If your email was taken over, the attacker may have sent fake invoices or bank details to people you do business with. Call your key customers and suppliers, by phone, and tell them not to act on any payment change that appears to come from you.</p>
 <h3>Your team</h3>
-<p>Tell staff what has happened, what to do and what not to do, and who to send questions to. Silence breeds rumours and mistakes.</p>
+<p>Tell staff what has happened, what to do and what not to do, and who to send questions to. Silence breeds rumours and mistakes. For what to tell the regulator, customers and press, with a holding statement you can adapt, see <a href="/data-breach-notification">data breach notification</a>.</p>
 '''),
         ('ransom', 'If there is a ransom demand', '''
 <p>Ransomware groups want you to feel you have no choice. You usually have more options than they let you believe.</p>
@@ -71,7 +71,7 @@ dict(
 </ul>
 '''),
         ('after', 'After the first day: recover properly', '''
-<p>Recovery is where good businesses separate themselves. Restore cleanly, from known-good backups, onto systems with the original weakness fixed. Then make the changes that stop it happening again, typically stronger sign-in protection, monitoring that someone actually watches, and a tested plan.</p>
+<p>Recovery is where good businesses separate themselves. Restore cleanly, from known-good backups, onto systems with the original weakness fixed. Then make the changes that stop it happening again, typically stronger sign-in protection, monitoring that someone actually watches, and a tested <a href="/cyber-incident-response-plan">incident response plan</a>.</p>
 <p>Finally, hold a short, blame-free review. What did we see, what did we do, what would we do differently? Write it down. If you are ever selling the business, a buyer will ask about past incidents. "Here is what happened, here is what we changed, here is the evidence" is a strong answer.</p>
 '''),
         ('checklist', 'The one-page checklist', '''

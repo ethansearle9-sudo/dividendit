@@ -81,7 +81,7 @@ dict(
         ('What is the most common cyber attack on small businesses?', 'Phishing. It was experienced by 85% of UK businesses that identified a breach or attack, and it is the usual starting point for stolen passwords, invoice fraud and ransomware.'),
     ],
     sources=[HISCOX, CSBS, DBIR, SOPHOS],
-    related=['true-cost', 'outsourced-cyber', 'been-hacked-first-24-hours', 'invoice-fraud', 'signs-your-business-has-been-hacked', 'cyber-risk-assessment'],
+    related=['true-cost', 'cyber-risk-management', 'cyber-risk-calculator', 'outsourced-cyber', 'been-hacked-first-24-hours', 'cyber-risk-assessment'],
     cta_h='Is your business protected?',
     cta_p='A 20-minute call for an honest read on your current security. No jargon, no obligation, just clarity on where you stand.',
     cta_secondary=('See a cyber risk assessment', '/cyber-risk-assessment'),
@@ -105,7 +105,7 @@ dict(
         ('remediation', 'Cost 1: Direct recovery', '''
 <p>This is the visible bill: specialists to investigate and contain the incident, rebuilding systems, restoring data, replacing equipment and paying for legal and regulatory advice.</p>
 <p>Where ransomware is involved, the numbers climb quickly. Across organisations of all sizes, Sophos found the average cost of recovering from a ransomware attack, before any ransom, was <strong>$1.53 million</strong>. Smaller businesses will usually be well below that, but the ratio to turnover can be just as painful.</p>
-<p>The single largest factor in the size of this bill is whether there are clean, tested backups. See <a href="/backup-dr">backup and disaster recovery</a>.</p>
+<p>The single largest factor in the size of this bill is whether there are clean, tested backups that an attacker could not delete. See <a href="/immutable-backups">immutable backups and test restores</a>.</p>
 '''),
         ('fraud', 'Cost 2: Payment fraud', '''
 <p>For most smaller businesses, this is the largest direct loss, and it often involves no damage to systems at all. An attacker gets into a mailbox, waits for a large payment and redirects it.</p>
@@ -120,7 +120,7 @@ dict(
 <p>When systems are down, people are paid to wait, orders are not shipped and invoices are not sent. Hiscox found the average downtime after an incident was <strong>just under 33 hours</strong>, most of a working week.</p>
 <p>The cost of an hour depends entirely on your business, so work out your own:</p>
 <div class="note"><p><strong>A rough formula:</strong> (annual revenue &divide; working hours in a year) + (number of affected staff &times; their average hourly cost). Multiply by the hours you would be down. For a distribution or manufacturing business working to tight schedules, add any penalties for late delivery.</p></div>
-<p>Then ask a harder question: how many hours would it actually take to restore your systems today? If nobody can answer, that is the first thing to find out.</p>
+<p>Then ask a harder question: how many hours would it actually take to restore your systems today? If nobody can answer, that is the first thing to find out. Our <a href="/cyber-risk-calculator">cyber risk calculator</a> runs these numbers for your own business.</p>
 '''),
         ('opportunity', 'Cost 4: Lost opportunities and penalties', '''
 <p>The effects carry on after systems are restored. Among businesses that had been attacked, Hiscox found:</p>
@@ -152,7 +152,7 @@ dict(
 <tr><td>Business value</td><td>Lost earnings multiplied at exit, plus any discount for risk</td></tr>
 </table></div>
 <p>Against that, the cost of properly managed security is known in advance, fixed each month and a small fraction of any one of these lines. The business case is not a matter of opinion. It is arithmetic.</p>
-<p>The controls that prevent most of it are set out in our <a href="/outsourced-cyber">owner's guide to cyber security for small business</a>.</p>
+<p>The controls that prevent most of it are set out in our <a href="/outsourced-cyber">owner's guide to cyber security for small business</a>, and the way to manage the risk over time in our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>.</p>
 '''),
     ],
     faqs=[
@@ -161,7 +161,7 @@ dict(
         ('Does cyber insurance cover the cost of an attack?', 'It can cover much of the direct cost, including incident response, restoration and business interruption, subject to the policy terms. Payment fraud is often excluded or covered at a lower limit. See our <a href="/cyber-insurance">guide to cyber insurance</a>.'),
     ],
     sources=[HISCOX, SOPHOS, IC3, AFP],
-    related=['cyber-risk', 'invoice-fraud', 'cyber-insurance', 'outsourced-cyber', 'backup-dr', 'value-calculator'],
+    related=['cyber-risk-calculator', 'cyber-risk-management', 'cyber-risk', 'invoice-fraud', 'cyber-insurance', 'value-calculator'],
     cta_h='Know your real exposure.',
     cta_p='A 20-minute call for a clear, plain-English picture of where your business is exposed and what it would take to fix it.',
 ),
