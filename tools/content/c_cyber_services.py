@@ -342,7 +342,7 @@ svc('backup-dr', 'Backup and Disaster Recovery',
           "You need a personal backup for a home computer"]),
     faqs=[
         ("Doesn't Microsoft back up our Microsoft 365 data?", "Microsoft keeps the service running, but protecting your data against accidental deletion, a departing employee or ransomware is your responsibility. Recycle bins and retention settings have time limits and are not a substitute for a separate backup."),
-        ("What do RTO and RPO mean?", "Recovery time objective is how long you can be down before it really hurts. Recovery point objective is how much recent data you could afford to lose. We agree both with you in plain terms and design the backup to meet them."),
+        ("What do RTO and RPO mean?", "Recovery time objective is how long you can be down before it really hurts. Recovery point objective is how much recent data you could afford to lose. We agree both with you in plain terms and design the backup to meet them. Our <a href='/downtime-calculator'>cost of downtime calculator</a> puts a number on it, and our free <a href='/business-continuity-plan'>business continuity plan template</a> is where you write the targets down."),
         ("How often do you test restores?", "On an agreed schedule, and the results are reported to you. Our Grow service level includes quarterly restore testing and disaster recovery planning."),
         ("Is cloud backup enough on its own?", "It can be, if the copies are protected from deletion and you have tested how long a full restore takes over your internet connection. For large systems, a local copy alongside the cloud copy makes recovery much faster.")],
     related=['been-hacked-first-24-hours', 'proactive-server', 'cyber-insurance'],

@@ -34,6 +34,10 @@ PAGES = [dict(
             ('data-breach-notification', '9 min read', False),
             ('lost-or-stolen-laptop', '7 min read', False),
         ]),
+        ('Keeping the business running', 'What an outage would cost you, and a plan for getting through one.', [
+            ('business-continuity-plan', 'Free template', True),
+            ('downtime-calculator', 'Calculator', False),
+        ]),
         ('Cyber security for owners', 'The controls that matter, what they are worth and how to fund them sensibly.', [
             ('outsourced-cyber', '16 min read', True),
             ('cyber-insurance', '9 min read', False),
@@ -57,6 +61,7 @@ PAGES = [dict(
             ('cost-calculator', 'Calculator', False),
             ('value-calculator', 'Calculator', False),
             ('cyber-risk-calculator', 'Calculator', False),
+            ('downtime-calculator', 'Calculator', False),
             ('business-valuation-calculator-ireland', 'Calculator', False),
         ]),
     ],

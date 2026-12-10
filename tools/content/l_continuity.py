@@ -1,0 +1,272 @@
+"""Business continuity cluster (cluster 1 in the content plan).
+
+Pillar:   /business-continuity-plan   (target: business continuity plan template, business continuity plan for small business)
+Tool:     /downtime-calculator        (target: cost of downtime calculator)
+Download: /assets/downloads/business-continuity-plan-template.docx and .pdf
+          (generated once; edit the .docx and re-export the PDF with LibreOffice)
+"""
+
+GDPR33 = '<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679 (GDPR), Article 33</a>'
+
+STYLE = r'''
+<style>
+.dtc{background:var(--off-white);border:1px solid var(--border);border-radius:12px;padding:1.6rem;margin:1.5rem 0 2rem}
+.dtc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem 1.2rem}
+.dtc label{display:block;font-size:.88rem;font-weight:600;color:var(--text-dark);margin-bottom:.3rem}
+.dtc small{display:block;font-size:.8rem;color:var(--text-muted);margin-top:.25rem;line-height:1.4}
+.dtc input,.dtc select{width:100%;padding:.6rem .7rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit;font-size:.95rem;background:#fff;color:var(--text-dark)}
+.dtc-out{background:var(--text-dark);color:#fff;border-radius:12px;padding:1.6rem;margin:1.5rem 0}
+.dtc-out h3{color:#fff;margin:0 0 1rem;font-family:var(--font-display);font-weight:400;font-size:1.45rem}
+.dtc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.dtc-kpi{background:rgba(255,255,255,.07);border-radius:8px;padding:.9rem 1rem}
+.dtc-kpi b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.65rem;line-height:1.15;color:#fff}
+.dtc-kpi span{font-size:.8rem;color:rgba(255,255,255,.72);line-height:1.35;display:block;margin-top:.3rem}
+.dtc-out p{color:rgba(255,255,255,.85);font-size:.92rem;margin:.6rem 0 0;max-width:none}
+.dtc-out a{color:#b7dac9}
+.dtc-cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1.2rem}
+.bcp-dl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem}
+.bcp-dl h3{margin:0 0 .4rem}
+.bcp-dl .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
+.bcp-dl input{width:100%;padding:.65rem .75rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit}
+.bcp-dl button{background:var(--accent-green);color:#fff;border:0;border-radius:6px;padding:.75rem 1.4rem;font:inherit;font-weight:600;cursor:pointer}
+.bcp-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.bcp-files{display:none;margin-top:1rem}
+.bcp-files a{display:inline-block;margin:.3rem 1rem .3rem 0;font-weight:600}
+.bcp-dl ul{margin:.6rem 0 0 1.1rem;font-size:.93rem}
+@media(max-width:600px){.dtc,.bcp-dl{padding:1.1rem}}
+</style>
+'''
+
+CALC = STYLE + r'''
+<form class="dtc" id="dtc" onsubmit="return false" aria-label="Cost of downtime calculator">
+  <div class="dtc-grid">
+    <div><label for="dtc-cur">Currency</label>
+      <select id="dtc-cur"><option value="EUR">Euro (&euro;)</option><option value="GBP">Sterling (&pound;)</option></select></div>
+    <div><label for="dtc-rev">Annual revenue</label>
+      <input type="number" id="dtc-rev" min="0" step="100000" value="5000000"></div>
+    <div><label for="dtc-staff">Number of staff</label>
+      <input type="number" id="dtc-staff" min="1" step="1" value="40"></div>
+    <div><label for="dtc-pay">Average cost per employee per year</label>
+      <input type="number" id="dtc-pay" min="0" step="1000" value="55000">
+      <small>Salary plus employer costs.</small></div>
+    <div><label for="dtc-idle">Share of staff who cannot work without systems (%)</label>
+      <input type="number" id="dtc-idle" min="0" max="100" step="5" value="70">
+      <small>Anyone who needs email, files or your main system to do their job.</small></div>
+    <div><label for="dtc-lost">When you are down, what do customers do?</label>
+      <select id="dtc-lost">
+        <option value="0.15">They wait for us (contracts, regular clients)</option>
+        <option value="0.35" selected>Some wait, some go elsewhere</option>
+        <option value="0.7">They buy from whoever is open (retail, hospitality, distribution)</option>
+      </select>
+      <small>This decides how much revenue is lost for good, rather than just delayed.</small></div>
+    <div><label for="dtc-margin">Operating profit margin (%)</label>
+      <input type="number" id="dtc-margin" min="0" max="80" step="1" value="12"></div>
+  </div>
+</form>
+<div class="dtc-out" id="dtc-out" aria-live="polite"></div>
+<script>
+(function(){
+  function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function money(v, cur){
+    var s = cur === 'GBP' ? '£' : '€';
+    if (v >= 1e6) return s + (v / 1e6).toFixed(v >= 1e7 ? 0 : 1) + 'm';
+    if (v >= 1e4) return s + Math.round(v / 1e3) + 'k';
+    return s + (Math.round(v / 10) * 10).toLocaleString('en-IE');
+  }
+  function calc(){
+    var cur = document.getElementById('dtc-cur').value, rev = num('dtc-rev'), staff = Math.max(1, num('dtc-staff')),
+        pay = num('dtc-pay'), idle = Math.min(100, num('dtc-idle')) / 100, lost = +document.getElementById('dtc-lost').value,
+        margin = num('dtc-margin') / 100;
+    /* 250 trading days and 230 staff days a year, 8-hour working day. */
+    var revDay = rev / 250 * lost, staffDay = staff * pay / 230 * idle, day = revDay + staffDay, hour = day / 8;
+    /* Emergency recovery for a multi-day outage: specialist help, overtime to catch up, replacement kit. */
+    var recover = 5000 + 300 * staff;
+    var two = day * 2 + recover * 0.5, week = day * 5 + recover;
+    var profit = rev * margin;
+    document.getElementById('dtc-out').innerHTML = '<h3>What downtime costs your business</h3><div class="dtc-kpis">'
+      + '<div class="dtc-kpi"><b>' + money(hour, cur) + '</b><span>Every hour your systems are down</span></div>'
+      + '<div class="dtc-kpi"><b>' + money(day, cur) + '</b><span>A full working day</span></div>'
+      + '<div class="dtc-kpi"><b>' + money(two, cur) + '</b><span>A two-day outage, with recovery costs</span></div>'
+      + '<div class="dtc-kpi"><b>' + money(week, cur) + '</b><span>A week down, which is common after ransomware without tested backups</span></div>'
+      + '</div>'
+      + (profit ? '<p>A week down would cost about <strong>' + Math.round(week / profit * 100) + '% of a year&rsquo;s operating profit</strong>. '
+         + money(revDay, cur) + ' a day of that is revenue lost for good, and ' + money(staffDay, cur) + ' a day is wages paid for work that cannot be done.</p>' : '')
+      + '<p>The number that changes this most is how fast you can recover, which comes down to backups you have actually tested and a plan everyone knows. Our free <a href="/business-continuity-plan#template">business continuity plan template</a> walks you through both.</p>'
+      + '<div class="dtc-cta"><a class="btn green" href="/business-continuity-plan#template">Get the free plan template</a>'
+      + '<a class="btn" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent(\'book_call_click\',{location:\'downtime-calculator-result\'})">Talk through your number: 20 minutes, free</a></div>';
+  }
+  var f = document.getElementById('dtc'), used = false;
+  f.addEventListener('input', calc); f.addEventListener('change', calc);
+  f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } });
+  calc();
+})();
+</script>
+'''
+
+DOWNLOAD = STYLE + r'''
+<div class="bcp-dl" id="bcp-dl">
+  <h3>Free business continuity plan template</h3>
+  <p style="margin:0;font-size:.95rem">Seven short sections, written for owners rather than auditors, in Word and PDF. Fill it in over an afternoon.</p>
+  <ul>
+    <li>Who to call, with space for the numbers you will need when email is down</li>
+    <li>What must not stop, and how you would keep it going by hand</li>
+    <li>Your systems, with recovery targets in plain words</li>
+    <li>First steps for ransomware, payment fraud, outages and losing the office</li>
+  </ul>
+  <form id="bcp-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" required>
+      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
+    </div>
+    <div class="bcp-hp" aria-hidden="true"><label for="bcp-web">Leave this field empty</label>
+      <input type="text" id="bcp-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="Business continuity template download">
+    <button type="submit">Get the template &rarr;</button>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:.6rem 0 0">The download links appear straight away. Ethan may email once to ask if it helped. No sales sequence.</p>
+  </form>
+  <div class="bcp-files" id="bcp-files" aria-live="polite">
+    <p style="margin:0 0 .3rem"><strong>Here you go.</strong> Download whichever suits you:</p>
+    <a href="/assets/downloads/business-continuity-plan-template.docx" download onclick="trackEvent('file_download',{file:'bcp-template-docx'})">Word template (.docx)</a>
+    <a href="/assets/downloads/business-continuity-plan-template.pdf" download onclick="trackEvent('file_download',{file:'bcp-template-pdf'})">PDF to print (.pdf)</a>
+  </div>
+</div>
+<script>
+(function(){
+  var started = Date.now(), f = document.getElementById('bcp-form'), files = document.getElementById('bcp-files');
+  function show(){ f.style.display = 'none'; files.style.display = 'block'; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (f._gotcha.value || Date.now() - started < 4000) { show(); return; }
+    if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
+    var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
+    fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'bcp-template'}); });
+  });
+})();
+</script>
+'''
+
+
+PAGES = [
+
+dict(
+    kind='article', slug='business-continuity-plan',
+    title='Business Continuity Plan for a Small Business (Free Template) | Dividend IT',
+    og_title='Business continuity plan for a small business, with a free template',
+    meta='How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash.',
+    card_kind='Pillar guide', card_title='Business Continuity Plan for a Small Business',
+    card_desc='What goes in it, how to test it, and a free Word and PDF template.',
+    trail=[('Insights', '/insights'), ('Business continuity plan', '/business-continuity-plan')],
+    eyebrow='Business continuity', read=10,
+    h1='Business continuity plan for a small business, <em>with a free template</em>',
+    sub='A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of 10 to 150 people it should fit on a few pages, and it is mostly about your systems, your people and your cash.',
+    sections=[
+        ('what', 'What a business continuity plan is, in one paragraph', '''
+<p>A business continuity plan says which parts of the business must keep going, what they depend on, how long each can stop, and who does what when something goes wrong. It is written before the bad day, so that on the bad day nobody is guessing.</p>
+<p>Most small business plans fail for the same reason: they are written to satisfy an insurer or a customer questionnaire, then filed. The plan that works is the one your team has read, that lists real phone numbers, and that has been tested at least once. Today almost every serious interruption to a small business runs through IT, whether it is ransomware, a mailbox takeover, a failed server or a lost internet line. So a useful plan starts there.</p>
+'''),
+        ('contents', 'What goes in a small business continuity plan', '''
+<p>Seven sections cover what a business of your size needs. Anything more is usually padding.</p>
+<ol>
+<li><strong>Who to call.</strong> Your IT provider, your bank&rsquo;s fraud line, your insurer&rsquo;s incident line, key suppliers and vendors, written down with mobile numbers, because email may be down.</li>
+<li><strong>What must not stop.</strong> The handful of activities that earn money or keep customers: taking orders, paying people, invoicing, answering customers. For each, how long it can stop before real damage, and how you would do it by hand.</li>
+<li><strong>Your systems.</strong> Email, accounts, files, your line-of-business system and phones: who owns each, where the data lives, how it is backed up, when a backup was last actually restored, and how long you can be without it.</li>
+<li><strong>Who can do what.</strong> A second person for every task only one person can do today, such as approving payments, running payroll or holding admin passwords.</li>
+<li><strong>First steps for the likely incidents.</strong> A few lines each for a cyber attack, payment fraud, a key system failing, losing internet or phones, losing the office and losing a key person.</li>
+<li><strong>Telling people.</strong> Who speaks to staff, customers, suppliers, your insurer and, where personal data is involved, the regulator.</li>
+<li><strong>Testing and review.</strong> When it was last tested, what went wrong, and what was fixed.</li>
+</ol>
+<p>That is exactly the structure of our free template below.</p>
+'''),
+        ('template', 'Download the free template', DOWNLOAD),
+        ('write', 'How to write it in an afternoon', '''
+<ol>
+<li><strong>Get the right three people in a room.</strong> The owner or MD, whoever runs finance, and whoever knows your systems best, internal or your IT provider.</li>
+<li><strong>Start with what must not stop.</strong> Agree the four or five critical activities before anything else. Everything else in the plan exists to protect them.</li>
+<li><strong>Put a cost on an hour.</strong> Our <a href="/downtime-calculator">cost of downtime calculator</a> gives you a figure in two minutes. It turns &ldquo;how long can we be down?&rdquo; from a debate into a decision.</li>
+<li><strong>Fill in the systems table honestly.</strong> If nobody knows when a backup was last restored, write &ldquo;never&rdquo;. That single word is usually the most valuable finding in the whole exercise.</li>
+<li><strong>Name a second person for everything.</strong> Key-person risk is the gap smaller businesses miss most often.</li>
+<li><strong>Print it.</strong> Two copies, one off site. A plan stored only on the server that has just been encrypted is not a plan.</li>
+</ol>
+'''),
+        ('test', 'How to test a business continuity plan', '''
+<p>A plan that has never been tested is a guess. Two simple tests cover most of what matters.</p>
+<p><strong>A tabletop exercise, once a year.</strong> Sit the team round a table for an hour and walk through one scenario: &ldquo;It is Monday at 9am and every file on the server is encrypted. What happens next?&rdquo; Follow the plan step by step and write down every point where someone hesitates, a number is missing or two people think they are in charge. Those gaps are the point of the exercise.</p>
+<p><strong>A real test restore, at least every quarter.</strong> Pick a system and restore it from backup, then time how long it takes. This is the only way to know whether your recovery targets are real. Attackers now go after backups first, which is why we recommend <a href="/immutable-backups">immutable backups and regular test restores</a>.</p>
+'''),
+        ('update', 'How often to update it', '''
+<p>Review it at least once a year, and straight away after any of these:</p>
+<ul>
+<li>an incident or a near miss;</li>
+<li>a new main system, an office move or a change of IT provider;</li>
+<li>a key person leaving, or changing role;</li>
+<li>a change in what customers or insurers ask of you.</li>
+</ul>
+<p>Most updates take ten minutes: a phone number, a name, a new system added to the table.</p>
+'''),
+        ('vs-dr', 'Business continuity versus disaster recovery', '''
+<p>They are often confused, and the difference matters when you are deciding what to spend.</p>
+<p><strong>Disaster recovery</strong> is the technical part: getting systems and data back. Backups, restore procedures and recovery times. It is the IT provider&rsquo;s job to design and prove.</p>
+<p><strong>Business continuity</strong> is the whole business: keeping customers served and cash moving while the systems come back, and making the decisions only the owner can make. Disaster recovery sits inside it.</p>
+<p>A business with good backups and no continuity plan recovers its data but loses its customers. A business with a plan and no working backups has a very well organised bad week. You need both. Our <a href="/backup-dr">backup and disaster recovery</a> service covers the first; this template is where the second starts.</p>
+'''),
+        ('cost', 'What an hour of downtime really costs', '''
+<p>Two things add up when systems stop: revenue that is lost for good because customers go elsewhere, and wages paid for work that cannot be done. For a typical 40-person business on &euro;5m revenue, that comes to about &euro;1,700 an hour, or &euro;14,000 a working day, before anyone pays for the recovery itself.</p>
+<p>Work out your own figure with the <a href="/downtime-calculator">cost of downtime calculator</a>. If the cause is a cyber attack, the <a href="/cyber-risk-calculator">cyber risk calculator</a> adds the chance of it happening and the effect on what your business is worth.</p>
+<p>If something has already gone wrong, stop reading and go to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+'''),
+    ],
+    faqs=[
+        ('How do you write a business continuity plan for a small business?', 'Agree the four or five activities that must not stop, list the systems and people each depends on, set how long each can be down, name a second person for every critical task, and write the first steps for the most likely incidents. Our free template takes you through it in seven short sections.'),
+        ('What are the main parts of a business continuity plan?', 'Who to call, what must not stop, your systems and recovery targets, who can do what, first steps for likely incidents, how you will tell people, and a record of testing and review.'),
+        ('How do you test a business continuity plan?', 'Run a one-hour tabletop exercise once a year, walking the team through a realistic scenario, and test-restore at least one system from backup every quarter. Write down every gap you find and fix it.'),
+        ('How often should a business continuity plan be updated?', 'At least once a year, and straight away after an incident, a new system, an office move, a change of IT provider or a key person leaving.'),
+        ('Is disaster recovery part of business continuity?', 'Yes. Disaster recovery is getting systems and data back. Business continuity is keeping the business running while that happens, and it includes disaster recovery.'),
+        ('Do we need to tell the regulator if an incident involves personal data?', 'If personal data may have been exposed, GDPR generally requires the regulator to be told within 72 hours of becoming aware, unless the breach is unlikely to put anyone at risk. In Ireland that is the Data Protection Commission, in the UK the ICO. Take advice early.'),
+    ],
+    sources=[GDPR33],
+    related=['downtime-calculator', 'backup-dr', 'immutable-backups', 'been-hacked-first-24-hours', 'cyber-incident-response-plan', 'cyber-risk-calculator'],
+    cta_h='Want someone to fill it in with you?',
+    cta_p='A 20-minute call to go through your systems, your backups and the gaps that matter most. No jargon, no obligation.',
+    cta_secondary=('Work out your cost of downtime', '/downtime-calculator'),
+),
+
+dict(
+    kind='article', slug='downtime-calculator',
+    title='Cost of Downtime Calculator for Small Businesses | Dividend IT',
+    og_title='Cost of downtime calculator: what does an hour offline cost your business?',
+    meta='A free cost of downtime calculator for business owners: what an hour, a day and a week without your systems would cost in lost revenue and idle staff.',
+    card_kind='Tool', card_title='Cost of Downtime Calculator',
+    card_desc='What an hour, a day and a week without your systems would cost you.',
+    trail=[('Insights', '/insights'), ('Business continuity plan', '/business-continuity-plan'), ('Downtime calculator', '/downtime-calculator')],
+    eyebrow='Calculator', read=3, mid_cta=False,
+    h1='Cost of downtime calculator: <em>what does an hour offline cost you?</em>',
+    sub='Enter a few numbers about your business and see what an hour, a day and a week without your systems would cost in lost revenue and wages paid for work that cannot be done. It runs in your browser and nothing is stored.',
+    sections=[
+        ('calculator', 'Work out your cost of downtime', CALC),
+        ('how', 'How the calculator works', '''
+<p>Downtime costs a business in two ways, and the calculator adds them together.</p>
+<p><strong>Revenue lost for good.</strong> Not every sale is lost when systems stop. Some customers wait, some come back tomorrow. Your answer to &ldquo;what do customers do?&rdquo; sets the share of a normal day&rsquo;s revenue that is lost outright: 15% if they wait, 35% if some go elsewhere, 70% if they buy from whoever is open. A trading year is taken as 250 days.</p>
+<p><strong>Wages for work that cannot be done.</strong> The share of staff who cannot work without systems, multiplied by what they cost per day, taken as 230 working days a year.</p>
+<p><strong>Recovery.</strong> For outages of two days or more we add an allowance for emergency specialist help, overtime to catch up and replacement equipment: &euro;5,000 plus &euro;300 per member of staff for a week, half that for two days.</p>
+<p>It leaves out things that are real but hard to put a number on: customers who quietly leave months later, contract penalties, and the time owners spend firefighting. So treat the result as a floor.</p>
+'''),
+        ('next', 'What to do with your number', '''
+<p>Compare the cost of a week with what you spend on keeping systems running and recoverable. For most businesses the week costs more than a year of doing it properly.</p>
+<p>Then cut the number down. The fastest way is to shorten recovery: backups that cannot be deleted by an attacker and that have been <a href="/immutable-backups">test-restored</a>, and a written <a href="/business-continuity-plan">business continuity plan</a> that everyone knows. Our free template gets you there in an afternoon.</p>
+'''),
+    ],
+    faqs=[
+        ('How do you calculate the cost of downtime?', 'Add the revenue lost for good while systems are down to the cost of staff who cannot work, then add the cost of recovery. This calculator does that from your revenue, headcount, staff costs and how your customers behave when you are unavailable.'),
+        ('What is the average cost of downtime for a small business?', 'It varies widely with revenue, headcount and how quickly customers go elsewhere. For a 40-person business on five million in revenue, the calculator gives about €1,700 an hour, or €14,000 a working day, with its default settings. Put in your own numbers for a figure that means something to you.'),
+        ('How long does downtime last after a ransomware attack?', 'With tested, immutable backups, most smaller businesses are back within one to two working days. Without them, a week or more is common, and some never fully recover their data.'),
+        ('Do you store the numbers I enter?', 'No. The calculation runs in your browser and nothing is sent anywhere.'),
+    ],
+    sources=[],
+    related=['business-continuity-plan', 'cyber-risk-calculator', 'backup-dr', 'immutable-backups', 'cost-calculator', 'true-cost'],
+    cta_h='Want to bring that number down?',
+    cta_p='A 20-minute call on how fast you could really recover, and what would shorten it. No jargon, no obligation.',
+    cta_secondary=('Get the free continuity plan template', '/business-continuity-plan#template'),
+),
+]

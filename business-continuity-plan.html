@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Continuity Plan for a Small Business (Free Template) | Dividend IT</title>
+  <meta name="description" content="How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash." />
+  <link rel="canonical" href="https://dividendit.com/business-continuity-plan" />
+  <meta property="og:title" content="Business continuity plan for a small business, with a free template" />
+  <meta property="og:description" content="How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/business-continuity-plan" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Business continuity plan for a small business, with a free template", "description": "How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/business-continuity-plan", "url": "https://dividendit.com/business-continuity-plan", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Business continuity plan", "item": "https://dividendit.com/business-continuity-plan"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you write a business continuity plan for a small business?", "acceptedAnswer": {"@type": "Answer", "text": "Agree the four or five activities that must not stop, list the systems and people each depends on, set how long each can be down, name a second person for every critical task, and write the first steps for the most likely incidents. Our free template takes you through it in seven short sections."}}, {"@type": "Question", "name": "What are the main parts of a business continuity plan?", "acceptedAnswer": {"@type": "Answer", "text": "Who to call, what must not stop, your systems and recovery targets, who can do what, first steps for likely incidents, how you will tell people, and a record of testing and review."}}, {"@type": "Question", "name": "How do you test a business continuity plan?", "acceptedAnswer": {"@type": "Answer", "text": "Run a one-hour tabletop exercise once a year, walking the team through a realistic scenario, and test-restore at least one system from backup every quarter. Write down every gap you find and fix it."}}, {"@type": "Question", "name": "How often should a business continuity plan be updated?", "acceptedAnswer": {"@type": "Answer", "text": "At least once a year, and straight away after an incident, a new system, an office move, a change of IT provider or a key person leaving."}}, {"@type": "Question", "name": "Is disaster recovery part of business continuity?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Disaster recovery is getting systems and data back. Business continuity is keeping the business running while that happens, and it includes disaster recovery."}}, {"@type": "Question", "name": "Do we need to tell the regulator if an incident involves personal data?", "acceptedAnswer": {"@type": "Answer", "text": "If personal data may have been exposed, GDPR generally requires the regulator to be told within 72 hours of becoming aware, unless the breach is unlikely to put anyone at risk. In Ireland that is the Data Protection Commission, in the UK the ICO. Take advice early."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+          <li><a href="/downtime-calculator">Downtime Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span>Business continuity plan</div>
+  <div class="label">Business continuity</div>
+  <h1>Business continuity plan for a small business, <em>with a free template</em></h1>
+  <p class="ar-sub">A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of 10 to 150 people it should fit on a few pages, and it is mostly about your systems, your people and your cash.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>10 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#what">What a business continuity plan is, in one paragraph</a></li><li><a href="#contents">What goes in a small business continuity plan</a></li><li><a href="#template">Download the free template</a></li><li><a href="#write">How to write it in an afternoon</a></li><li><a href="#test">How to test a business continuity plan</a></li><li><a href="#update">How often to update it</a></li><li><a href="#vs-dr">Business continuity versus disaster recovery</a></li><li><a href="#cost">What an hour of downtime really costs</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="what"><div class="wrap"><div class="narrow">
+<h2>What a business continuity plan is, in one paragraph</h2>
+
+<p>A business continuity plan says which parts of the business must keep going, what they depend on, how long each can stop, and who does what when something goes wrong. It is written before the bad day, so that on the bad day nobody is guessing.</p>
+<p>Most small business plans fail for the same reason: they are written to satisfy an insurer or a customer questionnaire, then filed. The plan that works is the one your team has read, that lists real phone numbers, and that has been tested at least once. Today almost every serious interruption to a small business runs through IT, whether it is ransomware, a mailbox takeover, a failed server or a lost internet line. So a useful plan starts there.</p>
+
+</div></div></section>
+<section class="ar-sec" id="contents"><div class="wrap"><div class="narrow">
+<h2>What goes in a small business continuity plan</h2>
+
+<p>Seven sections cover what a business of your size needs. Anything more is usually padding.</p>
+<ol>
+<li><strong>Who to call.</strong> Your IT provider, your bank&rsquo;s fraud line, your insurer&rsquo;s incident line, key suppliers and vendors, written down with mobile numbers, because email may be down.</li>
+<li><strong>What must not stop.</strong> The handful of activities that earn money or keep customers: taking orders, paying people, invoicing, answering customers. For each, how long it can stop before real damage, and how you would do it by hand.</li>
+<li><strong>Your systems.</strong> Email, accounts, files, your line-of-business system and phones: who owns each, where the data lives, how it is backed up, when a backup was last actually restored, and how long you can be without it.</li>
+<li><strong>Who can do what.</strong> A second person for every task only one person can do today, such as approving payments, running payroll or holding admin passwords.</li>
+<li><strong>First steps for the likely incidents.</strong> A few lines each for a cyber attack, payment fraud, a key system failing, losing internet or phones, losing the office and losing a key person.</li>
+<li><strong>Telling people.</strong> Who speaks to staff, customers, suppliers, your insurer and, where personal data is involved, the regulator.</li>
+<li><strong>Testing and review.</strong> When it was last tested, what went wrong, and what was fixed.</li>
+</ol>
+<p>That is exactly the structure of our free template below.</p>
+
+</div></div></section>
+<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">Would a straight answer on your own setup help?</p><p>Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.</p>
+  <a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'mid-article'})">Book a 20-minute call</a>
+</div></div></aside>
+<section class="ar-sec" id="template"><div class="wrap"><div class="narrow">
+<h2>Download the free template</h2>
+
+<style>
+.dtc{background:var(--off-white);border:1px solid var(--border);border-radius:12px;padding:1.6rem;margin:1.5rem 0 2rem}
+.dtc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem 1.2rem}
+.dtc label{display:block;font-size:.88rem;font-weight:600;color:var(--text-dark);margin-bottom:.3rem}
+.dtc small{display:block;font-size:.8rem;color:var(--text-muted);margin-top:.25rem;line-height:1.4}
+.dtc input,.dtc select{width:100%;padding:.6rem .7rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit;font-size:.95rem;background:#fff;color:var(--text-dark)}
+.dtc-out{background:var(--text-dark);color:#fff;border-radius:12px;padding:1.6rem;margin:1.5rem 0}
+.dtc-out h3{color:#fff;margin:0 0 1rem;font-family:var(--font-display);font-weight:400;font-size:1.45rem}
+.dtc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.dtc-kpi{background:rgba(255,255,255,.07);border-radius:8px;padding:.9rem 1rem}
+.dtc-kpi b{display:block;font-family:var(--font-display);font-weight:400;font-size:1.65rem;line-height:1.15;color:#fff}
+.dtc-kpi span{font-size:.8rem;color:rgba(255,255,255,.72);line-height:1.35;display:block;margin-top:.3rem}
+.dtc-out p{color:rgba(255,255,255,.85);font-size:.92rem;margin:.6rem 0 0;max-width:none}
+.dtc-out a{color:#b7dac9}
+.dtc-cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1.2rem}
+.bcp-dl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem}
+.bcp-dl h3{margin:0 0 .4rem}
+.bcp-dl .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
+.bcp-dl input{width:100%;padding:.65rem .75rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit}
+.bcp-dl button{background:var(--accent-green);color:#fff;border:0;border-radius:6px;padding:.75rem 1.4rem;font:inherit;font-weight:600;cursor:pointer}
+.bcp-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.bcp-files{display:none;margin-top:1rem}
+.bcp-files a{display:inline-block;margin:.3rem 1rem .3rem 0;font-weight:600}
+.bcp-dl ul{margin:.6rem 0 0 1.1rem;font-size:.93rem}
+@media(max-width:600px){.dtc,.bcp-dl{padding:1.1rem}}
+</style>
+
+<div class="bcp-dl" id="bcp-dl">
+  <h3>Free business continuity plan template</h3>
+  <p style="margin:0;font-size:.95rem">Seven short sections, written for owners rather than auditors, in Word and PDF. Fill it in over an afternoon.</p>
+  <ul>
+    <li>Who to call, with space for the numbers you will need when email is down</li>
+    <li>What must not stop, and how you would keep it going by hand</li>
+    <li>Your systems, with recovery targets in plain words</li>
+    <li>First steps for ransomware, payment fraud, outages and losing the office</li>
+  </ul>
+  <form id="bcp-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" required>
+      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
+    </div>
+    <div class="bcp-hp" aria-hidden="true"><label for="bcp-web">Leave this field empty</label>
+      <input type="text" id="bcp-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="Business continuity template download">
+    <button type="submit">Get the template &rarr;</button>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:.6rem 0 0">The download links appear straight away. Ethan may email once to ask if it helped. No sales sequence.</p>
+  </form>
+  <div class="bcp-files" id="bcp-files" aria-live="polite">
+    <p style="margin:0 0 .3rem"><strong>Here you go.</strong> Download whichever suits you:</p>
+    <a href="/assets/downloads/business-continuity-plan-template.docx" download onclick="trackEvent('file_download',{file:'bcp-template-docx'})">Word template (.docx)</a>
+    <a href="/assets/downloads/business-continuity-plan-template.pdf" download onclick="trackEvent('file_download',{file:'bcp-template-pdf'})">PDF to print (.pdf)</a>
+  </div>
+</div>
+<script>
+(function(){
+  var started = Date.now(), f = document.getElementById('bcp-form'), files = document.getElementById('bcp-files');
+  function show(){ f.style.display = 'none'; files.style.display = 'block'; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (f._gotcha.value || Date.now() - started < 4000) { show(); return; }
+    if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
+    var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
+    fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'bcp-template'}); });
+  });
+})();
+</script>
+
+</div></div></section>
+<section class="ar-sec" id="write"><div class="wrap"><div class="narrow">
+<h2>How to write it in an afternoon</h2>
+
+<ol>
+<li><strong>Get the right three people in a room.</strong> The owner or MD, whoever runs finance, and whoever knows your systems best, internal or your IT provider.</li>
+<li><strong>Start with what must not stop.</strong> Agree the four or five critical activities before anything else. Everything else in the plan exists to protect them.</li>
+<li><strong>Put a cost on an hour.</strong> Our <a href="/downtime-calculator">cost of downtime calculator</a> gives you a figure in two minutes. It turns &ldquo;how long can we be down?&rdquo; from a debate into a decision.</li>
+<li><strong>Fill in the systems table honestly.</strong> If nobody knows when a backup was last restored, write &ldquo;never&rdquo;. That single word is usually the most valuable finding in the whole exercise.</li>
+<li><strong>Name a second person for everything.</strong> Key-person risk is the gap smaller businesses miss most often.</li>
+<li><strong>Print it.</strong> Two copies, one off site. A plan stored only on the server that has just been encrypted is not a plan.</li>
+</ol>
+
+</div></div></section>
+<section class="ar-sec" id="test"><div class="wrap"><div class="narrow">
+<h2>How to test a business continuity plan</h2>
+
+<p>A plan that has never been tested is a guess. Two simple tests cover most of what matters.</p>
+<p><strong>A tabletop exercise, once a year.</strong> Sit the team round a table for an hour and walk through one scenario: &ldquo;It is Monday at 9am and every file on the server is encrypted. What happens next?&rdquo; Follow the plan step by step and write down every point where someone hesitates, a number is missing or two people think they are in charge. Those gaps are the point of the exercise.</p>
+<p><strong>A real test restore, at least every quarter.</strong> Pick a system and restore it from backup, then time how long it takes. This is the only way to know whether your recovery targets are real. Attackers now go after backups first, which is why we recommend <a href="/immutable-backups">immutable backups and regular test restores</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="update"><div class="wrap"><div class="narrow">
+<h2>How often to update it</h2>
+
+<p>Review it at least once a year, and straight away after any of these:</p>
+<ul>
+<li>an incident or a near miss;</li>
+<li>a new main system, an office move or a change of IT provider;</li>
+<li>a key person leaving, or changing role;</li>
+<li>a change in what customers or insurers ask of you.</li>
+</ul>
+<p>Most updates take ten minutes: a phone number, a name, a new system added to the table.</p>
+
+</div></div></section>
+<section class="ar-sec" id="vs-dr"><div class="wrap"><div class="narrow">
+<h2>Business continuity versus disaster recovery</h2>
+
+<p>They are often confused, and the difference matters when you are deciding what to spend.</p>
+<p><strong>Disaster recovery</strong> is the technical part: getting systems and data back. Backups, restore procedures and recovery times. It is the IT provider&rsquo;s job to design and prove.</p>
+<p><strong>Business continuity</strong> is the whole business: keeping customers served and cash moving while the systems come back, and making the decisions only the owner can make. Disaster recovery sits inside it.</p>
+<p>A business with good backups and no continuity plan recovers its data but loses its customers. A business with a plan and no working backups has a very well organised bad week. You need both. Our <a href="/backup-dr">backup and disaster recovery</a> service covers the first; this template is where the second starts.</p>
+
+</div></div></section>
+<section class="ar-sec" id="cost"><div class="wrap"><div class="narrow">
+<h2>What an hour of downtime really costs</h2>
+
+<p>Two things add up when systems stop: revenue that is lost for good because customers go elsewhere, and wages paid for work that cannot be done. For a typical 40-person business on &euro;5m revenue, that comes to about &euro;1,700 an hour, or &euro;14,000 a working day, before anyone pays for the recovery itself.</p>
+<p>Work out your own figure with the <a href="/downtime-calculator">cost of downtime calculator</a>. If the cause is a cyber attack, the <a href="/cyber-risk-calculator">cyber risk calculator</a> adds the chance of it happening and the effect on what your business is worth.</p>
+<p>If something has already gone wrong, stop reading and go to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>How do you write a business continuity plan for a small business?</h3></summary><div class="a"><p>Agree the four or five activities that must not stop, list the systems and people each depends on, set how long each can be down, name a second person for every critical task, and write the first steps for the most likely incidents. Our free template takes you through it in seven short sections.</p></div></details>
+<details><summary><h3>What are the main parts of a business continuity plan?</h3></summary><div class="a"><p>Who to call, what must not stop, your systems and recovery targets, who can do what, first steps for likely incidents, how you will tell people, and a record of testing and review.</p></div></details>
+<details><summary><h3>How do you test a business continuity plan?</h3></summary><div class="a"><p>Run a one-hour tabletop exercise once a year, walking the team through a realistic scenario, and test-restore at least one system from backup every quarter. Write down every gap you find and fix it.</p></div></details>
+<details><summary><h3>How often should a business continuity plan be updated?</h3></summary><div class="a"><p>At least once a year, and straight away after an incident, a new system, an office move, a change of IT provider or a key person leaving.</p></div></details>
+<details><summary><h3>Is disaster recovery part of business continuity?</h3></summary><div class="a"><p>Yes. Disaster recovery is getting systems and data back. Business continuity is keeping the business running while that happens, and it includes disaster recovery.</p></div></details>
+<details><summary><h3>Do we need to tell the regulator if an incident involves personal data?</h3></summary><div class="a"><p>If personal data may have been exposed, GDPR generally requires the regulator to be told within 72 hours of becoming aware, unless the breach is unlikely to put anyone at risk. In Ireland that is the Data Protection Commission, in the UK the ICO. Take advice early.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679 (GDPR), Article 33</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/downtime-calculator"><span class="rk">Tool</span><span class="rt">Cost of Downtime Calculator</span><span class="rd">What an hour, a day and a week without your systems would cost you.</span></a><a class="rc" href="/backup-dr"><span class="rk">Cyber security service</span><span class="rt">Backup and Disaster Recovery</span><span class="rd">Protected, tested backups and a plan to get the business running again.</span></a><a class="rc" href="/immutable-backups"><span class="rk">Guide</span><span class="rt">Immutable Backups and Test Restores</span><span class="rd">Why attackers go after backups first, and how to make sure yours survive.</span></a><a class="rc" href="/been-hacked-first-24-hours"><span class="rk">Incident guide</span><span class="rt">Been Hacked? What to Do in the First 24 Hours</span><span class="rd">A calm, hour-by-hour plan for owners who think something is wrong.</span></a><a class="rc" href="/cyber-incident-response-plan"><span class="rk">Guide</span><span class="rt">Cyber Incident Response Plan</span><span class="rd">Who leads, who to call, and what to do in the first hours of an attack.</span></a><a class="rc" href="/cyber-risk-calculator"><span class="rk">Tool</span><span class="rt">Cyber Risk Calculator</span><span class="rd">What an attack would cost you, how likely it is, and what it does to business value.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Want someone to fill it in with you?</h2>
+  <p>A 20-minute call to go through your systems, your backups and the gaps that matter most. No jargon, no obligation.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/downtime-calculator">Work out your cost of downtime</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+        <a href="/downtime-calculator">Downtime Calculator</a>
+        <a href="/business-continuity-plan">Continuity Plan Template</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>
