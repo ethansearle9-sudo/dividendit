@@ -386,6 +386,7 @@ def build_article(p, cards):
         crumbs_schema(p['trail'])]
     if p.get('faqs'):
         schema.append(faq_schema(p['faqs']))
+    schema += p.get('extra_schema', [])
     if p.get('howto'):
         schema.append({'@context': 'https://schema.org', '@type': 'HowTo', 'name': p['howto']['name'],
                        'step': [{'@type': 'HowToStep', 'name': n, 'text': t} for n, t in p['howto']['steps']]})

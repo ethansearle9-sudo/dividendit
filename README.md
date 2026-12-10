@@ -14,6 +14,7 @@ so every one has the same layout, schema and tracking. Styles are in `assets/pag
     python3 tools/build_pages.py   # rebuild the pages from the content files
     node tools/shell.js            # drop in the shared nav and footer
     python3 tools/sitemap.py SLUG  # rebuild sitemap.xml, stamping SLUG as updated today
+    python3 tools/llms.py          # rebuild llms.txt (the site map for AI assistants) from the sitemap
 
 To add an article or service page, add an entry to the right content file (copy an existing one),
 run the three commands and commit. Do not edit the generated `.html` for these pages by hand:
@@ -25,6 +26,13 @@ the next build overwrites it. To list a new article on `/insights`, add its slug
 3. Remove the `noindex` line, then run `python3 tools/sitemap.py new-page`.
 
 Never edit content between `<!-- shell:... -->` markers inside a page; it is overwritten on deploy.
+
+Before building, make sure the clone has history (`git fetch --depth=1000 origin main` on a shallow
+clone): byline dates come from git, and a shallow clone stamps every page with today's date.
+
+## Forms
+Every form that posts to Formspree is covered by the spam trap in `assets/site.js`: a hidden
+`_gotcha` field plus a three-second minimum. Nothing to add per form.
 
 ## Housekeeping
 - Retired URLs are redirected in `netlify.toml`.
