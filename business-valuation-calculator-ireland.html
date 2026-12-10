@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Valuation Calculator Ireland (EBITDA Method, 2026)</title>
+  <meta name="description" content="Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it." />
+  <link rel="canonical" href="https://dividendit.com/business-valuation-calculator-ireland" />
+  <meta property="og:title" content="Business valuation calculator for Irish SMEs: what is your business worth?" />
+  <meta property="og:description" content="Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/business-valuation-calculator-ireland" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Business valuation calculator for Irish businesses", "description": "Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/business-valuation-calculator-ireland", "url": "https://dividendit.com/business-valuation-calculator-ireland", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Business valuation calculator", "item": "https://dividendit.com/business-valuation-calculator-ireland"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is my business worth in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Most private Irish businesses with a profit of a few hundred thousand euro or more are valued at a multiple of EBITDA. Across the UK and Ireland the average was 5.3 times in the first half of 2025, from about 3 times for smaller businesses to 8.5 times for the largest. Your sector, size and how much the business depends on you decide where you sit."}}, {"@type": "Question", "name": "What EBITDA multiple should I use for a small business?", "acceptedAnswer": {"@type": "Answer", "text": "For a business earning around &euro;200,000 of EBITDA, the published UK and Ireland figure is about 3.1 times. Multiples rise with size, so a business earning &euro;1 million to &euro;2 million will usually sell for noticeably more per euro of profit than one earning &euro;200,000."}}, {"@type": "Question", "name": "Is this calculator a formal valuation?", "acceptedAnswer": {"@type": "Answer", "text": "No. It shows a likely range based on published averages so you can see where you stand and what would move the number. For a sale, a tax event or a shareholder dispute you need a valuation from an accountant or corporate finance adviser."}}, {"@type": "Question", "name": "What is the difference between enterprise value and what I receive?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise value is the price for the business itself, free of debt and cash. What you receive for your shares is that figure, less any loans that have to be repaid, plus surplus cash, with adjustments for working capital. Then tax applies, although Revised Entrepreneur Relief can reduce Capital Gains Tax to 10 per cent on qualifying gains."}}, {"@type": "Question", "name": "How can I increase my business valuation?", "acceptedAnswer": {"@type": "Answer", "text": "Grow EBITDA, and reduce the risks a buyer prices in: dependence on you, reliance on a few customers, untidy accounts and undocumented systems. Fixing the risks often moves the price more than a year of extra profit, because it changes the multiple applied to all of it."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Business Valuation Calculator (Ireland)", "url": "https://dividendit.com/business-valuation-calculator-ireland", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@id": "https://dividendit.com/#org"}}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span>Business valuation calculator</div>
+  <div class="label">Calculator</div>
+  <h1>Business valuation calculator <em>for Irish businesses</em></h1>
+  <p class="ar-sub">Most private businesses in Ireland sell for a multiple of their EBITDA. Across the UK and Ireland that multiple averaged <strong>5.3 times</strong> in the first half of 2025, from about 3 times for a business earning &euro;200,000 to 8.5 times at &euro;10 million. Enter your figures below to see where yours is likely to sit, and which five things decide whether you land at the top or the bottom of the range.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>4 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#calculator">Work out what your business is worth</a></li><li><a href="#how-it-works">How the calculator works</a></li><li><a href="#multiples">EBITDA multiples by sector in the UK and Ireland</a></li><li><a href="#five-questions">Why the five questions matter more than the sector</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="calculator"><div class="wrap"><div class="narrow">
+<h2>Work out what your business is worth</h2>
+
+<style>
+.bv{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.8rem;margin:1.5rem 0;box-shadow:0 10px 30px rgba(26,25,23,.05)}
+.bv label{display:block;font-weight:600;font-size:.95rem;margin:1.1rem 0 .4rem;color:var(--text-dark)}
+.bv input[type=number],.bv select{width:100%;padding:.75rem .9rem;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:1rem;background:#fff}
+.bv .hint{font-size:.85rem;color:var(--text-muted);margin:.3rem 0 0}
+.bv fieldset{border:0;padding:0;margin:1.4rem 0 0}
+.bv legend{font-weight:600;font-size:.95rem;color:var(--text-dark);margin-bottom:.5rem}
+.bv .q{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--border);font-size:.97rem;line-height:1.5;font-weight:400;margin:0;cursor:pointer}
+.bv .q input{margin-top:.25rem;width:18px;height:18px;flex-shrink:0;accent-color:var(--accent-green)}
+.bv-out{margin-top:1.6rem;background:var(--off-white);border:1px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem}
+.bv-out .big{font-family:var(--font-display);font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.15;color:var(--text-dark);margin:.2rem 0 .4rem}
+.bv-out .row{display:flex;flex-wrap:wrap;gap:1rem 2rem;margin-top:.8rem}
+.bv-out .row div{min-width:150px}
+.bv-out .k{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);font-weight:700}
+.bv-out .v{font-size:1.15rem;font-weight:600;color:var(--text-dark)}
+.bv-out p{font-size:.97rem;margin:.9rem 0 0}
+.bv-warn{display:none;margin-top:.9rem;font-size:.93rem;color:var(--warn)}
+</style>
+<div class="bv" id="bv">
+  <label for="bv-ebitda">Your EBITDA for the last full year (&euro;)</label>
+  <input type="number" id="bv-ebitda" min="0" step="10000" value="500000" inputmode="numeric">
+  <p class="hint">Profit before interest, tax, depreciation and amortisation. Add back anything a buyer would not inherit, such as a one-off legal bill, and adjust your own pay to what it would cost to replace you.</p>
+
+  <label for="bv-sector">Your sector</label>
+  <select id="bv-sector"><option value="8.2">Software development (8.2x)</option><option value="7.6">IT services (7.6x)</option><option value="7.6">Healthcare and pharmaceuticals (7.6x)</option><option value="6.4">E-commerce and webshops (6.4x)</option><option value="5.9" selected>Business and professional services (5.9x)</option><option value="5.3">Agri and food (5.3x)</option><option value="5.3">Industrial and manufacturing (5.3x)</option><option value="4.1">Media and communication (4.1x)</option><option value="4.1">Hospitality and tourism (4.1x)</option><option value="4.0">Transport and logistics (4.0x)</option><option value="3.8">Construction and engineering (3.8x)</option><option value="3.5">Wholesale and distribution (3.5x)</option><option value="3.4">Retail (3.4x)</option></select>
+
+  <label for="bv-debt">Net debt: loans minus surplus cash (&euro;, optional)</label>
+  <input type="number" id="bv-debt" step="10000" value="0" inputmode="numeric">
+  <p class="hint">Enter a negative number if you hold more cash than debt. This turns the value of the business into what you would actually receive for your shares.</p>
+
+  <fieldset>
+    <legend>Five things a buyer checks. Tick the ones that are true today.</legend>
+    <label class="q"><input type="checkbox" class="bv-q" value="owner"> The business would run normally for a month without you: customers, suppliers and decisions included.</label>
+    <label class="q"><input type="checkbox" class="bv-q" value="recurring"> More than half of revenue is recurring or under contract.</label>
+    <label class="q"><input type="checkbox" class="bv-q" value="concentration"> No single customer is more than about a fifth of revenue.</label>
+    <label class="q"><input type="checkbox" class="bv-q" value="financials"> You have monthly management accounts and clean, reviewed year-end accounts.</label>
+    <label class="q"><input type="checkbox" class="bv-q" value="systems"> Your systems, suppliers and passwords are documented, backups are tested, and you could show a buyer how the business is protected from a cyber attack.</label>
+  </fieldset>
+
+  <div class="bv-out" aria-live="polite">
+    <div class="k">Where you would likely sit today</div>
+    <div class="big" id="bv-ev">&ndash;</div>
+    <div class="row">
+      <div><div class="k">Likely range</div><div class="v" id="bv-range">&ndash;</div></div>
+      <div><div class="k">Multiple applied</div><div class="v" id="bv-mult">&ndash;</div></div>
+      <div><div class="k">To you, after net debt</div><div class="v" id="bv-eq">&ndash;</div></div>
+    </div>
+    <p id="bv-gap"></p>
+    <p class="bv-warn" id="bv-small">Below about &euro;200,000 of EBITDA, small businesses are often sold on a multiple of the owner&rsquo;s total earnings rather than EBITDA, and the published figures thin out. Treat this result as a rough guide only.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var fmt=function(n){return '\u20ac'+Math.round(n).toLocaleString('en-IE');};
+  var el=function(id){return document.getElementById(id);};
+  var used=false;
+  function sizeMultiple(e){
+    // Dealsuite UK&I, H1 2025: 3.1x at EUR 200k EBITDA, 8.5x at EUR 10m.
+    // Between those points we interpolate on a log scale; outside them we hold the end value.
+    var lo=200000,hi=10000000;
+    var c=Math.min(Math.max(e,lo),hi);
+    return 3.1+(8.5-3.1)*Math.log(c/lo)/Math.log(hi/lo);
+  }
+  function run(){
+    var e=parseFloat(el('bv-ebitda').value)||0;
+    var sector=parseFloat(el('bv-sector').value)||5.3;
+    var debt=parseFloat(el('bv-debt').value)||0;
+    var qs=document.querySelectorAll('.bv-q'),score=0;
+    for(var i=0;i<qs.length;i++){if(qs[i].checked)score++;}
+    if(e<=0){el('bv-ev').textContent='Enter your EBITDA';el('bv-range').textContent='\u2013';el('bv-mult').textContent='\u2013';el('bv-eq').textContent='\u2013';el('bv-gap').textContent='';return;}
+    var mid=(sizeMultiple(e)+sector)/2;
+    var lo=mid*0.8,hi=mid*1.2;
+    var m=lo+(hi-lo)*score/5;
+    var ev=e*m;
+    el('bv-ev').textContent=fmt(ev);
+    el('bv-range').textContent=fmt(e*lo)+' to '+fmt(e*hi);
+    el('bv-mult').textContent=m.toFixed(1)+'x EBITDA';
+    el('bv-eq').textContent=fmt(ev-debt);
+    var step=e*(hi-lo)/5;
+    el('bv-gap').innerHTML = score<5
+      ? 'Each of the five you cannot tick yet is worth roughly <strong>'+fmt(step)+'</strong> on the price, on top of whatever you add to profit. Fixing all of them moves you to about <strong>'+fmt(e*hi)+'</strong>.'
+      : 'You can tick all five, which puts you at the top of the range for your size and sector. The remaining lever is growing EBITDA itself.';
+    el('bv-small').style.display = e<200000 ? 'block' : 'none';
+    if(!used){used=true;}
+  }
+  var tracked=false;
+  function track(){ if(tracked) return; tracked=true; try{trackEvent('calculator_used',{calculator:'business-valuation-ireland'});}catch(x){} }
+  ['bv-ebitda','bv-sector','bv-debt'].forEach(function(id){el(id).addEventListener('input',function(){run();track();});el(id).addEventListener('change',run);});
+  document.querySelectorAll('.bv-q').forEach(function(q){q.addEventListener('change',function(){run();track();});});
+  run();
+})();
+</script>
+
+<div class="note"><p><strong>This is a guide, not a valuation.</strong> It uses published averages for businesses like yours. A real buyer will look at your growth, your margins, your sector and your paperwork, and an adviser can give you a figure you can rely on.</p></div>
+
+</div></div></section>
+<section class="ar-sec" id="how-it-works"><div class="wrap"><div class="narrow">
+<h2>How the calculator works</h2>
+
+<p>The calculator does four things, and every number it uses is shown here so you can check it.</p>
+<ol>
+<li><strong>A multiple for your size.</strong> Bigger businesses sell for higher multiples. Dealsuite&rsquo;s survey of mid-market dealmakers puts the UK and Ireland multiple at 3.1 times EBITDA for a business earning &euro;200,000 and 8.5 times at &euro;10 million. For figures in between we estimate on a smooth curve between those two points.</li>
+<li><strong>A multiple for your sector.</strong> From the same survey: software and IT services sell highest, retail and wholesale lowest. The table below lists them all.</li>
+<li><strong>The midpoint of the two</strong>, with a range of 20 per cent either side. That range is our own assumption, set to reflect how differently two businesses of the same size and sector can be priced.</li>
+<li><strong>Where you sit in that range</strong>, decided by the five questions. Each one you tick moves you a fifth of the way from the bottom to the top. They are the five things that most often make a buyer lower their offer or walk away.</li>
+</ol>
+<p>Finally, it takes off net debt. The price a buyer agrees for the business is not what lands in your account: loans are repaid out of it, and surplus cash is usually added on top.</p>
+
+</div></div></section>
+<section class="ar-sec" id="multiples"><div class="wrap"><div class="narrow">
+<h2>EBITDA multiples by sector in the UK and Ireland</h2>
+
+<p>These are the average EBITDA multiples reported for the UK and Ireland in the first half of 2025. They are averages across deals of all sizes, so a smaller business will usually sit below its sector figure and a larger one above it.</p>
+<table class="cmp"><caption class="sr-only">Average EBITDA multiples by sector, UK and Ireland, H1 2025</caption>
+<thead><tr><th scope="col">Sector</th><th scope="col">Average multiple</th></tr></thead>
+<tbody><tr><td>Software development</td><td>8.2x</td></tr><tr><td>IT services</td><td>7.6x</td></tr><tr><td>Healthcare and pharmaceuticals</td><td>7.6x</td></tr><tr><td>E-commerce and webshops</td><td>6.4x</td></tr><tr><td>Business and professional services</td><td>5.9x</td></tr><tr><td>Agri and food</td><td>5.3x</td></tr><tr><td>Industrial and manufacturing</td><td>5.3x</td></tr><tr><td>Media and communication</td><td>4.1x</td></tr><tr><td>Hospitality and tourism</td><td>4.1x</td></tr><tr><td>Transport and logistics</td><td>4.0x</td></tr><tr><td>Construction and engineering</td><td>3.8x</td></tr><tr><td>Wholesale and distribution</td><td>3.5x</td></tr><tr><td>Retail</td><td>3.4x</td></tr><tr><td>All sectors</td><td>5.3x</td></tr></tbody></table>
+<p>Source: <a href="https://www.dealsuite.com/en/blogs/european-monitor-september-2025" target="_blank" rel="noopener">Dealsuite European M&amp;A Monitor, September 2025</a>, UK and Ireland figures for H1 2025, based on estimates from sell-side M&amp;A advisers.</p>
+
+</div></div></section>
+<section class="ar-sec" id="five-questions"><div class="wrap"><div class="narrow">
+<h2>Why the five questions matter more than the sector</h2>
+
+<p>Two businesses with the same profit in the same sector can sell for very different prices. The difference is almost always risk: how likely is it that the profit continues once you have gone?</p>
+<ul>
+<li><strong>You.</strong> If customers buy from you personally, or every decision goes through you, a buyer is paying for something that leaves on completion day. They will pay less, or hold back part of the price until you have proved it.</li>
+<li><strong>Recurring revenue.</strong> Contracted or repeat income is worth more than income you have to win again every year.</li>
+<li><strong>Customer concentration.</strong> If one customer could leave and take a quarter of your profit with them, the buyer prices that in.</li>
+<li><strong>Financial records.</strong> Clean monthly figures make due diligence quick and believable. Messy ones slow everything down and invite a lower offer.</li>
+<li><strong>Systems and security.</strong> Buyers now check how the business runs its technology and whether it could survive a cyber attack. Undocumented systems and untested backups show up as risk, and risk shows up in the price.</li>
+</ul>
+<p>The last one is where we help. To see what tidier, cheaper and better-documented IT would add to your profit and your multiple, try the <a href="/value-calculator">exit value impact calculator</a>. For the full picture of how buyers price a business, read <a href="/how-to-value-a-business-ireland">how to value a business in Ireland</a>, and for what to fix first, <a href="/increase-business-value-before-selling">how to increase the value of your business before you sell</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>How much is my business worth in Ireland?</h3></summary><div class="a"><p>Most private Irish businesses with a profit of a few hundred thousand euro or more are valued at a multiple of EBITDA. Across the UK and Ireland the average was 5.3 times in the first half of 2025, from about 3 times for smaller businesses to 8.5 times for the largest. Your sector, size and how much the business depends on you decide where you sit.</p></div></details>
+<details><summary><h3>What EBITDA multiple should I use for a small business?</h3></summary><div class="a"><p>For a business earning around &euro;200,000 of EBITDA, the published UK and Ireland figure is about 3.1 times. Multiples rise with size, so a business earning &euro;1 million to &euro;2 million will usually sell for noticeably more per euro of profit than one earning &euro;200,000.</p></div></details>
+<details><summary><h3>Is this calculator a formal valuation?</h3></summary><div class="a"><p>No. It shows a likely range based on published averages so you can see where you stand and what would move the number. For a sale, a tax event or a shareholder dispute you need a valuation from an accountant or corporate finance adviser.</p></div></details>
+<details><summary><h3>What is the difference between enterprise value and what I receive?</h3></summary><div class="a"><p>Enterprise value is the price for the business itself, free of debt and cash. What you receive for your shares is that figure, less any loans that have to be repaid, plus surplus cash, with adjustments for working capital. Then tax applies, although Revised Entrepreneur Relief can reduce Capital Gains Tax to 10 per cent on qualifying gains.</p></div></details>
+<details><summary><h3>How can I increase my business valuation?</h3></summary><div class="a"><p>Grow EBITDA, and reduce the risks a buyer prices in: dependence on you, reliance on a few customers, untidy accounts and undocumented systems. Fixing the risks often moves the price more than a year of extra profit, because it changes the multiple applied to all of it.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://www.dealsuite.com/en/blogs/european-monitor-september-2025" target="_blank" rel="noopener">Dealsuite European M&amp;A Monitor, September 2025</a>, Edition 6: UK and Ireland EBITDA multiples by sector and by deal size, H1 2025.</li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/how-to-value-a-business-ireland"><span class="rk">Owner guide</span><span class="rt">How to Value a Business in Ireland</span><span class="rd">EBITDA, multiples and what a buyer actually pays, in plain English.</span></a><a class="rc" href="/increase-business-value-before-selling"><span class="rk">Owner guide</span><span class="rt">How to Increase Your Business Value Before You Sell</span><span class="rd">The seven things a buyer prices in, and what to fix first.</span></a><a class="rc" href="/value-calculator"><span class="rk">Tool</span><span class="rt">Exit Value Impact Calculator</span><span class="rd">See what a change in earnings or risk does to enterprise value.</span></a><a class="rc" href="/exit-value"><span class="rk">Research</span><span class="rt">Why Most Owners Never Realise Their Value</span><span class="rd">What separates owners who sell well from those who never sell.</span></a><a class="rc" href="/ma-it-due-diligence"><span class="rk">Outsourced IT service</span><span class="rt">M&amp;A IT Due Diligence</span><span class="rd">A clear picture of the technology you are buying, before you sign.</span></a><a class="rc" href="/succession"><span class="rk">Research</span><span class="rt">Family Business Succession</span><span class="rd">Why handovers fail and how to plan one that works.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Want to know what your IT is doing to that number?</h2>
+  <p>Twenty minutes on how your technology looks to a buyer: what is documented, what is exposed, and what would move your multiple. No obligation.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

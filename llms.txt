@@ -1,0 +1,98 @@
+# Dividend IT
+
+> Outsourced IT support and cyber security for business owners and shareholders of companies with roughly 10 to 150 people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK (Winchester and Hampshire). Founded by Ethan Searle. Written for the person who signs the cheque: what technology costs, what it risks, and what it does to the value of the business.
+
+Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it
+
+## Tools
+
+- [Business Valuation Calculator Ireland (EBITDA Method, 2026)](https://dividendit.com/business-valuation-calculator-ireland): Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it.
+- [Exit Value Impact Calculator](https://dividendit.com/value-calculator): See what your IT is worth at exit. Every euro of recurring profit becomes a multiple of enterprise value. Free calculator for shareholders.
+- [In-House vs Outsourced IT Cost Calculator](https://dividendit.com/cost-calculator): An outsourced IT cost calculator for business owners: see what you would actually save against hiring in-house. Free and interactive.
+
+## Where we work
+
+- [IT Support Dublin: Outsourced IT and Cyber Security](https://dividendit.com/it-support-dublin): IT support Dublin: outsourced IT and cyber security for businesses of 10 to 150 people, for owners who cannot outbid the multinationals for IT staff.
+- [IT Support Ennis and Shannon: Outsourced IT and Security](https://dividendit.com/it-support-ennis-shannon): IT support Clare: outsourced IT and cyber security for Ennis, Shannon and across the county, with cover that does not depend on one person being free.
+- [IT Support Galway: Outsourced IT and Cyber Security](https://dividendit.com/it-support-galway): IT support Galway: outsourced IT and cyber security for businesses of 10 to 150 people, including the medtech cluster and the companies that supply it.
+- [IT Support Limerick: Outsourced IT and Cyber Security](https://dividendit.com/it-support-limerick): IT support Limerick: outsourced IT and cyber security for Mid-West businesses of 10 to 150 people, built around manufacturing and the Shannon corridor.
+- [IT Support Winchester: Outsourced IT and Cyber Security](https://dividendit.com/it-support-winchester): IT support Winchester: outsourced IT and cyber security for Hampshire businesses of 10 to 150 people, without London rates or London response times.
+
+## Industries
+
+- [IT Support for Distribution and Wholesale Businesses](https://dividendit.com/it-support-distribution): IT support for distribution and wholesale, where an outage means an order is not placed and the product is not on the shelf.
+- [IT Support for FMCG and Food Producers](https://dividendit.com/it-support-fmcg): IT support for food producers and FMCG brands, built around retailer supply chains, seasonal peaks and traceability.
+- [IT Support for Financial Services and Wealth Firms](https://dividendit.com/it-support-financial-services): IT support for financial services, wealth management and insurance firms, where a compromised mailbox is a client trust incident.
+- [IT Support for Manufacturing Businesses](https://dividendit.com/it-support-manufacturing): IT support for manufacturing, planned around production rather than imposed on it, with cover across every shift.
+- [IT Support for Medical, Healthcare and Life Sciences](https://dividendit.com/it-support-medical): IT support for medical practices, device distributors and life sciences suppliers, where patient data carries the highest obligations.
+
+## Owner guides and research
+
+- [Cyber Attack Statistics for Small Businesses](https://dividendit.com/cyber-risk): The cyber risk facing small and medium businesses, from the most reliable recent data: how often businesses are hit, how attackers get in and what it costs.
+- [Do You Need an IT Manager? What One Really Costs](https://dividendit.com/do-i-need-an-it-manager): Do I need an IT manager? What the role costs in Ireland in 2026, the full cost of the hire once everything is counted, and when hiring is the right answer.
+- [Family Business Succession — Why Handovers Fail](https://dividendit.com/succession): Why family business handovers fail, and the part technology plays in whether the next generation inherits an asset or a liability.
+- [How Much Does Outsourced IT Cost? A Plain Answer](https://dividendit.com/outsourced-it-cost): The cost of outsourcing IT services explained: how it is priced, what moves the number up or down, and how to compare two quotes that look nothing alike.
+- [How to Increase Business Value Before Selling (Ireland)](https://dividendit.com/increase-business-value-before-selling): How to increase the value of your business before selling: the seven things Irish buyers price in, from owner dependence to IT and cyber risk, and what to fix first.
+- [How to Value a Business in Ireland (EBITDA Multiples)](https://dividendit.com/how-to-value-a-business-ireland): How to value a business in Ireland in plain English: EBITDA, the multiples Irish and UK businesses sell for in 2025, adjustments buyers make, and what you actually receive.
+- [Insights for Business Owners](https://dividendit.com/insights): Plain-English guides for business owners and shareholders on cybersecurity, fraud, outsourced IT and using technology to build what the business is worth.
+- [Outsourced IT That Builds Business Value: Owner's Guide](https://dividendit.com/guide): The business owner's guide to outsourced IT: what good looks like, what it costs, and how technology either builds the value of your business or quietly drains it.
+- [Own vs Rent: The Real Economics of Your Compute](https://dividendit.com/own-vs-rent-compute): Cloud vs owned infrastructure for SMBs in 2026: repatriation data, real TCO numbers, capitalising vs expensing compute, and when each side wins.
+- [The True Cost of a Cyber Attack on a Business](https://dividendit.com/true-cost): The true cost of a cyber attack on a business: direct recovery, payment fraud, downtime, lost opportunities and the effect on what the business is worth.
+- [Why 49% of Businesses Fail Before Year Five](https://dividendit.com/startup-survival): Why around half of new businesses fail before year five — and how getting IT and cybersecurity right from day one changes the odds for founders.
+- [Why 70% of Owners Never Realise Their Business Value](https://dividendit.com/exit-value): Most business owners never realise the value they've built at exit. How IT governance and technology affect your enterprise value.
+
+## Cyber incidents and fraud
+
+- [Been Hacked? What to Do in the First 24 Hours](https://dividendit.com/been-hacked-first-24-hours): A calm, step-by-step plan for business owners who think they have been hacked: what to do in the first hour, who to call, what to report and what not to do.
+- [Cyber Insurance for Small Business Explained](https://dividendit.com/cyber-insurance): Cyber insurance for small business explained: what policies cover and exclude, the security controls insurers ask about and how they affect your cover.
+- [How to Spot a Phishing Email: A Business Guide](https://dividendit.com/how-to-spot-a-phishing-email): How to spot a phishing email and know if an email is fraudulent: a ten-second check for staff, real examples businesses receive, and what to do if someone clicks.
+- [How to Tell If Your Business Has Been Hacked](https://dividendit.com/signs-your-business-has-been-hacked): How do you know if your computer systems have been compromised? Twelve warning signs in email, devices, money and accounts, and a 15-minute check any owner can run.
+- [Invoice Fraud: How It Works and How to Stop It](https://dividendit.com/invoice-fraud): Invoice fraud and business email compromise explained for owners: how criminals redirect supplier payments, why it works and the controls that stop it.
+- [Man-in-the-Middle Attacks and Email Interception](https://dividendit.com/email-interception-man-in-the-middle): What a man-in-the-middle attack is, how criminals intercept business email and payments, why basic multi-factor sign-in is not enough and what stops it.
+
+## Company
+
+- [About — Why Dividend IT Exists](https://dividendit.com/about): Built by an operator who watched value slip away, and spent a decade learning how owners keep it. Why Dividend IT exists, and what we mean by an IT partner.
+- [Contact — Book a Call](https://dividendit.com/contact): Book a free 20-minute call about your IT support, or send a message. No obligation, no hard sell, no jargon.
+- [Outsourced IT & Cybersecurity](https://dividendit.com/): Outsourced IT support and cybersecurity that pays back. For owners who want technology to protect the business, drive efficiency and build enterprise value.
+- [Outsourced IT Services](https://dividendit.com/services): Outsourced IT services and cybersecurity for SMBs: service desk, security, Microsoft 365 and infrastructure, on rolling monthly contracts with no lock-in.
+- [Privacy Policy](https://dividendit.com/privacy): How Dividend IT collects, uses and protects your personal data, which cookies the site uses, and how to exercise your rights under GDPR.
+- [Where We Work: IT Support Across Ireland](https://dividendit.com/where-we-work): IT support Ireland, the UK and South Africa. The local argument is different in each place, so each has its own page.
+- [Who We Serve: Industries We Support](https://dividendit.com/who-we-serve): Industry IT support from Dividend IT: distribution, manufacturing, financial services, medical and FMCG, and what is different about technology in each.
+
+## Services
+
+- [AI for Business: Copilot, ChatGPT and Claude Set Up Safely](https://dividendit.com/ai-for-business): AI for business, set up safely: Microsoft Copilot, ChatGPT and Claude chosen for the right jobs, data permissions tidied first, and clear rules so your team gets the gains without the leaks.
+- [Backup and Disaster Recovery for Business](https://dividendit.com/backup-dr): Backup and disaster recovery for business: protected, tested backups of Microsoft 365, devices and servers, with recovery targets and a business continuity plan.
+- [Business Telephony and Cloud Phone Systems](https://dividendit.com/telephony): Business telephony and cloud phone systems: professional call handling from desk, laptop or mobile, with Microsoft Teams integration and one team accountable.
+- [Business WiFi: Design, Installation and Management](https://dividendit.com/wifi): Business WiFi designed from a proper survey, professionally installed and remotely managed: fast, secure wireless in every corner of your office or warehouse.
+- [CRM Consultant: Selection and Implementation](https://dividendit.com/crm): An independent CRM consultant for business: vendor-neutral selection, clean implementation, data migration and adoption, so your pipeline becomes a verifiable asset.
+- [Co-Managed Cyber Security: Backup for Your IT Team](https://dividendit.com/co-managed-cyber): Co-managed cyber security adds specialist tools, monitoring and incident response to your internal IT team, with clear responsibilities and no gaps.
+- [Co-Managed IT Services and Support](https://dividendit.com/co-managed-it): Co-managed IT support works alongside your internal IT person or team: specialist skills, enterprise tools, project capacity and cover when they are busy or away.
+- [Communication and Collaboration Tools for Business](https://dividendit.com/communication-collaboration): Collaboration tools for business &mdash; Microsoft 365, Teams, telephony and CRM &mdash; chosen, set up and managed by one partner so that they work together.
+- [Cyber Due Diligence for Mergers and Acquisitions](https://dividendit.com/ma-cyber-due-diligence): Cyber due diligence for buyers, investors and sellers: the target's real cyber risk identified, costed and planned for before the deal closes.
+- [Cyber Security Governance and NIS2 Compliance](https://dividendit.com/governance-cyber): Cyber security governance for business: practical policies, supplier risk management, board reporting and evidence for NIS2, GDPR, insurers and customers.
+- [Cyber Security Risk Assessment for Business](https://dividendit.com/cyber-risk-assessment): A cyber security risk assessment for business owners: your real exposure identified, rated by business impact and turned into a prioritised 90-day roadmap.
+- [Cyber Security for Small Business: The Owner's Guide](https://dividendit.com/outsourced-cyber): Cyber security for small business in plain English: what actually goes wrong, the handful of controls that matter, and when outsourced cyber security makes sense.
+- [Endpoint Security, EDR and Patch Management](https://dividendit.com/endpoint-security): Managed endpoint security for business: endpoint detection and response (EDR), patch management, email security and web filtering on every device.
+- [IT Consulting and Project Management Services](https://dividendit.com/it-consulting): IT consulting and project management for business: office moves, server and network upgrades, migrations and technology selection, delivered on time and on budget.
+- [IT Procurement and Hardware Supply for Business](https://dividendit.com/it-procurement): IT procurement for business: independent advice on what to buy, trade pricing on hardware, software and Microsoft licences, and devices delivered ready to use.
+- [IT Strategy and Roadmap Consulting](https://dividendit.com/it-strategy): IT strategy consulting for business owners: an honest review of where you are and a prioritised technology roadmap tied to your business plan, budget and exit.
+- [IT and Technology Due Diligence for M&A](https://dividendit.com/ma-it-due-diligence): IT due diligence for buyers, investors and sellers: a clear picture of systems, risks, licensing and integration cost before the deal is done.
+- [Identity and Access Management for Business](https://dividendit.com/iam): Identity and access management for business: multi-factor authentication, conditional access, single sign-on and privileged access management, managed for you.
+- [LEO Grant IT Partner Ireland: Digital for Business](https://dividendit.com/leo-grant): LEO grants for Irish small businesses: which schemes fund technology, what they cover, and how to use one without wasting the money.
+- [M&A IT Integration and Strategy](https://dividendit.com/ma-it-strategy): M&A IT integration, planned and delivered: from pre-deal assessment through to combining systems, data and people once it closes.
+- [Managed Cyber Security Services for Business](https://dividendit.com/fully-managed-cyber): Fully managed cyber security services for businesses of 10 to 150 people: the tools, the monitoring, the response and the reporting under one accountable partner.
+- [Managed Detection and Response (MDR) for Business](https://dividendit.com/detection-response): Managed detection and response for business: monitoring across devices, email and accounts, with analysts who investigate, contain and report in plain English.
+- [Managed IT Services: Fully Managed IT Support](https://dividendit.com/fully-managed-it): Fully managed IT services for businesses of 10 to 150 people: help desk, devices, Microsoft 365, security, servers and suppliers for one all-inclusive monthly fee.
+- [Managed Network Services for Business](https://dividendit.com/network-wifi): Managed network services for business: switches, routers, firewalls and WiFi designed, documented and monitored so that your network simply works.
+- [Managed Server Support and Monitoring](https://dividendit.com/proactive-server): Managed server support for business: continuous monitoring, tested patching, backup verification and capacity planning for physical, virtual and cloud servers.
+- [Microsoft 365 for Business: Support and Migration](https://dividendit.com/microsoft-365): Microsoft 365 for business, done properly: licences matched to roles, security actually switched on, migration handled end to end and day-to-day support included.
+- [Network Security and Managed Firewall for Business](https://dividendit.com/network-security): Managed network security for business: firewall management, network segmentation, secure WiFi and secure remote access, designed, monitored and kept up to date.
+- [Outsourced IT Service Desk and Help Desk Support](https://dividendit.com/service-desk): An outsourced IT service desk for business: responsive help desk support by phone, email and remote access, plus user administration and asset management.
+- [Outsourced IT Services: What You Get and What It Costs](https://dividendit.com/outsourced-it): Outsourced IT services for business owners: what is included, what it costs, how fully managed and co-managed IT differ, and how to choose a partner.
+- [Penetration Testing Services for Business](https://dividendit.com/pen-testing): Penetration testing services for business: independent testers simulate real attacks on your networks, web applications and people, with clear, prioritised findings.
+- [Private Cloud and Owned Infrastructure for Business](https://dividendit.com/private-cloud): Private cloud for business: infrastructure you own, hosted in a data centre and fully managed, for steady workloads where renting forever costs more.
+- [Proactive IT Support for PCs and Laptops](https://dividendit.com/proactive-pc): Proactive IT support for business PCs and laptops: monitoring, automated patching, remote fixes and lifecycle planning that prevent problems before they start.
+- [Public Cloud Services and Cloud Migration](https://dividendit.com/public-cloud): Public cloud services for business: the right workloads placed in the cloud, migrated safely and managed with cost governance, so the bill reflects what you use.
+- [Virtual CIO and Fractional CIO Services](https://dividendit.com/cio-as-a-service): A virtual CIO, or fractional CIO, who owns your technology strategy, reports to the board and holds your suppliers to account.
