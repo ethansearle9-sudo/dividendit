@@ -152,13 +152,22 @@ PAGES = [
 
 dict(
     kind='article', slug='business-continuity-plan',
-    title='Business Continuity Plan for a Small Business (Free Template) | Dividend IT',
+    title='Business Continuity Plan Template (Free) | Dividend IT',
     og_title='Business continuity plan for a small business, with a free template',
     meta='How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash.',
     card_kind='Pillar guide', card_title='Business Continuity Plan for a Small Business',
     card_desc='What goes in it, how to test it, and a free Word and PDF template.',
     trail=[('Insights', '/insights'), ('Business continuity plan', '/business-continuity-plan')],
     eyebrow='Business continuity', read=10,
+    extra_schema=[{
+        '@context': 'https://schema.org', '@type': 'DigitalDocument',
+        'name': 'Business Continuity Plan Template',
+        'description': 'A free seven-section business continuity plan template for businesses of 10 to 150 people, in Word and PDF.',
+        'url': 'https://dividendit.com/business-continuity-plan#template',
+        'encodingFormat': ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/pdf'],
+        'isAccessibleForFree': True,
+        'author': {'@id': 'https://dividendit.com/#org'},
+    }],
     h1='Business continuity plan for a small business, <em>with a free template</em>',
     sub='A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of 10 to 150 people it should fit on a few pages, and it is mostly about your systems, your people and your cash.',
     sections=[
@@ -234,13 +243,21 @@ dict(
 
 dict(
     kind='article', slug='downtime-calculator',
-    title='Cost of Downtime Calculator for Small Businesses | Dividend IT',
+    title='Cost of Downtime Calculator | Dividend IT',
     og_title='Cost of downtime calculator: what does an hour offline cost your business?',
     meta='A free cost of downtime calculator for business owners: what an hour, a day and a week without your systems would cost in lost revenue and idle staff.',
     card_kind='Tool', card_title='Cost of Downtime Calculator',
     card_desc='What an hour, a day and a week without your systems would cost you.',
     trail=[('Insights', '/insights'), ('Business continuity plan', '/business-continuity-plan'), ('Downtime calculator', '/downtime-calculator')],
     eyebrow='Calculator', read=3, mid_cta=False,
+    extra_schema=[{
+        '@context': 'https://schema.org', '@type': 'WebApplication',
+        'name': 'Cost of Downtime Calculator',
+        'url': 'https://dividendit.com/downtime-calculator',
+        'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Any',
+        'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
+        'provider': {'@id': 'https://dividendit.com/#org'},
+    }],
     h1='Cost of downtime calculator: <em>what does an hour offline cost you?</em>',
     sub='Enter a few numbers about your business and see what an hour, a day and a week without your systems would cost in lost revenue and wages paid for work that cannot be done. It runs in your browser and nothing is stored.',
     sections=[

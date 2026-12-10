@@ -7,7 +7,7 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 ## Tools
 
 - [Business Valuation Calculator Ireland (EBITDA Method, 2026)](https://dividendit.com/business-valuation-calculator-ireland): Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it.
-- [Cost of Downtime Calculator for Small Businesses](https://dividendit.com/downtime-calculator): A free cost of downtime calculator for business owners: what an hour, a day and a week without your systems would cost in lost revenue and idle staff.
+- [Cost of Downtime Calculator](https://dividendit.com/downtime-calculator): A free cost of downtime calculator for business owners: what an hour, a day and a week without your systems would cost in lost revenue and idle staff.
 - [Cyber Risk Calculator for Business Owners](https://dividendit.com/cyber-risk-calculator): A free cyber risk calculator for business owners: estimate what a cyber attack would cost your business, how likely it is, and what it would do to the value of the business.
 - [Exit Value Impact Calculator](https://dividendit.com/value-calculator): See what your IT is worth at exit. Every euro of recurring profit becomes a multiple of enterprise value. Free calculator for shareholders.
 - [In-House vs Outsourced IT Cost Calculator](https://dividendit.com/cost-calculator): An outsourced IT cost calculator for business owners: see what you would actually save against hiring in-house. Free and interactive.
@@ -68,7 +68,7 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 
 - [AI for Business: Copilot, ChatGPT and Claude Set Up Safely](https://dividendit.com/ai-for-business): AI for business, set up safely: Microsoft Copilot, ChatGPT and Claude chosen for the right jobs, data permissions tidied first, and clear rules so your team gets the gains without the leaks.
 - [Backup and Disaster Recovery for Business](https://dividendit.com/backup-dr): Backup and disaster recovery for business: protected, tested backups of Microsoft 365, devices and servers, with recovery targets and a business continuity plan.
-- [Business Continuity Plan for a Small Business (Free Template)](https://dividendit.com/business-continuity-plan): How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash.
+- [Business Continuity Plan Template (Free)](https://dividendit.com/business-continuity-plan): How to write a business continuity plan for a small business in an afternoon, with a free Word and PDF template built around your IT, your people and your cash.
 - [Business Telephony and Cloud Phone Systems](https://dividendit.com/telephony): Business telephony and cloud phone systems: professional call handling from desk, laptop or mobile, with Microsoft Teams integration and one team accountable.
 - [Business WiFi: Design, Installation and Management](https://dividendit.com/wifi): Business WiFi designed from a proper survey, professionally installed and remotely managed: fast, secure wireless in every corner of your office or warehouse.
 - [CRM Consultant: Selection and Implementation](https://dividendit.com/crm): An independent CRM consultant for business: vendor-neutral selection, clean implementation, data migration and adoption, so your pipeline becomes a verifiable asset.
