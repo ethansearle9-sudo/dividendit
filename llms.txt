@@ -24,8 +24,10 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 - [IT Support for Distribution and Wholesale Businesses](https://dividendit.com/it-support-distribution): IT support for distribution and wholesale, where an outage means an order is not placed and the product is not on the shelf.
 - [IT Support for FMCG and Food Producers](https://dividendit.com/it-support-fmcg): IT support for food producers and FMCG brands, built around retailer supply chains, seasonal peaks and traceability.
 - [IT Support for Financial Services and Wealth Firms](https://dividendit.com/it-support-financial-services): IT support for financial services, wealth management and insurance firms, where a compromised mailbox is a client trust incident.
+- [IT Support for Hotels and Hospitality Groups](https://dividendit.com/it-support-hospitality): IT support for hotel and hospitality groups run from a central office: guest WiFi, staff roaming between properties, PMS and card payments.
 - [IT Support for Manufacturing Businesses](https://dividendit.com/it-support-manufacturing): IT support for manufacturing, planned around production rather than imposed on it, with cover across every shift.
 - [IT Support for Medical, Healthcare and Life Sciences](https://dividendit.com/it-support-medical): IT support for medical practices, device distributors and life sciences suppliers, where patient data carries the highest obligations.
+- [IT Support for Non-Profits, Charities and Social Enterprises](https://dividendit.com/it-support-nonprofits): IT support for non-profits, charities and social enterprises, where every euro of overhead answers to a funder and beneficiary data must be protected.
 
 ## Owner guides and research
 
@@ -59,7 +61,7 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 - [Outsourced IT Services](https://dividendit.com/services): Outsourced IT services and cybersecurity for SMBs: service desk, security, Microsoft 365 and infrastructure, on rolling monthly contracts with no lock-in.
 - [Privacy Policy](https://dividendit.com/privacy): How Dividend IT collects, uses and protects your personal data, which cookies the site uses, and how to exercise your rights under GDPR.
 - [Where We Work: IT Support Across Ireland](https://dividendit.com/where-we-work): IT support Ireland, the UK and South Africa. The local argument is different in each place, so each has its own page.
-- [Who We Serve: Industries We Support](https://dividendit.com/who-we-serve): Industry IT support from Dividend IT: distribution, manufacturing, financial services, medical and FMCG, and what is different about technology in each.
+- [Who We Serve: Industries We Support](https://dividendit.com/who-we-serve): Industry IT support from Dividend IT: distribution, manufacturing, FMCG, financial services, medical, hotels and non-profits, and what is different about each.
 
 ## Services
 

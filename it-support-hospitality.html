@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Support for Hotels and Hospitality Groups</title>
+  <meta name="description" content="IT support for hotel and hospitality groups run from a central office: guest WiFi, staff roaming between properties, PMS and card payments." />
+  <link rel="canonical" href="https://dividendit.com/it-support-hospitality" />
+  <meta property="og:title" content="IT Support for Hotels and Hospitality Groups" />
+  <meta property="og:description" content="IT support for hotel and hospitality groups run from a central office: guest WiFi, staff roaming between properties, PMS and card payments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dividendit.com/it-support-hospitality" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "IT Support for Hotels and Hospitality", "serviceType": "IT Support for Hotels and Hospitality", "description": "IT support for hotel and hospitality groups run from a central office: guest WiFi, staff roaming between properties, PMS and card payments.", "url": "https://dividendit.com/it-support-hospitality", "provider": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}], "audience": {"@type": "BusinessAudience", "name": "Business owners and shareholders"}, "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Person", "@id": "https://dividendit.com/#author", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT", "description": "Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.", "worksFor": {"@id": "https://dividendit.com/#org"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Who We Serve", "item": "https://dividendit.com/who-we-serve"}, {"@type": "ListItem", "position": 3, "name": "Hotels and Hospitality", "item": "https://dividendit.com/it-support-hospitality"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can you fix guest WiFi without replacing everything?", "acceptedAnswer": {"@type": "Answer", "text": "Often, yes. Most poor hotel WiFi comes from access points in the wrong places, guest and staff traffic sharing one network, or an internet line that was sized years ago. We survey first and replace only what the survey says needs it. Where the internet line itself is the limit, we tell you and help you take it up with your provider."}}, {"@type": "Question", "name": "What does seamless roaming between properties actually mean?", "acceptedAnswer": {"@type": "Answer", "text": "A manager walks into any hotel in the group and their laptop and phone join the staff network on their own, with the same sign-in, and they can reach the same systems and printers. No asking reception for a password and no calling IT."}}, {"@type": "Question", "name": "Do you support the property management system?", "acceptedAnswer": {"@type": "Answer", "text": "We support everything around it: the devices, network, access and backups, and we deal with the vendor on your behalf when something breaks. The vendor still owns the software itself."}}, {"@type": "Question", "name": "Our hotels never close. Does support?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hotels run nights, weekends and holidays, and the cover has to match. Agree with us which issues are urgent at 2am and which can wait for the morning."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "Per user, per month, tools included, depending on headcount, properties and what is in place. Twenty minutes gives an honest number, and contracts roll monthly."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="sv-hero"><div class="wrap">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/who-we-serve">Who We Serve</a><span>/</span>Hotels and Hospitality</div>
+  <div class="sv-hero-grid">
+    <div>
+      <div class="label">Who We Serve</div>
+      <h1>IT support for <em>hotels and hospitality groups</em></h1>
+      <p class="sv-lead">A hotel group is run from two places at once: a central office that owns finance, reservations and standards, and a small management team at every property who have to deliver on them tonight. We support hospitality groups of roughly 10 to 150 central and management staff, so every property runs the same way, guests get WiFi that just works, and your people can walk into any of your hotels and carry on working.</p>
+      <div class="actions"><a class="btn" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="#included">See what's included</a></div>
+    </div>
+    <aside class="glance" aria-label="At a glance"><h2>At a glance</h2><dl><dt>Who this is for</dt><dd>Hotel and hospitality groups with a central office and managers at each property</dd><dt>What is usually at stake</dt><dd>Guest WiFi, the property management system, card payments and bookings</dd><dt>The operating model</dt><dd>Central operations setting the standard, key managers running each site</dd><dt>How it works</dt><dd>One standard across every property, supported remotely, around the clock</dd></dl></aside>
+  </div>
+</div></section>
+<section class="blk"><div class="wrap"><div class="narrow prose">
+  <div class="label">Why hospitality is different</div>
+  <h2 class="h2">Your guests judge the WiFi before they judge the room.</h2>
+  <p>In most businesses, the network is something staff complain about. In a hotel, it is something guests review. Slow or patchy WiFi shows up in the stars you are rated on, and a guest who cannot connect at 11pm does not ring IT. They ring reception, and reception cannot fix it.</p><p>Groups add a second problem. Finance, revenue and operations managers do not sit still. They move between properties all week, and every time they walk into another hotel they expect their laptop and phone to connect, find the printer and reach the systems they use, without a password on a sticky note at the front desk. In one South African hotel group we supported, senior staff were rolling from one property to the next every day. Seamless roaming was not a nice-to-have. It was how the group was run.</p><p>Then there is the standard. Central operations sets how things should work, but each property has a handful of key managers and no IT person. If every hotel has drifted into its own set of devices, passwords and workarounds, the centre cannot see problems until a guest does.</p><p><strong>What a group needs is one design, rolled out the same way everywhere, and watched from the centre.</strong></p>
+  <p class="pillar-note">This is one of the industries we work in. The others, and what is different about each, are on our <a href="/who-we-serve">managed IT services by industry</a> page.</p>
+  
+</div></div></section>
+<section class="blk alt" id="included"><div class="wrap">
+  <div class="label">What's included</div>
+  <h2 class="h2">What matters in a hotel group</h2>
+  
+  <div class="grid3"><div class="card"><span class="tick">&#10003;</span><h3>Guest WiFi that is fast and separate</h3><p>Guest traffic kept apart from staff, payments and back-office systems, and sized for a full house, not a quiet Tuesday.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Staff roaming across every property</h3><p>One sign-in that works in any of your hotels, so managers moving between sites connect without asking anyone.</p></div><div class="card"><span class="tick">&#10003;</span><h3>The same standard at every site</h3><p>Devices, networks and access built from one template, so the central team can see every property the same way.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Front-of-house systems protected</h3><p>The property management system, point of sale and card terminals kept up and kept apart from everything else.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Cover when hotels are busy</h3><p>Hotels run nights, weekends and holidays. Support has to as well.</p></div><div class="card"><span class="tick">&#10003;</span><h3>One predictable bill</h3><p>Per user, per month, tools included, rolling monthly.</p></div></div>
+</div></section>
+<section class="blk dark"><div class="wrap">
+  <div class="label">How it works</div>
+  <h2 class="h2">How we start with a hotel group</h2>
+  <div class="steps"><div class="step"><h3>Walk the properties</h3><p>Map what each hotel actually has: networks, access points, devices and who uses what.</p></div><div class="step"><h3>Set one standard</h3><p>Agree the design with central operations: guest and staff networks, roaming, sign-in and what every site must have.</p></div><div class="step"><h3>Roll it out property by property</h3><p>Starting with the site causing the most guest complaints, without disturbing occupied rooms.</p></div><div class="step"><h3>Watch it from the centre</h3><p>Monitoring across every property, so problems are fixed before a guest or manager notices.</p></div></div>
+</div></section>
+<section class="blk alt"><div class="wrap"><div class="split">
+  <div><div class="label">What it's worth</div><h2 class="h2">What this is worth to a hotel group</h2><p class="intro">In hospitality, technology shows up in revenue and reviews, not just in IT costs.</p></div>
+  <ul class="vlist"><li><strong>It protects your ratings</strong>WiFi is one of the things guests mention most. Fixing it is one of the cheapest ways to protect your scores.</li><li><strong>It gives managers their time back</strong>Senior people who move between properties work from any hotel the moment they arrive.</li><li><strong>It makes the group easier to run</strong>One standard means the centre can see, compare and fix every property the same way.</li><li><strong>It protects card payments</strong>Keeping card terminals and payment systems apart from guest and staff networks reduces your exposure if something goes wrong.</li></ul>
+</div></div></section>
+<section class="blk"><div class="wrap">
+  <div class="label">Is it right for you?</div>
+  <h2 class="h2">An honest fit check</h2>
+  <div class="fit"><div class="yes"><h3>A good fit if</h3><ul><li>Y</li><li>o</li><li>u</li><li> </li><li>r</li><li>u</li><li>n</li><li> </li><li>a</li><li> </li><li>g</li><li>r</li><li>o</li><li>u</li><li>p</li><li> </li><li>o</li><li>f</li><li> </li><li>h</li><li>o</li><li>t</li><li>e</li><li>l</li><li>s</li><li>,</li><li> </li><li>l</li><li>o</li><li>d</li><li>g</li><li>e</li><li>s</li><li> </li><li>o</li><li>r</li><li> </li><li>h</li><li>o</li><li>s</li><li>p</li><li>i</li><li>t</li><li>a</li><li>l</li><li>i</li><li>t</li><li>y</li><li> </li><li>v</li><li>e</li><li>n</li><li>u</li><li>e</li><li>s</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>a</li><li> </li><li>c</li><li>e</li><li>n</li><li>t</li><li>r</li><li>a</li><li>l</li><li> </li><li>o</li><li>f</li><li>f</li><li>i</li><li>c</li><li>e</li><li>.</li></ul></div><div class="no"><h3>Probably not the right fit if</h3><ul><li>E</li><li>a</li><li>c</li><li>h</li><li> </li><li>p</li><li>r</li><li>o</li><li>p</li><li>e</li><li>r</li><li>t</li><li>y</li><li> </li><li>h</li><li>a</li><li>s</li><li> </li><li>a</li><li> </li><li>f</li><li>e</li><li>w</li><li> </li><li>k</li><li>e</li><li>y</li><li> </li><li>m</li><li>a</li><li>n</li><li>a</li><li>g</li><li>e</li><li>r</li><li>s</li><li> </li><li>a</li><li>n</li><li>d</li><li> </li><li>n</li><li>o</li><li> </li><li>I</li><li>T</li><li> </li><li>p</li><li>e</li><li>r</li><li>s</li><li>o</li><li>n</li><li>.</li></ul></div></div>
+</div></section>
+<section class="blk alt"><div class="wrap"><div class="narrow">
+  <div class="label">Questions owners ask</div>
+  <h2 class="h2">Frequently asked questions</h2>
+  <div class="faq">
+<details><summary><h3>Can you fix guest WiFi without replacing everything?</h3></summary><div class="a"><p>Often, yes. Most poor hotel WiFi comes from access points in the wrong places, guest and staff traffic sharing one network, or an internet line that was sized years ago. We survey first and replace only what the survey says needs it. Where the internet line itself is the limit, we tell you and help you take it up with your provider.</p></div></details>
+<details><summary><h3>What does seamless roaming between properties actually mean?</h3></summary><div class="a"><p>A manager walks into any hotel in the group and their laptop and phone join the staff network on their own, with the same sign-in, and they can reach the same systems and printers. No asking reception for a password and no calling IT.</p></div></details>
+<details><summary><h3>Do you support the property management system?</h3></summary><div class="a"><p>We support everything around it: the devices, network, access and backups, and we deal with the vendor on your behalf when something breaks. The vendor still owns the software itself.</p></div></details>
+<details><summary><h3>Our hotels never close. Does support?</h3></summary><div class="a"><p>Yes. Hotels run nights, weekends and holidays, and the cover has to match. Agree with us which issues are urgent at 2am and which can wait for the morning.</p></div></details>
+<details><summary><h3>What does it cost?</h3></summary><div class="a"><p>Per user, per month, tools included, depending on headcount, properties and what is in place. Twenty minutes gives an honest number, and contracts roll monthly.</p></div></details>
+</div>
+</div></div></section>
+<section class="blk"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related services and guides</h2>
+  <div class="rel"><a class="rc" href="/outsourced-it"><span class="rk">Overview</span><span class="rt">Outsourced IT Services</span><span class="rd">What you get from an outsourced IT partner and what it costs.</span></a><a class="rc" href="/outsourced-cyber"><span class="rk">Pillar guide</span><span class="rt">Cyber Security for Small Business: The Owner&#x27;s Guide</span><span class="rd">What actually goes wrong, the controls that matter, and when to outsource.</span></a><a class="rc" href="/backup-dr"><span class="rk">Cyber security service</span><span class="rt">Backup and Disaster Recovery</span><span class="rd">Protected, tested backups and a plan to get the business running again.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Twenty minutes on your properties</h2>
+  <p>An honest read on guest WiFi, roaming between sites and whether every hotel is running to the same standard.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-10">10 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>
