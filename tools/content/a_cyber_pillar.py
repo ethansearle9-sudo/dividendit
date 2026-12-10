@@ -25,7 +25,7 @@ PAGES = [dict(
 <h3>2. Mailbox and account takeover</h3>
 <p>A staff member enters their password on a fake login page. Without strong sign-in protection, the attacker now has their email, files and often access to other systems. They usually sit quietly for days or weeks. <a href="/signs-your-business-has-been-hacked">The warning signs to look for</a>.</p>
 <h3>3. Ransomware</h3>
-<p>Criminals get in, copy your data, then lock your systems and demand payment. Less common than fraud, but the most disruptive when it happens, because the business stops. Recovery depends almost entirely on whether your backups are separate, recent and tested.</p>
+<p>Criminals get in, copy your data, then lock your systems and demand payment. Less common than fraud, but the most disruptive when it happens, because the business stops. Recovery depends almost entirely on whether your backups are separate, recent and tested. <a href="/cyber-risk-calculator">See what a week of downtime would cost your business</a>.</p>
 <h3>4. Data loss and human error</h3>
 <p>A laptop left on a train, a spreadsheet emailed to the wrong person, a former employee who still has access. Not dramatic, but each one can trigger regulatory obligations and awkward conversations with customers.</p>
 <div class="note"><p><strong>If you think something is wrong right now,</strong> stop reading this and go to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p></div>

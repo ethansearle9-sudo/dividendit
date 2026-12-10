@@ -23,11 +23,19 @@ const path = require('path');
 const root = path.resolve(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8').trim();
 
+// On Netlify, stamp asset URLs with a content hash so browsers holding the
+// week-long cached copy (see netlify.toml) pick up a changed file at once.
+// Locally the committed pages stay unstamped, so git dates do not move.
+const stamp = process.env.NETLIFY ? (f) => {
+  const h = require('crypto').createHash('md5').update(fs.readFileSync(path.join(root, f))).digest('hex').slice(0, 8);
+  return `/${f}?v=${h}`;
+} : (f) => `/${f}`;
+
 const blocks = {
-  head: '<link rel="stylesheet" href="/assets/site.css">',
+  head: `<link rel="stylesheet" href="${stamp('assets/site.css')}">`,
   nav: read('_shell/nav.html'),
   footer: read('_shell/footer.html'),
-  scripts: '<script src="/assets/site.js"></script>',
+  scripts: `<script src="${stamp('assets/site.js')}"></script>`,
 };
 
 const check = process.argv.includes('--check');
@@ -49,6 +57,7 @@ for (const file of fs.readdirSync(root)) {
     }
     out = out.replace(re, () => `<!-- shell:${name} -->\n${html}\n<!-- /shell:${name} -->`);
   }
+  if (process.env.NETLIFY) out = out.replace(/\/assets\/page\.css(\?v=\w+)?/g, stamp('assets/page.css'));
   if (out !== src) {
     changed++;
     if (check) console.error(`${file}: shell out of date`);
