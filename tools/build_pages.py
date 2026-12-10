@@ -237,6 +237,26 @@ def related_html(slugs, cards, heading='Related'):
     return f'<div class="rel">{"".join(items)}</div>'
 
 
+MID_CTA = {
+    'Incident guide': ('Dealing with this right now, or worried you could be?',
+                       'Twenty minutes with someone who has handled it before. We will tell you what to check first.'),
+    'Fraud guide': ('Not sure your payment process would catch this?',
+                    'Twenty minutes to walk through how money leaves your business and where it could be diverted.'),
+    'Owner guide': ('Want a second opinion on your own numbers?',
+                    'Twenty minutes on what a buyer would see in your business and what would move the price.'),
+}
+
+
+def mid_cta(p):
+    h, t = MID_CTA.get(p.get('card_kind'), ('Would a straight answer on your own setup help?',
+                                           'Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.'))
+    return f'''<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">{h}</p><p>{t}</p>
+  <a class="btn green" href="{CAL}" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{{location:'mid-article'}})">Book a 20-minute call</a>
+</div></div></aside>
+'''
+
+
 def cta_band(h, p, secondary=None):
     sec = f'<a class="link-arrow" href="{secondary[1]}">{e(secondary[0])}</a>' if secondary else ''
     return f'''<section class="cta-band"><div class="wrap">
@@ -403,8 +423,12 @@ def build_article(p, cards):
   <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol>{toc}</ol></div>
 </div></div></section>
 ''')
-    for sid, h, body in p['sections']:
+    for i, (sid, h, body) in enumerate(p['sections']):
         o.append(f'<section class="ar-sec" id="{sid}"><div class="wrap"><div class="narrow">\n<h2>{h}</h2>\n{body}\n</div></div></section>\n')
+        # A short call to action after the second section, for readers who are
+        # convinced before they reach the bottom. Most never scroll that far.
+        if i == 1 and len(p['sections']) > 3 and p.get('mid_cta', True):
+            o.append(mid_cta(p))
     if p.get('faqs'):
         o.append(f'<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2>{faq_html(p["faqs"])}</div></div></section>\n')
     if p.get('sources'):
