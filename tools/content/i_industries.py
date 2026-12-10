@@ -365,7 +365,8 @@ PAGES.append(dict(
           "We work mainly with distribution, manufacturing, financial services, medical and life sciences, and FMCG and food producers. Those are the industries where the question is not whether technology works, but whether it holds when the business is under load."]),
         ("What every client gets, whatever the industry",
          ["The baseline does not move. Service desk, monitoring and patching, a security standard aligned to the NIST Cybersecurity Framework, backup and recovery that has actually been tested, and a named person who owns the plan rather than just the tickets.",
-          "Pricing is per user, per month, with tools included, on a rolling monthly contract. That is the same whether you run a warehouse or a wealth management firm."]),
+          "Pricing is per user, per month, with tools included, on a rolling monthly contract. That is the same whether you run a warehouse or a wealth management firm.",
+          "Cyber risk is the same in every sector, too. Our <a href=\"/cyber-risk-management\">business owner&rsquo;s guide to managing cyber risk</a> sets out the six steps in plain English, and the <a href=\"/cyber-risk-calculator\">cyber risk calculator</a> puts a number on what an attack would cost you."]),
         ("What changes from one industry to another",
          ["In distribution and wholesale, an outage is not an inconvenience: the order is not placed and the shelf stays empty. Work gets planned around the order cycle, not around our calendar.",
           "In manufacturing, production cannot stop for a patch window, and the design library is the most valuable thing you own. Cover has to span shifts rather than office hours.",
@@ -386,6 +387,10 @@ PAGES.append(dict(
         ('Where technology carries the trust', 'Businesses where a breach damages confidence before it damages operations.', [
             ('it-support-financial-services', 'Financial & Wealth', True),
             ('it-support-medical', 'Medical & Life Sciences', False),
+        ]),
+        ('Whatever your industry: cyber risk', 'Every sector above shares one risk. Start with what an attack would cost you, then manage it like any other business risk.', [
+            ('cyber-risk-management', '18 min read', True),
+            ('cyber-risk-calculator', 'Calculator', False),
         ]),
     ],
 ))
