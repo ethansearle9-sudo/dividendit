@@ -214,3 +214,10 @@ table.cmp td:first-child { font-weight: 600; color: var(--text-dark); }
 
 /* Visually hidden, still read by screen readers and answer engines (table captions). */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Mid-article call to action: shown after the second section. */
+.mid-cta { padding: 0 0 8px; }
+.mid-cta .narrow { background: var(--accent-green-light); border: 1px solid var(--accent-green-mid); border-left: 4px solid var(--accent-green); border-radius: 10px; padding: 1.3rem 1.6rem; }
+.mid-cta p { margin: 0 0 .5rem; font-size: .98rem; line-height: 1.6; }
+.mid-cta .mid-cta-h { font-weight: 700; color: var(--text-dark); font-size: 1.05rem; }
+.mid-cta .btn { margin-top: .4rem; }
