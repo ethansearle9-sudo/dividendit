@@ -1318,6 +1318,10 @@
 
     .sp-cta-block { display: flex; flex-direction: column; align-items: center; gap: 0.85rem; max-width: 300px; }
 
+    .sp-hero-actions .sp-cta-block { width: 300px; }
+
+    .sp-hero-actions .btn-primary { display: block; width: 100%; box-sizing: border-box; text-align: center; }
+
     .sp-cta-caption { font-size: 0.85rem; line-height: 1.55; color: var(--text-muted); margin: 0; text-align: center; }
 
     .btn-primary--green { background: var(--accent-green); }
@@ -1888,12 +1892,32 @@
       <p class="sp-hero-sub">Most owners are trapped in the day-to-day — with IT that's a cost and a risk instead of an engine. We change that: seamlessly secure IT that frees your time, sharpens your edge, and builds what your business is worth.</p>
       <div class="sp-hero-actions">
         <div class="sp-cta-block">
-          <a href="/guide" class="btn-primary btn-primary--green" onclick="trackEvent('guide_open',{location:'hero'})">Read the Owner&rsquo;s Guide</a>
+          <a href="/guide" id="hero-primary" class="btn-primary btn-primary--green" onclick="trackEvent('hero_primary_click',{location:'hero',hero_variant:window.heroVariant||'guide'});if(!window.heroVariant||window.heroVariant==='guide')trackEvent('guide_open',{location:'hero'})">Read the Owner&rsquo;s Guide</a>
         </div>
         <div class="sp-cta-block">
-          <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="btn-primary" onclick="trackEvent('book_call_click',{location:'hero'})">Get a Straight Answer</a>
+          <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="btn-primary" onclick="trackEvent('book_call_click',{location:'hero',hero_variant:window.heroVariant||'guide'})">Get a Straight Answer</a>
         </div>
       </div>
+      <script>
+      /* Hero A/B/C test: which first step converts best. Each visitor keeps one variant (localStorage).
+         ?hero=guide|security|calculator forces a variant for checking. Every later GA4 event carries hero_variant. */
+      (function(){
+        var V = { guide: ['/guide', 'Read the Owner\u2019s Guide'],
+                  security: ['/cyber-risk-management', 'Read the Cyber Security Guide'],
+                  calculator: ['/cyber-risk-calculator', 'Check Your Cyber Risk'] };
+        var key = 'di_hero_v', v = null;
+        try { v = localStorage.getItem(key); } catch (e) {}
+        var q = location.search.match(/[?&]hero=(\w+)/);
+        if (q && V[q[1]]) v = q[1];
+        if (!V[v]) { var k = Object.keys(V); v = k[Math.floor(Math.random() * k.length)]; }
+        try { localStorage.setItem(key, v); } catch (e) {}
+        var a = document.getElementById('hero-primary');
+        a.href = V[v][0]; a.textContent = V[v][1];
+        window.heroVariant = v;
+        try { gtag('set', { hero_variant: v }); gtag('set', 'user_properties', { hero_variant: v }); } catch (e) {}
+        trackEvent('hero_variant_view', { hero_variant: v });
+      })();
+      </script>
     </div>
   </div>
 </section>
