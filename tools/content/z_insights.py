@@ -23,6 +23,7 @@ PAGES = [dict(
         ]),
         ('Fraud and email', 'Most losses in smaller businesses start with an email. These guides show how, and what stops it.', [
             ('invoice-fraud', '10 min read', False),
+            ('payment-fraud-check', 'Free check', False),
             ('how-to-spot-a-phishing-email', '8 min read', False),
             ('email-interception-man-in-the-middle', '8 min read', False),
         ]),
@@ -58,6 +59,7 @@ PAGES = [dict(
             ('outsourced-it-cost', '7 min read', False),
         ]),
         ('Tools', 'Run the numbers on your own business.', [
+            ('payment-fraud-check', 'Free check', False),
             ('cost-calculator', 'Calculator', False),
             ('value-calculator', 'Calculator', False),
             ('cyber-risk-calculator', 'Calculator', False),
