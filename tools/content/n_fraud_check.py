@@ -250,8 +250,14 @@ dict(
         'provider': {'@id': 'https://dividendit.com/#org'},
     }],
     h1='Payment fraud check: <em>how easy would it be to steal a payment from you?</em>',
-    sub='Ten yes-or-no questions, about three minutes. Half are about how your finance team pays people, half about your email. You get a score and your three most important fixes straight away. It runs in your browser and your answers are not stored.',
+    sub='The hype around cyber attacks is real, but panic does not help. Manage it like any other business risk: understand what could happen to you, then close the gaps that matter most. Payment fraud is the one that reaches almost every business, so start here. Ten questions, about three minutes, and you get a score and your three most important fixes straight away. Your answers are not stored.',
     sections=[
+        ('why', 'Why payment fraud is the place to start', '''
+<p>Every week brings news of another big company being breached. What gets stolen is usually personal data: names, email addresses, phone numbers, account details. Some of it is ours, and some of it belongs to our customers and suppliers.</p>
+<p>Criminals use that data to pretend to be someone you trust: a supplier asking you to pay a new account, your bank, or your own managing director asking for an urgent transfer. This is social engineering. Email, a phone call or a text is just how the request arrives. The goal is the same each time: get you to send money to the wrong place.</p>
+<p>What a breach does to your business depends on what kind of business you run. A firm that ships stock every day is hit hardest by not being able to trade. A firm that holds client records faces regulators and its reputation. Payment fraud is different, because it reaches everyone. So the first step is simple: look after the money and don&rsquo;t get caught. For the wider picture, see our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>.</p>
+<p>Stopping payment fraud takes two halves working together. On the technical side, email security that checks who is really sending, and spots when they behave out of character, stops a lot of impersonation before it reaches anyone. On the finance side, the controls stop a payment even when a convincing fake gets through. This check covers both.</p>
+'''),
         ('check', 'Take the payment fraud check', CHECK),
         ('myths', 'Two things owners tell themselves', '''
 <p><strong>&ldquo;We are too small to be worth targeting.&rdquo;</strong> Wrong. Payment fraud is not aimed at big companies. It is aimed at any business that pays invoices by bank transfer and runs on email, which is nearly all of them. Smaller businesses are easier, because one person often sets up payees and pays them.</p>
