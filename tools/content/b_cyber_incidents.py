@@ -234,6 +234,7 @@ dict(
 <li><strong>Email authentication (SPF, DKIM and DMARC)</strong> set to enforce, so criminals cannot send email that appears to come from your exact domain.</li>
 <li><strong>Lookalike domain detection and external sender warnings,</strong> so an email from "dividend-it.co" instead of "dividendit.com" stands out.</li>
 </ul>
+<p>See how your business scores against these controls with our free <a href="/payment-fraud-check">payment fraud check</a>. Ten questions, about three minutes.</p>
 '''),
         ('paid', 'If you have already paid', '''
 <ol>
