@@ -53,6 +53,7 @@ PAGES = [dict(
             ('how-to-value-a-business-ireland', '9 min read', False),
             ('increase-business-value-before-selling', '10 min read', False),
             ('ai-process-review', '8 min read', False),
+            ('ai-automation-calculator', 'Calculator', False),
         ]),
         ('Hire or outsource', 'The decision most owners face before they buy anything at all.', [
             ('do-i-need-an-it-manager', '8 min read', True),
@@ -63,6 +64,7 @@ PAGES = [dict(
             ('value-calculator', 'Calculator', False),
             ('cyber-risk-calculator', 'Calculator', False),
             ('downtime-calculator', 'Calculator', False),
+            ('ai-automation-calculator', 'Calculator', False),
             ('business-valuation-calculator-ireland', 'Calculator', False),
         ]),
     ],

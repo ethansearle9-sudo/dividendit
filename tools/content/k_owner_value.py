@@ -427,7 +427,7 @@ dict(
 <tr><td>Value at sale at 5.3 times</td><td>About &euro;358,000</td></tr>
 </tbody></table>
 <p>That only counts if the time turns into profit: by not replacing a leaver, by taking on more work with the same team, or by moving people to work that earns. Freed time that drifts away is worth nothing to a buyer.</p>
-<p>There is a second, larger effect. Documented, standard processes make the business less dependent on you and on a handful of key people. That lowers the risk a buyer takes on, which is what lifts the multiple on all of your profit. Our guide to <a href="/increase-business-value-before-selling">increasing business value before selling</a> covers both levers, and the <a href="/business-valuation-calculator-ireland">business valuation calculator</a> shows what they are worth.</p>
+<p>There is a second, larger effect. Documented, standard processes make the business less dependent on you and on a handful of key people. That lowers the risk a buyer takes on, which is what lifts the multiple on all of your profit. Our guide to <a href="/increase-business-value-before-selling">increasing business value before selling</a> covers both levers. To put a number on your own processes, try the <a href="/ai-automation-calculator">AI automation calculator</a>.</p>
 '''),
         ('owner', 'Why it has to come from you', '''
 <p>Dell said the barrier to adopting this is not the technology. It is people, courage and leadership. He also said it has to be driven from the top, with no opting out, because it will not start by itself inside one department.</p>
@@ -460,7 +460,7 @@ dict(
     sources=['McKinsey, <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value" target="_blank" rel="noopener">The state of AI: How organizations are rewiring to capture value</a>, March 2025.',
              'Invest Like The Best, <a href="https://www.youtube.com/watch?v=eRiXHKfFoM8" target="_blank" rel="noopener">What Michael Dell Sees That the Market Doesn&rsquo;t</a>, December 2026 (revenue per employee figures as stated in the interview).',
              DEALSUITE + ', Edition 6: UK and Ireland average EBITDA multiple, H1 2025.'],
-    related=['increase-business-value-before-selling', 'business-valuation-calculator-ireland', 'ai-for-business', 'value-calculator', 'exit-value', 'cyber-risk-management'],
+    related=['ai-automation-calculator', 'increase-business-value-before-selling', 'ai-for-business', 'value-calculator', 'exit-value', 'cyber-risk-management'],
     mid_cta_text=('Where could AI take work off your team?',
                   'Twenty minutes on which processes to fix first, what AI can safely take on, and how to keep your data secure. No jargon, no obligation.'),
     cta_h='Which of your processes would you design differently today?',

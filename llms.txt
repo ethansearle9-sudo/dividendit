@@ -6,6 +6,7 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 
 ## Tools
 
+- [AI Automation Calculator: Savings and Growth](https://dividendit.com/ai-automation-calculator): A free AI automation calculator for business owners: the hours your team gets back, the cost saved, the extra work it can take on, and your revenue per employee.
 - [Business Valuation Calculator Ireland (EBITDA Method, 2026)](https://dividendit.com/business-valuation-calculator-ireland): Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it.
 - [Cost of Downtime Calculator](https://dividendit.com/downtime-calculator): A free cost of downtime calculator for business owners: what an hour, a day and a week without your systems would cost in lost revenue and idle staff.
 - [Cyber Risk Calculator for Business Owners](https://dividendit.com/cyber-risk-calculator): A free cyber risk calculator for business owners: estimate what a cyber attack would cost your business, how likely it is, and what it would do to the value of the business.
