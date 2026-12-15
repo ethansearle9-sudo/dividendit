@@ -461,7 +461,9 @@ dict(
              'Invest Like The Best, <a href="https://www.youtube.com/watch?v=eRiXHKfFoM8" target="_blank" rel="noopener">What Michael Dell Sees That the Market Doesn&rsquo;t</a>, December 2026 (revenue per employee figures as stated in the interview).',
              DEALSUITE + ', Edition 6: UK and Ireland average EBITDA multiple, H1 2025.'],
     related=['increase-business-value-before-selling', 'business-valuation-calculator-ireland', 'ai-for-business', 'value-calculator', 'exit-value', 'cyber-risk-management'],
+    mid_cta_text=('Where could AI take work off your team?',
+                  'Twenty minutes on which processes to fix first, what AI can safely take on, and how to keep your data secure. No jargon, no obligation.'),
     cta_h='Which of your processes would you design differently today?',
-    cta_p='Twenty minutes on where your team loses the most time, what AI could safely take on, and what that is worth at sale. No obligation.',
+    cta_p='Twenty minutes on where your team loses the most time, what AI could safely take on, and how to set it up securely. No obligation.',
 ),
 ]
