@@ -442,7 +442,7 @@ dict(
 <li>Make sure every account uses multi-factor sign-in, because an AI assistant on a stolen account makes the attacker faster too.</li>
 <li>Keep a person approving anything that pays, sends or deletes.</li>
 </ul>
-<p>Our <a href="/ai-for-business">AI for business</a> page covers the set-up. If you want to see how this fits into managing cyber risk overall, start with <a href="/cyber-risk-management">cyber risk management</a>.</p>
+<p>Our <a href="/ai-for-business">AI for business</a> service covers the process review, the automation and the secure set-up. If you want to see how this fits into managing cyber risk overall, start with <a href="/cyber-risk-management">cyber risk management</a>.</p>
 '''),
     ],
     faqs=[
