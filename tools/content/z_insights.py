@@ -52,6 +52,7 @@ PAGES = [dict(
             ('startup-survival', 'Research', False),
             ('how-to-value-a-business-ireland', '9 min read', False),
             ('increase-business-value-before-selling', '10 min read', False),
+            ('ai-process-review', '8 min read', False),
         ]),
         ('Hire or outsource', 'The decision most owners face before they buy anything at all.', [
             ('do-i-need-an-it-manager', '8 min read', True),

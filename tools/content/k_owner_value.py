@@ -381,4 +381,87 @@ dict(
     cta_h='How would your IT look to a buyer today?',
     cta_p='Twenty minutes: what is documented, what is exposed, and what would cost you in due diligence. You get the findings either way.',
 ),
+
+dict(
+    kind='article', slug='ai-process-review',
+    title='AI for Business Owners: Fix the Process, Not the Tool',
+    og_title='AI for business owners: redesign the process, not just the tools',
+    meta='Giving staff ChatGPT or Copilot is the smallest AI win. The real gain comes from mapping and redesigning your processes first. What that means for profit and for your sale price.',
+    card_kind='Owner guide', card_title='AI for Business Owners: Fix the Process, Not the Tool',
+    card_desc='Why licences alone rarely show up in profit, and the process review that does.',
+    trail=[PARENT, ('AI process review', '/ai-process-review')],
+    eyebrow='Owner guide', read=8,
+    h1='AI in your business: <em>fix the process, not the tool</em>',
+    sub='Buying ChatGPT or Copilot licences for your team is the least valuable thing you can do with AI. The gains that reach profit, and your sale price, come from mapping how work flows through your business, cutting the steps that have built up over the years, and only then deciding where AI does the work.',
+    sections=[
+        ('licences', 'Why licences alone rarely show up in profit', '''
+<p>Most businesses that &ldquo;use AI&rdquo; have done one thing: given people accounts. Staff write emails faster and summarise documents quicker. That is real, but it is scattered across individuals, it is hard to measure, and the time saved tends to disappear into the rest of the day rather than into the accounts.</p>
+<p>The research agrees. In McKinsey&rsquo;s 2025 global survey, more than 80% of organisations using generative AI said they were not yet seeing a tangible effect on company-wide profit. Of everything McKinsey tested, the factor most linked to seeing a profit effect was redesigning workflows. Only around one in five had redesigned any.</p>
+<p>Michael Dell made the same point in a December 2026 interview. He called handing out individual AI accounts the least valuable step. The valuable step, in his words, was to map out every process in the organisation and reimagine it with the new tools. Dell says that work took the company from roughly $700,000 to over $2 million of revenue per employee in about three years.</p>
+'''),
+        ('barnacles', 'Why established businesses have the most to gain', '''
+<p>Every process in a business that has traded for twenty or thirty years carries extra steps. A check was added after a mistake in 2009. A spreadsheet was bolted on when the old system could not produce a report. An approval was added for a customer who left years ago. Dell called these barnacles. Each one made sense on the day it was added. Together they make the work slow, and they mean only certain people know how it really gets done.</p>
+<p>If you have spent decades building your business, this is good news. There is more to remove than in a young company, and removing it pays twice: once in lower cost, and again in a business that runs on documented processes rather than on the memory of a few long-serving people.</p>
+<div class="note"><p>Ask one question of any process: <strong>if we were starting the business today, would we design it this way?</strong> If the answer is no, that process is a candidate.</p></div>
+'''),
+        ('how', 'The process review, step by step', '''
+<ol class="tl">
+<li><span class="t">Map</span><strong>Write down how the work really happens.</strong> Pick the five to ten processes that take the most staff time or cause the most errors: quoting, order entry, invoicing and credit control, scheduling, onboarding a customer, month-end. Follow each one from trigger to finish, including the workarounds nobody admits to.</li>
+<li><span class="t">Simplify</span><strong>Remove the barnacles before automating anything.</strong> Cut the steps that exist for reasons that no longer apply, and make everyone do the process the same way. Automating a messy process just makes the mess faster.</li>
+<li><span class="t">Decide</span><strong>Choose where AI does the work.</strong> Repetitive reading, sorting, matching, drafting and chasing are good candidates. Judgement, relationships and anything that commits money stay with a person, who checks the output.</li>
+<li><span class="t">Build</span><strong>Use the tools you already pay for first.</strong> Microsoft 365, your accounts package and your line-of-business system often have automation and AI features switched off. New tools come second.</li>
+<li><span class="t">Measure</span><strong>Set a number before you start.</strong> Hours per week, days to invoice, errors per month. If it does not move within a quarter, change the approach.</li>
+</ol>
+'''),
+        ('where', 'Where to start: what customers pay you for', '''
+<p>Dell split its processes in two. Some are the reasons customers buy from it: engineering, supply chain, service, sales. Those get the most design effort, because getting them right is what makes the business different. The rest, such as finance, HR and legal admin, only need to be <em>good enough</em>: simple, standard and as automated as possible.</p>
+<p>The same split works in a business of 20 or 150 people. Spend your thinking on the processes a customer would notice. Make the back office boring, standard and largely automatic. That is usually where the quickest savings are, and where staff are least attached to the old way.</p>
+'''),
+        ('value', 'What this does to the value of your business', '''
+<p>A business is usually valued at its adjusted profit (EBITDA) times a multiple. In the UK and Ireland, that multiple averaged 5.3 times in the first half of 2025. So recurring savings are worth several times their annual amount at sale.</p>
+<table class="cmp"><caption class="sr-only">Worked example of a process review's effect on value</caption>
+<thead><tr><th scope="col">Worked example</th><th scope="col">Figure</th></tr></thead>
+<tbody>
+<tr><td>Time freed by redesigning three back-office processes</td><td>1.5 full-time roles</td></tr>
+<tr><td>Cost of that time (&euro;45,000 a role, fully loaded)</td><td>&euro;67,500 a year</td></tr>
+<tr><td>Value at sale at 5.3 times</td><td>About &euro;358,000</td></tr>
+</tbody></table>
+<p>That only counts if the time turns into profit: by not replacing a leaver, by taking on more work with the same team, or by moving people to work that earns. Freed time that drifts away is worth nothing to a buyer.</p>
+<p>There is a second, larger effect. Documented, standard processes make the business less dependent on you and on a handful of key people. That lowers the risk a buyer takes on, which is what lifts the multiple on all of your profit. Our guide to <a href="/increase-business-value-before-selling">increasing business value before selling</a> covers both levers, and the <a href="/business-valuation-calculator-ireland">business valuation calculator</a> shows what they are worth.</p>
+'''),
+        ('owner', 'Why it has to come from you', '''
+<p>Dell said the barrier to adopting this is not the technology. It is people, courage and leadership. He also said it has to be driven from the top, with no opting out, because it will not start by itself inside one department.</p>
+<p>In an owner-run business that means you. A process review will change how some long-serving people do their jobs, and some will resist. Only the owner can decide that the business will work a new way and hold to it. Your IT partner can map, build and measure. It cannot make that call for you.</p>
+<p>There is also a competitive reason. New businesses are being built this way from day one, with smaller teams and lower costs. Dell told his leadership team to imagine a competitor that would put them out of business within five years, and then become that competitor. In most sectors, that competitor is coming for a smaller firm too.</p>
+'''),
+        ('safely', 'Do it without creating a new risk', '''
+<p>AI tools can see whatever the person using them can see. If your file permissions are loose, an assistant can surface salary files or customer data to people who should never see them. Before you connect AI to your systems:</p>
+<ul>
+<li>Tidy who has access to which files and mailboxes.</li>
+<li>Agree which tools staff may use, and keep business data out of free personal accounts.</li>
+<li>Make sure every account uses multi-factor sign-in, because an AI assistant on a stolen account makes the attacker faster too.</li>
+<li>Keep a person approving anything that pays, sends or deletes.</li>
+</ul>
+<p>Our <a href="/ai-for-business">AI for business</a> page covers the set-up. If you want to see how this fits into managing cyber risk overall, start with <a href="/cyber-risk-management">cyber risk management</a>.</p>
+'''),
+    ],
+    faqs=[
+        ("What is an AI process review?",
+         "A structured look at how work actually flows through your business: mapping the main processes, removing steps that no longer earn their keep, then deciding where AI and automation should do the work and where a person stays in charge. It comes before buying tools, not after."),
+        ("Is giving staff ChatGPT or Copilot enough?",
+         "It is a reasonable first step, but it is the least valuable one. Individual time savings are hard to measure and rarely reach profit. The gains that show in the accounts come from redesigning whole processes."),
+        ("Which processes should a small business automate first?",
+         "Start with high-volume back-office work customers never see: invoicing and credit control, order entry, scheduling, supplier admin and month-end. They are usually the most repetitive and the least contentious to change."),
+        ("Does AI increase the value of a business before a sale?",
+         "It can, in two ways. Recurring savings raise profit, which is multiplied at sale. Documented, standard processes make the business less dependent on the owner and key staff, which lowers buyer risk and can lift the multiple. Neither happens from licences alone."),
+        ("How long does a process review take?",
+         "Mapping and simplifying the first five or so processes usually takes a few weeks. Building and measuring the changes takes a quarter. Starting two or three years before a planned sale gives the savings time to show in the accounts."),
+    ],
+    sources=['McKinsey, <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai-how-organizations-are-rewiring-to-capture-value" target="_blank" rel="noopener">The state of AI: How organizations are rewiring to capture value</a>, March 2025.',
+             'Invest Like The Best, <a href="https://www.youtube.com/watch?v=eRiXHKfFoM8" target="_blank" rel="noopener">What Michael Dell Sees That the Market Doesn&rsquo;t</a>, December 2026 (revenue per employee figures as stated in the interview).',
+             DEALSUITE + ', Edition 6: UK and Ireland average EBITDA multiple, H1 2025.'],
+    related=['increase-business-value-before-selling', 'business-valuation-calculator-ireland', 'ai-for-business', 'value-calculator', 'exit-value', 'cyber-risk-management'],
+    cta_h='Which of your processes would you design differently today?',
+    cta_p='Twenty minutes on where your team loses the most time, what AI could safely take on, and what that is worth at sale. No obligation.',
+),
 ]
