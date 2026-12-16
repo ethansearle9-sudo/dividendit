@@ -516,11 +516,10 @@ _GOLDEN = '''<section class="blk alt" id="why"><div class="wrap">
       <li>We judge every decision twice: what it costs, and what it does to what the business is worth.</li>
       <li>We have no product to push. Cloud, on site or a mix, whatever suits you.</li>
     </ul></div>
-    <div class="card gc-card"><span class="k">What</span><h3>IT, AI and cyber security for owner-led businesses</h3><ul>
-      <li><a href="/fully-managed-it">Managed</a> or <a href="/co-managed-it">co-managed</a> IT support</li>
-      <li><a href="/outsourced-cyber">Outsourced cyber security</a> and a <a href="/vciso">virtual CISO</a></li>
-      <li><a href="/it-strategy">IT strategy</a> and <a href="/ai-for-business">AI for business</a></li>
-      <li><a href="/ma-it-due-diligence">IT</a> and <a href="/ma-cyber-due-diligence">cyber due diligence</a> when you buy or sell</li>
+    <div class="card gc-card"><span class="k">What</span><h3>We find where the business is losing time, money or safety, and fix it</h3><ul>
+      <li><strong>Review.</strong> How the business runs today: your processes, your uptime and your cyber security.</li>
+      <li><strong>Map.</strong> Where it is not working, and what that costs you, in plain English.</li>
+      <li><strong>Build and run.</strong> A better way of working, run for you so it keeps paying back.</li>
     </ul></div>
   </div>
 </div></section>
@@ -568,7 +567,7 @@ PAGES.append(dict(
         ("Why does IT matter when you sell a business?",
          "Because a buyer checks it. They want to know the business can keep trading if its systems fail, that its data is under control and that money cannot be diverted by fraud. Problems found late in a sale tend to slow the deal or come off the price, so it pays to fix them years before."),
         ("What is Dividend IT's why, how and what?",
-         "Why: the owner who spent decades building a business should get its full value when they step away. How: we answer to the owner in plain English, manage cyber as a business risk with the NIST framework, and judge every technology decision by its cost and its effect on value. What: outsourced IT, AI and cyber security for owner-led businesses."),
+         "Why: the owner who spent decades building a business should get its full value when they step away. How: we answer to the owner in plain English, manage cyber as a business risk with the NIST framework, and judge every technology decision by its cost and its effect on value. What: we review how the business runs today (processes, uptime and cyber security), map where it is not working and what that costs, then build a better way of working and run it."),
         ("Does the industry matter for IT support?",
          "Yes, because the thing that must not stop is different in each one. In distribution it is the order going in. In manufacturing it is the production run. In financial services it is client data and payment instructions. That changes what gets protected first, when maintenance can happen and what the cover has to look like."),
         ("Do you only work with those industries?",
