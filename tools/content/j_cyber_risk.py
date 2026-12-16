@@ -253,7 +253,7 @@ dict(
     card_title='Cyber Risk Without the Panic',
     card_desc='A business owner\'s guide to managing cyber risk in five steps, in plain English.',
     trail=[('Insights', '/insights'), ('Managing cyber risk', '/cyber-risk-management')],
-    eyebrow='A business owner&rsquo;s guide to managing cyber risk',
+    eyebrow='A business owner’s guide to managing cyber risk',
     read=10,
     h1='Cyber risk <em>without the panic</em>',
     sub='',
