@@ -476,13 +476,21 @@ def build_hub(p, cards):
 ''')
     # Pillar body: a hub is the page that has to rank for the head term, so it
     # carries real prose, not just tiles. Sections render before the groups.
+    # Optional hand-built sections (raw HTML from the content module), for a
+    # hub that needs more than prose and tiles: a fit list, a diagram, cards.
+    for blk in p.get('blocks', []):
+        o.append(blk)
     for bi, (bh, paras) in enumerate(p.get('body', [])):
         o.append(f'''<section class="blk{' alt' if bi % 2 else ''}"><div class="wrap"><div class="narrow prose">
   <h2 class="h2">{bh}</h2>
   {''.join(f'<p>{x}</p>' for x in paras)}
 </div></div></section>
 ''')
-    for gi, (gh, gp, items) in enumerate(p['groups']):
+    gstart = p.get('group_alt_start', 0)
+    for gi, grp in enumerate(p['groups']):
+        gh, gp, items = grp[:3]
+        gcls = grp[3] if len(grp) > 3 else ''
+        gafter = grp[4] if len(grp) > 4 else ''
         tiles = []
         for slug, read, feature in items:
             k, t, d = cards[slug]
@@ -492,9 +500,9 @@ def build_hub(p, cards):
             # it as a set rather than as loose links. .hub li uses
             # display:contents so the grid layout is unchanged.
             tiles.append(f'<li><a href="/{slug}"{cls}><span class="k">{e(k)}</span><span class="t">{e(t)}</span><span class="d">{e(d)}</span><span class="r">{read}</span></a></li>')
-        o.append(f'''<section class="blk{' alt' if gi % 2 == 0 else ''}"><div class="wrap">
+        o.append(f'''<section class="blk{' alt' if (gi + gstart) % 2 == 0 else ''}"><div class="wrap">
   <h2 class="h2">{gh}</h2><p class="intro">{gp}</p>
-  <ul class="hub">{''.join(tiles)}</ul>
+  <ul class="hub{(' ' + gcls) if gcls else ''}">{''.join(tiles)}</ul>{gafter}
 </div></section>
 ''')
     if p.get('faqs'):
