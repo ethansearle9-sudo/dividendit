@@ -514,7 +514,7 @@ _GOLDEN = '''<section class="blk alt" id="why"><div class="wrap">
       <li>We answer to the owner, not the IT manager, in plain English.</li>
       <li>We manage cyber as a business risk, with a recognised framework (NIST), not with fear.</li>
       <li>We judge every decision twice: what it costs, and what it does to what the business is worth.</li>
-      <li>We have no product to push. Cloud, on site or a mix, whatever suits you.</li>
+      <li>We have no product to push. Cloud, on site or a mix, whatever drives the value of the business.</li>
     </ul></div>
     <div class="card gc-card"><span class="k">What</span><h3>We find where the business is losing time, money or safety, and fix it</h3><ul>
       <li><strong>Review.</strong> How the business runs today: your processes, your uptime and your cyber security.</li>
