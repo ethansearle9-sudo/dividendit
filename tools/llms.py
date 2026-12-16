@@ -13,12 +13,12 @@ import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://dividendit.com'
 # Live pages we deliberately do not point AI assistants at.
-SKIP = {'it-support-johannesburg'}
+SKIP = set()
 
 GROUPS = [
     ('Tools', lambda s: 'calculator' in s),
     ('Where we work', lambda s: s.startswith('it-support-') and s.split('it-support-')[1] in
-        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester', 'johannesburg')),
+        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester')),
     ('Industries', lambda s: s.startswith('it-support-')),
     ('Owner guides and research', lambda s: s in (
         'guide', 'exit-value', 'succession', 'startup-survival', 'own-vs-rent-compute', 'true-cost',

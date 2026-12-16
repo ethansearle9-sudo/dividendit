@@ -33,7 +33,6 @@ LOCATIONS = {
     'it-support-galway':        {'city': 'Galway',     'region': 'Co. Galway',    'country': 'IE', 'phone': '', 'street': '', 'postcode': ''},
     'it-support-ennis-shannon': {'city': 'Ennis',      'region': 'Co. Clare',     'country': 'IE', 'phone': '', 'street': '', 'postcode': ''},
     'it-support-winchester':    {'city': 'Winchester', 'region': 'Hampshire',     'country': 'GB', 'phone': '', 'street': '', 'postcode': ''},
-    'it-support-johannesburg':  {'city': 'Johannesburg', 'region': 'Gauteng',     'country': 'ZA', 'phone': '', 'street': '', 'postcode': ''},
 }
 
 # The registered/primary contact point, used on the Organization node.
