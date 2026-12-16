@@ -18,7 +18,7 @@ SKIP = set()
 GROUPS = [
     ('Tools', lambda s: 'calculator' in s),
     ('Where we work', lambda s: s.startswith('it-support-') and s.split('it-support-')[1] in
-        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester')),
+        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester', 'london', 'edinburgh')),
     ('Industries', lambda s: s.startswith('it-support-')),
     ('Owner guides and research', lambda s: s in (
         'guide', 'exit-value', 'succession', 'startup-survival', 'own-vs-rent-compute', 'true-cost',
@@ -53,7 +53,7 @@ for loc in locs:
 out = ['# Dividend IT', '',
        '> Outsourced IT support and cyber security for business owners and shareholders of companies '
        'with six or more people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK '
-       '(Winchester and Hampshire). Founded by Ethan Searle. Written for '
+       '(London, Edinburgh, and Winchester and Hampshire). Founded by Ethan Searle. Written for '
        'the person who signs the cheque: what technology costs, what it risks, and what it does to the '
        'value of the business.', '',
        'Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it', '']

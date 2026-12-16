@@ -242,7 +242,7 @@ table.cmp td:first-child { font-weight: 600; color: var(--text-dark); }
 .ind-table p { font-size: 0.97rem; line-height: 1.7; margin-bottom: 1rem; }
 .ind-table .cmp td a { color: var(--text-dark); }
 .blk .after.c { text-align: center; margin-left: auto; margin-right: auto; }
-.wrap:has(> .hub.n4) > .h2, .wrap:has(> .hub.n4) > .intro { text-align: center; margin-left: auto; margin-right: auto; }
+.wrap:has(> .hub.n4) > .h2, .wrap:has(> .hub.n4) > .intro, .wrap:has(> .hub.n3) > .h2, .wrap:has(> .hub.n3) > .intro { text-align: center; margin-left: auto; margin-right: auto; }
 .blk .head-c + .grid3 ~ .after { text-align: center; margin-left: auto; margin-right: auto; }
 .ind-table { margin-top: 0; padding-top: 3.5rem; }
 @media (max-width: 640px) {
@@ -257,3 +257,5 @@ table.cmp td:first-child { font-weight: 600; color: var(--text-dark); }
 }
 /* Three cards never split 2 + 1: three across, or one column. */
 @media (max-width: 960px) { .grid3.g3s { grid-template-columns: 1fr; max-width: 640px; margin-left: auto; margin-right: auto; } }
+/* Three tiles in a hub row: three across, or one column (never 2 + 1). */
+@media (max-width: 960px) { .hub.n3 { grid-template-columns: 1fr; } }
