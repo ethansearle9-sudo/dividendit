@@ -56,7 +56,7 @@ out = ['# Dividend IT', '',
        '(London, Edinburgh, and Winchester and Hampshire). Founded by Ethan Searle. Written for '
        'the person who signs the cheque: what technology costs, what it risks, and what it does to the '
        'value of the business.', '',
-       'Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it', '']
+       'Contact: info@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it', '']
 for g, _ in GROUPS:
     if buckets[g]:
         out.append(f'## {g}')
