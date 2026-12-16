@@ -53,7 +53,7 @@ dict(
         ('hours-12-24', 'Hours twelve to twenty-four: notify and communicate', '''
 <p>By the end of the first day you will need to decide who must be told. Take advice, but know the broad rules.</p>
 <h3>Regulators</h3>
-<p>If personal data may have been exposed, data protection law usually applies. Under GDPR in the EU and the UK, a reportable breach must be notified to the regulator <strong>within 72 hours of becoming aware of it</strong>, unless it is unlikely to result in a risk to people. In South Africa, POPIA requires notification to the Information Regulator and affected people as soon as reasonably possible. The clock starts when you know, not when you finish investigating, so start early and update later.</p>
+<p>If personal data may have been exposed, data protection law usually applies. Under GDPR in the EU and the UK, a reportable breach must be notified to the regulator <strong>within 72 hours of becoming aware of it</strong>, unless it is unlikely to result in a risk to people. The clock starts when you know, not when you finish investigating, so start early and update later.</p>
 <h3>Police and national cyber authorities</h3>
 <p>Report fraud and cyber crime to the police and, where one exists, your national cyber security centre. It helps them, and your bank and insurer will often ask for a reference number.</p>
 <h3>Customers and suppliers</h3>
