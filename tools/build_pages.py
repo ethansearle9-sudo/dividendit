@@ -417,7 +417,7 @@ def build_article(p, cards):
   {crumbs_html(p['trail'])}
   <div class="label">{e(p['eyebrow'])}</div>
   <h1>{p['h1']}</h1>
-  <p class="ar-sub">{p['sub']}</p>
+  {f'<p class="ar-sub">{p["sub"]}</p>' if p["sub"] else ""}
   <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>{p['read']} min read</span><span>&middot;</span><span>Updated November 2026</span></div>
   {urgent}
   <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol>{toc}</ol></div>
