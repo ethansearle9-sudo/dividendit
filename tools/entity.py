@@ -38,7 +38,7 @@ LOCATIONS = {
 }
 
 # The registered/primary contact point, used on the Organization node.
-PRIMARY = {'phone': '', 'email': 'ethan@dividendit.com',
+PRIMARY = {'phone': '', 'email': 'info@dividendit.com',
            'street': '', 'city': '', 'region': '', 'postcode': '', 'country': 'IE'}
 
 

@@ -259,3 +259,18 @@ table.cmp td:first-child { font-weight: 600; color: var(--text-dark); }
 @media (max-width: 960px) { .grid3.g3s { grid-template-columns: 1fr; max-width: 640px; margin-left: auto; margin-right: auto; } }
 /* Three tiles in a hub row: three across, or one column (never 2 + 1). */
 @media (max-width: 960px) { .hub.n3 { grid-template-columns: 1fr; } }
+/* Who We Serve: four operating-model cards. Subgrid lines up each row
+   (heading, what breaks, what it costs, what we do, examples) across a pair. */
+.grid2.models { grid-auto-rows: auto; row-gap: 1.25rem; }
+.card.model { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; padding: 1.7rem 1.7rem 1.5rem; }
+.model .mhead { padding-bottom: 1rem; }
+.model .k { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-green, #2d6a4f); margin-bottom: 0.45rem; }
+.model h3 { font-size: 1.2rem; }
+.model .mhead p { color: var(--text-muted, #77746d); }
+.model .mrow { border-top: 1px solid var(--border, #e2e0dc); padding: 0.85rem 0; }
+.model .mrow.mex { padding-bottom: 0; }
+.model .ml { display: block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dark, #1a1917); margin-bottom: 0.25rem; }
+.model .mex p { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.model .mex a { display: inline-block; font-size: 0.85rem; font-weight: 600; text-decoration: none; color: var(--accent-green, #2d6a4f); background: var(--accent-green-light, #e8f4ef); border-radius: 999px; padding: 0.25rem 0.75rem; }
+.model .mex a:hover { background: var(--accent-green-mid, #b7dac9); color: var(--text-dark, #1a1917); }
+@media (max-width: 760px) { .card.model { padding: 1.4rem 1.3rem 1.3rem; } }
