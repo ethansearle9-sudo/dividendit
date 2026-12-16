@@ -63,7 +63,7 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 - [Outsourced IT Services](https://dividendit.com/services): Outsourced IT services and cybersecurity for SMBs: service desk, security, Microsoft 365 and infrastructure, on rolling monthly contracts with no lock-in.
 - [Privacy Policy](https://dividendit.com/privacy): How Dividend IT collects, uses and protects your personal data, which cookies the site uses, and how to exercise your rights under GDPR.
 - [Where We Work: IT Support Across Ireland](https://dividendit.com/where-we-work): IT support across Ireland and the UK. The local argument is different in each place, so each has its own page.
-- [Who We Serve: Industries We Support](https://dividendit.com/who-we-serve): Industry IT support from Dividend IT: distribution, manufacturing, FMCG, financial services, medical, hotels and non-profits, and what is different about each.
+- [Who We Serve: IT and Cyber Security for Business Owners](https://dividendit.com/who-we-serve): Dividend IT works for owners of businesses with 10 to 150 people who want full value for what they built: IT, AI and cyber security, run the way an owner would.
 
 ## Services
 
