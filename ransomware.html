@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ransomware: What Actually Happens, Day by Day | Dividend IT</title>
+  <meta name="description" content="Ransomware explained for business owners in Ireland and the UK: how it gets in, what the first 72 hours look like, what recovery costs, and whether to pay." />
+  <link rel="canonical" href="https://dividendit.com/ransomware" />
+  <meta property="og:title" content="Ransomware: what actually happens to a business, day by day" />
+  <meta property="og:description" content="Ransomware explained for business owners in Ireland and the UK: how it gets in, what the first 72 hours look like, what recovery costs, and whether to pay." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/ransomware" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ransomware: what actually happens to a business, day by day", "description": "Ransomware explained for business owners in Ireland and the UK: how it gets in, what the first 72 hours look like, what recovery costs, and whether to pay.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-11-09", "dateModified": "2026-11-09", "mainEntityOfPage": "https://dividendit.com/ransomware", "url": "https://dividendit.com/ransomware", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Managing cyber risk", "item": "https://dividendit.com/cyber-risk-management"}, {"@type": "ListItem", "position": 4, "name": "Ransomware", "item": "https://dividendit.com/ransomware"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is ransomware in simple terms?", "acceptedAnswer": {"@type": "Answer", "text": "Criminal software that locks your files and systems, and often steals a copy of your data, then demands payment to unlock them or to stop the data being published. For a business, the real cost is the time you cannot trade."}}, {"@type": "Question", "name": "How does ransomware usually get into a business?", "acceptedAnswer": {"@type": "Answer", "text": "Through phishing emails, stolen passwords, remote access left open to the internet, or unpatched firewalls and VPNs. Attackers usually spend days or weeks inside, finding the backups, before they set the ransomware off."}}, {"@type": "Question", "name": "Can you recover from ransomware without paying?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you have clean backups the attackers could not reach and you have tested restoring from them. Coveware reports that nearly 80% of the incidents it handled in the third quarter of 2026 were resolved without a payment."}}, {"@type": "Question", "name": "How long does ransomware recovery take?", "acceptedAnswer": {"@type": "Answer", "text": "With tested backups and a plan, a smaller business can often trade again within a few days. Without them it can take weeks. In a 2025 Sophos survey, 53% of organisations hit were fully recovered within a week."}}, {"@type": "Question", "name": "Do I have to report a ransomware attack?", "acceptedAnswer": {"@type": "Answer", "text": "If personal data may have been accessed or stolen, GDPR in Ireland and the UK requires you to tell the regulator within 72 hours of becoming aware, unless the risk to people is unlikely. You should also report it to the Garda&iacute; or Report Fraud, and to your insurer."}}, {"@type": "Question", "name": "Does cyber insurance cover ransomware?", "acceptedAnswer": {"@type": "Answer", "text": "Many cyber policies cover incident response, recovery costs and lost income from ransomware, but only if you meet the policy conditions, such as two-step sign-in and backups, and notify the insurer promptly. Check the wording before you need it."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+          <li><a href="/downtime-calculator">Downtime Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span><a href="/cyber-risk-management">Managing cyber risk</a><span>/</span>Ransomware</div>
+  <div class="label">Incident guide</div>
+  <h1>Ransomware: what actually happens <em>to a business, day by day</em></h1>
+  <p class="ar-sub">Thirty years building a business, one bad week to put it at risk. This is what a ransomware attack looks like from the owner&rsquo;s chair, without the hype: how it gets in, what the first 72 hours feel like, what it costs, and the few things that decide whether you are back in days or in months.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>11 min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#answer">What is ransomware?</a></li><li><a href="#how-in">How does ransomware get into a business?</a></li><li><a href="#day-by-day">What happens after a ransomware attack, day by day?</a></li><li><a href="#how-long">How long does it take to recover from ransomware?</a></li><li><a href="#cost">How much does a ransomware attack cost a business?</a></li><li><a href="#pay">Should a business pay a ransomware demand?</a></li><li><a href="#report">Who do you report a ransomware attack to in Ireland and the UK?</a></li><li><a href="#protect">How do you protect a business from ransomware?</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="answer"><div class="wrap"><div class="narrow">
+<h2>What is ransomware?</h2>
+
+<p><strong>Ransomware is criminal software that locks a business&rsquo;s files and systems, and usually steals a copy of its data, then demands payment to unlock them or keep the data private. For an owner it means days or weeks unable to trade: in a 2025 survey of 3,400 organisations that were hit, almost half were not fully recovered within a week.</strong></p>
+<p>That survey, Sophos&rsquo;s <em>State of Ransomware 2025</em>, covered organisations of 100 to 5,000 staff in 17 countries. Only 53% were fully back within a week, and the average cost of recovery was <strong>$1.53 million, before any ransom</strong>. For a smaller business the absolute numbers are lower, but the share of a year&rsquo;s profit is usually higher.</p>
+<p>Two things are worth knowing straight away. Ransomware is rarely the first thing that happens: the attackers have usually been inside for days or weeks before anything locks. And it is far less common than ordinary phishing. The UK Government&rsquo;s 2025/2026 survey found that 1% of UK businesses had a ransomware incident in the year, against 43% that had some kind of breach or attack. It is rare, and when it lands it is the incident most likely to stop a business trading.</p>
+
+</div></div></section>
+<section class="ar-sec" id="how-in"><div class="wrap"><div class="narrow">
+<h2>How does ransomware get into a business?</h2>
+
+<p>Ransomware gets in through the same few doors almost every time: a stolen password, a phishing email, remote access left open to the internet, or a firewall or VPN that has not been patched.</p>
+<p>Coveware, which handles ransomware cases for insurers and victims, found that in the third quarter of 2026 phishing and social engineering accounted for about 29% of the cases it saw, compromised remote access for about 22%, stolen credentials for about 15%, and unpatched internet-facing devices for about 11%. Sophos&rsquo;s 2025 survey ranked exploited vulnerabilities first, at 32%, followed by compromised credentials at 23%.</p>
+<p>What happens next is the part most owners do not picture. The attackers look around quietly. They find the file server, the accounts system and, above all, the backups. In the attack on Ireland&rsquo;s Health Service Executive, the Comptroller and Auditor General&rsquo;s report records the first infection on a single workstation on 18 March 2021. The ransomware was set off on 14 May, eight weeks later.</p>
+
+</div></div></section>
+<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
+  <p class="mid-cta-h">Dealing with this right now, or worried you could be?</p><p>Twenty minutes with someone who has handled it before. We will tell you what to check first.</p>
+  <a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'mid-article'})">Book a 20-minute call</a>
+</div></div></aside>
+<section class="ar-sec" id="day-by-day"><div class="wrap"><div class="narrow">
+<h2>What happens after a ransomware attack, day by day?</h2>
+
+<p>Every incident is different, but for a business of 10 to 150 people the shape is remarkably consistent.</p>
+<figure style="margin:1.5rem auto 2rem;max-width:520px;text-align:center"><svg style="width:100%;height:auto;display:block" viewBox="0 0 360 470" role="img" aria-labelledby="rw-t rw-d" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Helvetica, Arial, sans-serif"><title id="rw-t">Two ways a ransomware week can go</title><desc id="rw-d">After day 0 and the first three days, the path splits. With backups out of the attacker&#8217;s reach and tested, a business restores cleanly and trades again within days. With backups encrypted or never tested, it rebuilds from scratch or negotiates with criminals, and recovery takes weeks to months.</desc><defs><marker id="ah1a1917" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1917"/></marker><marker id="ah2d6a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/></marker><marker id="ah9b3b2e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9b3b2e"/></marker></defs><rect x="48" y="8" width="264" height="52" rx="8" fill="#f8f8f6" stroke="#e2e0dc" stroke-width="1.5"/><text x="180.0" y="30.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Day 0</text><text x="180.0" y="47.5" text-anchor="middle" font-size="13.5" fill="#1a1917">Nothing opens. A ransom note.</text><line x1="180.0" y1="60" x2="180.0" y2="84" stroke="#1a1917" stroke-width="2" marker-end="url(#ah1a1917)"/><rect x="48" y="86" width="264" height="52" rx="8" fill="#f8f8f6" stroke="#e2e0dc" stroke-width="1.5"/><text x="180.0" y="108.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Days 1 to 3</text><text x="180.0" y="125.5" text-anchor="middle" font-size="13.5" fill="#1a1917">Contain it. Did the backups survive?</text><path d="M180.0,138 L180.0,152 L93.0,152 L93.0,170" fill="none" stroke="#2d6a4f" stroke-width="2" marker-end="url(#ah2d6a4f)"/><path d="M180.0,138 L180.0,152 L267.0,152 L267.0,170" fill="none" stroke="#9b3b2e" stroke-width="2" marker-end="url(#ah9b3b2e)"/><rect x="12" y="172" width="162" height="70" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.5"/><text x="93.0" y="195.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Yes</text><text x="93.0" y="212.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Out of reach</text><text x="93.0" y="229.0" text-anchor="middle" font-size="13.5" fill="#1a1917">and tested</text><rect x="186" y="172" width="162" height="70" rx="8" fill="#f8ebe8" stroke="#9b3b2e" stroke-width="1.5"/><text x="267.0" y="195.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">No</text><text x="267.0" y="212.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Encrypted, deleted</text><text x="267.0" y="229.0" text-anchor="middle" font-size="13.5" fill="#1a1917">or never tested</text><line x1="93.0" y1="242" x2="93.0" y2="266" stroke="#2d6a4f" stroke-width="2" marker-end="url(#ah2d6a4f)"/><line x1="267.0" y1="242" x2="267.0" y2="266" stroke="#9b3b2e" stroke-width="2" marker-end="url(#ah9b3b2e)"/><rect x="12" y="268" width="162" height="70" rx="8" fill="#fff" stroke="#2d6a4f" stroke-width="1.5"/><text x="93.0" y="291.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Days 3 to 7</text><text x="93.0" y="308.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Restore clean,</text><text x="93.0" y="325.0" text-anchor="middle" font-size="13.5" fill="#1a1917">close the way in</text><rect x="186" y="268" width="162" height="70" rx="8" fill="#fff" stroke="#9b3b2e" stroke-width="1.5"/><text x="267.0" y="291.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Days 3 to 7</text><text x="267.0" y="308.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Rebuild from scratch</text><text x="267.0" y="325.0" text-anchor="middle" font-size="13.5" fill="#1a1917">or pay criminals</text><line x1="93.0" y1="338" x2="93.0" y2="362" stroke="#2d6a4f" stroke-width="2" marker-end="url(#ah2d6a4f)"/><line x1="267.0" y1="338" x2="267.0" y2="362" stroke="#9b3b2e" stroke-width="2" marker-end="url(#ah9b3b2e)"/><rect x="12" y="364" width="162" height="70" rx="8" fill="#2d6a4f" stroke="#2d6a4f" stroke-width="1.5"/><text x="93.0" y="395.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Trading again</text><text x="93.0" y="412.5" text-anchor="middle" font-size="13.5" fill="#fff">within days</text><rect x="186" y="364" width="162" height="70" rx="8" fill="#9b3b2e" stroke="#9b3b2e" stroke-width="1.5"/><text x="267.0" y="387.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Weeks to months</text><text x="267.0" y="404.0" text-anchor="middle" font-size="13.5" fill="#fff">130 days for</text><text x="267.0" y="421.0" text-anchor="middle" font-size="13.5" fill="#fff">the HSE</text><text x="180.0" y="460" text-anchor="middle" font-size="11" fill="#77746d">Sources: Sophos 2025; Comptroller and Auditor General</text></svg><figcaption style="font-size:.88rem;color:var(--text-muted);margin-top:.6rem">The fork in the road is whether your backups were out of the attacker&rsquo;s reach, and tested.</figcaption></figure>
+<ol class="tl">
+<li><span class="t">Day 0</span><strong>Nothing opens.</strong> Usually early in the morning or over a weekend, because that is when nobody is watching. Files show strange extensions, the accounts package will not start, and a ransom note sits on the screen with a deadline and a link to a site where your data will be published if you do not pay. Phones still work. Email may not.</li>
+<li><span class="t">Hours 1 to 24</span><strong>Contain it and call for help.</strong> Disconnect affected machines from the network but leave them on, call your IT or security provider, and call the incident line on your cyber insurance policy. Someone has to decide who is in charge. Our <a href="/been-hacked-first-24-hours">first 24 hours guide</a> takes you through it step by step.</li>
+<li><span class="t">Days 1 to 3</span><strong>Find out how bad it is.</strong> Responders work out how they got in, what they reached, whether they are still inside and whether the backups survived. If personal data may have been taken, the 72-hour clock to tell the Data Protection Commission (Ireland) or the ICO (UK) has already started. Staff, customers and suppliers start asking questions, and the business is trading by phone, paper and goodwill.</li>
+<li><span class="t">Days 3 to 7</span><strong>The big decision.</strong> If clean, tested backups survived, you rebuild and restore. If they did not, you are choosing between rebuilding from whatever is left and talking to criminals. This is the week that decides whether this is a bad story or the end of the business.</li>
+<li><span class="t">Weeks 2 to 6</span><strong>Rebuild and catch up.</strong> Systems come back one by one, starting with whatever takes money in. Staff work overtime to catch up on orders, invoices and payroll. Some customers wait. Some do not.</li>
+<li><span class="t">Months after</span><strong>The long tail.</strong> Regulator questions, letters to affected people, possible claims, a harder insurance renewal, and a story every buyer of your business will ask about. The HSE attack took 130 days before all its servers were decrypted, and in December 2025, four and a half years on, the HSE was still settling claims from people whose data was taken.</li>
+</ol>
+<div class="note"><p>The single biggest difference between a business that is back in three days and one that is down for three weeks is whether its backups were out of the attacker&rsquo;s reach and had actually been tested. Read <a href="/immutable-backups">immutable backups and test restores, explained for owners</a>.</p></div>
+
+</div></div></section>
+<section class="ar-sec" id="how-long"><div class="wrap"><div class="narrow">
+<h2>How long does it take to recover from ransomware?</h2>
+
+<p>A business with clean, tested backups and a plan can usually be trading again within a few days. Without them, recovery is measured in weeks, and full recovery in months.</p>
+<p>The Sophos survey found 53% of organisations fully recovered within a week in 2025, up from 35% the year before. That means almost half took longer. Large organisations take longest: the HSE needed until 21 September 2021 to declare all servers decrypted and 99% of applications restored, 130 days after the attack.</p>
+<p>The number that matters for your business is your own: how many days could you trade without your systems, and how fast could you restore the ones that take money in? If you have never answered that, the free <a href="/business-continuity-plan">business continuity plan template</a> walks you through it in an afternoon.</p>
+
+</div></div></section>
+<section class="ar-sec" id="cost"><div class="wrap"><div class="narrow">
+<h2>How much does a ransomware attack cost a business?</h2>
+
+<p>Far more than the ransom. The Sophos survey put the average cost of recovery at $1.53 million in 2025, excluding any ransom paid, for organisations of 100 to 5,000 staff. For a business of 40 people the figure is smaller, but it lands on a smaller profit line.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Where the money goes</th><th>What it looks like in an owner-managed business</th></tr>
+<tr><td>Lost trading</td><td>Orders not taken or shipped, invoices not sent, customers who buy elsewhere while you are down.</td></tr>
+<tr><td>Idle wages</td><td>Staff paid to wait, then paid overtime to catch up.</td></tr>
+<tr><td>Recovery</td><td>Incident responders, rebuilding machines, replacement kit, legal advice.</td></tr>
+<tr><td>Notification and claims</td><td>Telling the regulator and affected people, handling complaints and, sometimes, claims.</td></tr>
+<tr><td>The ransom</td><td>If paid. It does not replace any of the costs above.</td></tr>
+<tr><td>Business value</td><td>A buyer&rsquo;s discount for the risk, and lost profit multiplied at exit.</td></tr>
+</table></div>
+<p>Run your own numbers in the <a href="/downtime-calculator">cost of downtime calculator</a>. With its default inputs, a business turning over &euro;5 million with 40 staff loses about 14% of a year&rsquo;s operating profit to a single week down. For an owner planning to sell in the next few years, that is a year in which the accounts tell a buyer something went badly wrong.</p>
+
+</div></div></section>
+<section class="ar-sec" id="pay"><div class="wrap"><div class="narrow">
+<h2>Should a business pay a ransomware demand?</h2>
+
+<p>Not without specialist and legal advice, and usually not at all. Most businesses that recover well never pay: Coveware reports that nearly 80% of the incidents it handled in the third quarter of 2026 were resolved without a ransom payment.</p>
+<ul>
+<li><strong>Paying does not guarantee anything.</strong> Decryption tools are slow and imperfect, and there is no way to prove stolen data has been deleted.</li>
+<li><strong>Paying can be illegal.</strong> Payments to sanctioned groups can breach sanctions law in the EU and the UK.</li>
+<li><strong>The rules are tightening.</strong> In July 2025 the UK Government confirmed plans to ban ransom payments by public bodies and operators of critical national infrastructure, and to require other organisations to report attacks and notify it before paying. Those proposals are still on their way into law, so check where they stand if you are in the UK.</li>
+<li><strong>Paying marks you.</strong> A business that pays is a business that may be targeted again.</li>
+</ul>
+<p>The real alternative to paying is backups the attackers could not reach, which is why we treat <a href="/backup-dr">backup and recovery</a> as a security control rather than an IT chore.</p>
+
+</div></div></section>
+<section class="ar-sec" id="report"><div class="wrap"><div class="narrow">
+<h2>Who do you report a ransomware attack to in Ireland and the UK?</h2>
+
+<p>Report it to the police, to your national cyber security centre, to your insurer and, if personal data may be involved, to the data protection regulator within 72 hours.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Who</th><th>Ireland</th><th>UK</th></tr>
+<tr><td>Police</td><td>An Garda S&iacute;och&aacute;na, which passes cases to the Garda National Cyber Crime Bureau</td><td>Report Fraud, which replaced Action Fraud in December 2025 (businesses under attack can call 0300 123 2040); Police Scotland on 101 in Scotland</td></tr>
+<tr><td>Cyber security centre</td><td>National Cyber Security Centre (NCSC Ireland)</td><td>National Cyber Security Centre (NCSC UK)</td></tr>
+<tr><td>Data protection regulator, if personal data may be involved</td><td>Data Protection Commission, within 72 hours of becoming aware</td><td>Information Commissioner&rsquo;s Office, within 72 hours of becoming aware</td></tr>
+<tr><td>Your insurer</td><td colspan="2">The incident line on your cyber policy, as early as possible. Many policies require prompt notice and their own approved responders.</td></tr>
+</table></div>
+<p>The 72-hour clock under GDPR starts when you become aware of the breach, not when the investigation ends, so report early and update later. Our <a href="/data-breach-notification">data breach notification guide</a> has the detail and a holding statement you can adapt.</p>
+
+</div></div></section>
+<section class="ar-sec" id="protect"><div class="wrap"><div class="narrow">
+<h2>How do you protect a business from ransomware?</h2>
+
+<p>Treat it as a business risk with an owner, not an IT project. The NIST Cybersecurity Framework&rsquo;s six functions give you a plain-English checklist, and the controls that matter most for ransomware fit on one page:</p>
+<ol>
+<li><strong>Govern: name one director as owner of the risk.</strong> Not &ldquo;IT&rdquo;. Agree how long the business can afford to be down, and budget to that.</li>
+<li><strong>Identify: know what you cannot trade without.</strong> The handful of systems that take money in, and where their data lives.</li>
+<li><strong>Protect: close the usual doors.</strong> Two-step sign-in on email and every remote access, prompt patching of firewalls and VPNs, and very few administrator accounts.</li>
+<li><strong>Detect: make sure someone is watching.</strong> Attackers spend days or weeks inside first. Monitored device protection turns that into hours.</li>
+<li><strong>Respond: write a one-page plan.</strong> Who is in charge, who to call, what to switch off. See our <a href="/cyber-incident-response-plan">cyber incident response plan guide</a>.</li>
+<li><strong>Recover: keep backups the attacker cannot touch, and test them.</strong> Immutable, separate from your main systems, and proven by an actual restore at least every quarter.</li>
+</ol>
+<p>For the whole picture, including how to put a number on your exposure, read <a href="/cyber-risk-management">a business owner&rsquo;s guide to managing cyber risk</a>, or try the <a href="/cyber-risk-calculator">cyber risk calculator</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>What is ransomware in simple terms?</h3></summary><div class="a"><p>Criminal software that locks your files and systems, and often steals a copy of your data, then demands payment to unlock them or to stop the data being published. For a business, the real cost is the time you cannot trade.</p></div></details>
+<details><summary><h3>How does ransomware usually get into a business?</h3></summary><div class="a"><p>Through phishing emails, stolen passwords, remote access left open to the internet, or unpatched firewalls and VPNs. Attackers usually spend days or weeks inside, finding the backups, before they set the ransomware off.</p></div></details>
+<details><summary><h3>Can you recover from ransomware without paying?</h3></summary><div class="a"><p>Yes, if you have clean backups the attackers could not reach and you have tested restoring from them. Coveware reports that nearly 80% of the incidents it handled in the third quarter of 2026 were resolved without a payment.</p></div></details>
+<details><summary><h3>How long does ransomware recovery take?</h3></summary><div class="a"><p>With tested backups and a plan, a smaller business can often trade again within a few days. Without them it can take weeks. In a 2025 Sophos survey, 53% of organisations hit were fully recovered within a week.</p></div></details>
+<details><summary><h3>Do I have to report a ransomware attack?</h3></summary><div class="a"><p>If personal data may have been accessed or stolen, GDPR in Ireland and the UK requires you to tell the regulator within 72 hours of becoming aware, unless the risk to people is unlikely. You should also report it to the Garda&iacute; or Report Fraud, and to your insurer.</p></div></details>
+<details><summary><h3>Does cyber insurance cover ransomware?</h3></summary><div class="a"><p>Many cyber policies cover incident response, recovery costs and lost income from ransomware, but only if you meet the policy conditions, such as two-step sign-in and backups, and notify the insurer promptly. Check the wording before you need it.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://www.sophos.com/en-gb/blog/the-state-of-ransomware-2025" target="_blank" rel="noopener">Sophos, The State of Ransomware 2025 (survey of 3,400 organisations in 17 countries)</a></li><li><a href="https://www.sophos.com/en-us/press/press-releases/2025/06/nearly-half-companies-opt-pay-ransom-sophos-report-finds" target="_blank" rel="noopener">Sophos press release, June 2025: recovery costs and recovery times</a></li><li><a href="https://www.veeam.com/blog/cyber-extortion-payment-trends-q3-2026.html" target="_blank" rel="noopener">Coveware, Q3 2026 cyber extortion report (28 October 2026)</a></li><li><a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026" target="_blank" rel="noopener">UK Government, Cyber Security Breaches Survey 2025/2026 (30 April 2026)</a></li><li><a href="https://www.audit.gov.ie/en/find-report/publications/2022/12-financial-impact-of-cyber-security-attack.pdf" target="_blank" rel="noopener">Comptroller and Auditor General, Financial impact of the cyber security attack on the HSE (2022)</a></li><li><a href="https://www.irishtimes.com/health/2025/12/09/hse-offers-750-to-victims-of-system-wide-cyberattack" target="_blank" rel="noopener">The Irish Times, HSE offers &euro;750 to victims of system-wide cyberattack (9 December 2025)</a></li><li><a href="https://www.gov.uk/government/consultations/ransomware-proposals-to-increase-incident-reporting-and-reduce-payments-to-criminals/outcome/government-response-to-ransomware-legislative-proposals-reducing-payments-to-cyber-criminals-and-increasing-incident-reporting-accessible" target="_blank" rel="noopener">UK Home Office, Government response to ransomware legislative proposals (22 July 2025)</a></li><li><a href="https://www.ncsc.gov.ie/ransomware/" target="_blank" rel="noopener">National Cyber Security Centre (Ireland), Ransomware</a></li><li><a href="https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/" target="_blank" rel="noopener">City of London Police, Report Fraud service goes live (December 2025)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679 (GDPR), Article 33</a></li><li><a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/been-hacked-first-24-hours"><span class="rk">Incident guide</span><span class="rt">Been Hacked? What to Do in the First 24 Hours</span><span class="rd">A calm, hour-by-hour plan for owners who think something is wrong.</span></a><a class="rc" href="/immutable-backups"><span class="rk">Guide</span><span class="rt">Immutable Backups and Test Restores</span><span class="rd">Why attackers go after backups first, and how to make sure yours survive.</span></a><a class="rc" href="/cyber-risk-management"><span class="rk">Pillar guide</span><span class="rt">A Business Owner&#x27;s Guide to Managing Cyber Risk</span><span class="rd">Assess, measure, recover, protect, detect and govern, in plain English.</span></a><a class="rc" href="/downtime-calculator"><span class="rk">Tool</span><span class="rt">Cost of Downtime Calculator</span><span class="rd">What an hour, a day and a week without your systems would cost you.</span></a><a class="rc" href="/business-continuity-plan"><span class="rk">Pillar guide</span><span class="rt">Business Continuity Plan for a Small Business</span><span class="rd">What goes in it, how to test it, and a free Word and PDF template.</span></a><a class="rc" href="/outsourced-cyber"><span class="rk">Pillar guide</span><span class="rt">Cyber Security for Small Business: The Owner&#x27;s Guide</span><span class="rd">What actually goes wrong, the controls that matter, and when to outsource.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Would you be back in days, or in weeks?</h2>
+  <p>Twenty minutes with someone who will look at your backups, your sign-ins and your plan, and tell you plainly how a ransomware week would go for your business.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/outsourced-cyber">See outsourced cyber security</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-15">15 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+        <a href="/downtime-calculator">Downtime Calculator</a>
+        <a href="/business-continuity-plan">Continuity Plan Template</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

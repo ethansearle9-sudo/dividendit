@@ -20,6 +20,7 @@ PAGES = [dict(
         ('If something is wrong right now', 'Start here if you think your business has been hacked or defrauded.', [
             ('been-hacked-first-24-hours', '9 min read', True),
             ('signs-your-business-has-been-hacked', '8 min read', False),
+            ('ransomware', '11 min read', False),
         ]),
         ('Fraud and email', 'Most losses in smaller businesses start with an email. These guides show how, and what stops it.', [
             ('invoice-fraud', '10 min read', False),

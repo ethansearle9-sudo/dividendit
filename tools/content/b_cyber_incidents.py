@@ -1,3 +1,15 @@
+SOPHOS25 = '<a href="https://www.sophos.com/en-gb/blog/the-state-of-ransomware-2025" target="_blank" rel="noopener">Sophos, The State of Ransomware 2025 (survey of 3,400 organisations in 17 countries)</a>'
+SOPHOS25_PR = '<a href="https://www.sophos.com/en-us/press/press-releases/2025/06/nearly-half-companies-opt-pay-ransom-sophos-report-finds" target="_blank" rel="noopener">Sophos press release, June 2025: recovery costs and recovery times</a>'
+COVEWARE_Q3_26 = '<a href="https://www.veeam.com/blog/cyber-extortion-payment-trends-q3-2026.html" target="_blank" rel="noopener">Coveware, Q3 2026 cyber extortion report (28 October 2026)</a>'
+CSBS2526 = '<a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026" target="_blank" rel="noopener">UK Government, Cyber Security Breaches Survey 2025/2026 (30 April 2026)</a>'
+CAG_HSE = '<a href="https://www.audit.gov.ie/en/find-report/publications/2022/12-financial-impact-of-cyber-security-attack.pdf" target="_blank" rel="noopener">Comptroller and Auditor General, Financial impact of the cyber security attack on the HSE (2022)</a>'
+IT_HSE_750 = '<a href="https://www.irishtimes.com/health/2025/12/09/hse-offers-750-to-victims-of-system-wide-cyberattack" target="_blank" rel="noopener">The Irish Times, HSE offers &euro;750 to victims of system-wide cyberattack (9 December 2025)</a>'
+UK_RANSOM_RESP = '<a href="https://www.gov.uk/government/consultations/ransomware-proposals-to-increase-incident-reporting-and-reduce-payments-to-criminals/outcome/government-response-to-ransomware-legislative-proposals-reducing-payments-to-cyber-criminals-and-increasing-incident-reporting-accessible" target="_blank" rel="noopener">UK Home Office, Government response to ransomware legislative proposals (22 July 2025)</a>'
+NCSC_IE_RW = '<a href="https://www.ncsc.gov.ie/ransomware/" target="_blank" rel="noopener">National Cyber Security Centre (Ireland), Ransomware</a>'
+GDPR33_B = '<a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679 (GDPR), Article 33</a>'
+REPORTFRAUD_B = '<a href="https://www.reportfraud.police.uk/news/report-fraud-service-goes-live/" target="_blank" rel="noopener">City of London Police, Report Fraud service goes live (December 2025)</a>'
+NIST_CSF2 = '<a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0</a>'
+
 PAGES = [
 dict(
     kind='article', slug='been-hacked-first-24-hours',
@@ -476,5 +488,106 @@ dict(
     related=['outsourced-cyber', 'governance-cyber', 'backup-dr', 'detection-response', 'invoice-fraud', 'true-cost'],
     cta_h='Go into your next renewal with evidence.',
     cta_p='We will map your controls to the questions insurers ask, close the gaps and give you evidence you can stand behind. Twenty minutes to start.',
+),
+dict(
+    kind='article', slug='ransomware',
+    title='Ransomware: What Actually Happens, Day by Day | Dividend IT',
+    og_title='Ransomware: what actually happens to a business, day by day',
+    meta='Ransomware explained for business owners in Ireland and the UK: how it gets in, what the first 72 hours look like, what recovery costs, and whether to pay.',
+    card_kind='Incident guide', card_title='Ransomware: What Actually Happens to a Business',
+    card_desc='The first 72 hours, the weeks after, and what decides how bad it gets.',
+    trail=[('Insights', '/insights'), ('Managing cyber risk', '/cyber-risk-management'), ('Ransomware', '/ransomware')],
+    eyebrow='Incident guide', read=11,
+    h1='Ransomware: what actually happens <em>to a business, day by day</em>',
+    sub='Thirty years building a business, one bad week to put it at risk. This is what a ransomware attack looks like from the owner&rsquo;s chair, without the hype: how it gets in, what the first 72 hours feel like, what it costs, and the few things that decide whether you are back in days or in months.',
+    sections=[
+        ('answer', 'What is ransomware?', '''
+<p><strong>Ransomware is criminal software that locks a business&rsquo;s files and systems, and usually steals a copy of its data, then demands payment to unlock them or keep the data private. For an owner it means days or weeks unable to trade: in a 2025 survey of 3,400 organisations that were hit, almost half were not fully recovered within a week.</strong></p>
+<p>That survey, Sophos&rsquo;s <em>State of Ransomware 2025</em>, covered organisations of 100 to 5,000 staff in 17 countries. Only 53% were fully back within a week, and the average cost of recovery was <strong>$1.53 million, before any ransom</strong>. For a smaller business the absolute numbers are lower, but the share of a year&rsquo;s profit is usually higher.</p>
+<p>Two things are worth knowing straight away. Ransomware is rarely the first thing that happens: the attackers have usually been inside for days or weeks before anything locks. And it is far less common than ordinary phishing. The UK Government&rsquo;s 2025/2026 survey found that 1% of UK businesses had a ransomware incident in the year, against 43% that had some kind of breach or attack. It is rare, and when it lands it is the incident most likely to stop a business trading.</p>
+'''),
+        ('how-in', 'How does ransomware get into a business?', '''
+<p>Ransomware gets in through the same few doors almost every time: a stolen password, a phishing email, remote access left open to the internet, or a firewall or VPN that has not been patched.</p>
+<p>Coveware, which handles ransomware cases for insurers and victims, found that in the third quarter of 2026 phishing and social engineering accounted for about 29% of the cases it saw, compromised remote access for about 22%, stolen credentials for about 15%, and unpatched internet-facing devices for about 11%. Sophos&rsquo;s 2025 survey ranked exploited vulnerabilities first, at 32%, followed by compromised credentials at 23%.</p>
+<p>What happens next is the part most owners do not picture. The attackers look around quietly. They find the file server, the accounts system and, above all, the backups. In the attack on Ireland&rsquo;s Health Service Executive, the Comptroller and Auditor General&rsquo;s report records the first infection on a single workstation on 18 March 2021. The ransomware was set off on 14 May, eight weeks later.</p>
+'''),
+        ('day-by-day', 'What happens after a ransomware attack, day by day?', '''
+<p>Every incident is different, but for a business of 10 to 150 people the shape is remarkably consistent.</p>
+<figure style="margin:1.5rem auto 2rem;max-width:520px;text-align:center"><svg style="width:100%;height:auto;display:block" viewBox="0 0 360 470" role="img" aria-labelledby="rw-t rw-d" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Helvetica, Arial, sans-serif"><title id="rw-t">Two ways a ransomware week can go</title><desc id="rw-d">After day 0 and the first three days, the path splits. With backups out of the attacker&#8217;s reach and tested, a business restores cleanly and trades again within days. With backups encrypted or never tested, it rebuilds from scratch or negotiates with criminals, and recovery takes weeks to months.</desc><defs><marker id="ah1a1917" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a1917"/></marker><marker id="ah2d6a4f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2d6a4f"/></marker><marker id="ah9b3b2e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9b3b2e"/></marker></defs><rect x="48" y="8" width="264" height="52" rx="8" fill="#f8f8f6" stroke="#e2e0dc" stroke-width="1.5"/><text x="180.0" y="30.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Day 0</text><text x="180.0" y="47.5" text-anchor="middle" font-size="13.5" fill="#1a1917">Nothing opens. A ransom note.</text><line x1="180.0" y1="60" x2="180.0" y2="84" stroke="#1a1917" stroke-width="2" marker-end="url(#ah1a1917)"/><rect x="48" y="86" width="264" height="52" rx="8" fill="#f8f8f6" stroke="#e2e0dc" stroke-width="1.5"/><text x="180.0" y="108.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Days 1 to 3</text><text x="180.0" y="125.5" text-anchor="middle" font-size="13.5" fill="#1a1917">Contain it. Did the backups survive?</text><path d="M180.0,138 L180.0,152 L93.0,152 L93.0,170" fill="none" stroke="#2d6a4f" stroke-width="2" marker-end="url(#ah2d6a4f)"/><path d="M180.0,138 L180.0,152 L267.0,152 L267.0,170" fill="none" stroke="#9b3b2e" stroke-width="2" marker-end="url(#ah9b3b2e)"/><rect x="12" y="172" width="162" height="70" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.5"/><text x="93.0" y="195.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Yes</text><text x="93.0" y="212.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Out of reach</text><text x="93.0" y="229.0" text-anchor="middle" font-size="13.5" fill="#1a1917">and tested</text><rect x="186" y="172" width="162" height="70" rx="8" fill="#f8ebe8" stroke="#9b3b2e" stroke-width="1.5"/><text x="267.0" y="195.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">No</text><text x="267.0" y="212.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Encrypted, deleted</text><text x="267.0" y="229.0" text-anchor="middle" font-size="13.5" fill="#1a1917">or never tested</text><line x1="93.0" y1="242" x2="93.0" y2="266" stroke="#2d6a4f" stroke-width="2" marker-end="url(#ah2d6a4f)"/><line x1="267.0" y1="242" x2="267.0" y2="266" stroke="#9b3b2e" stroke-width="2" marker-end="url(#ah9b3b2e)"/><rect x="12" y="268" width="162" height="70" rx="8" fill="#fff" stroke="#2d6a4f" stroke-width="1.5"/><text x="93.0" y="291.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Days 3 to 7</text><text x="93.0" y="308.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Restore clean,</text><text x="93.0" y="325.0" text-anchor="middle" font-size="13.5" fill="#1a1917">close the way in</text><rect x="186" y="268" width="162" height="70" rx="8" fill="#fff" stroke="#9b3b2e" stroke-width="1.5"/><text x="267.0" y="291.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1a1917">Days 3 to 7</text><text x="267.0" y="308.0" text-anchor="middle" font-size="13.5" fill="#1a1917">Rebuild from scratch</text><text x="267.0" y="325.0" text-anchor="middle" font-size="13.5" fill="#1a1917">or pay criminals</text><line x1="93.0" y1="338" x2="93.0" y2="362" stroke="#2d6a4f" stroke-width="2" marker-end="url(#ah2d6a4f)"/><line x1="267.0" y1="338" x2="267.0" y2="362" stroke="#9b3b2e" stroke-width="2" marker-end="url(#ah9b3b2e)"/><rect x="12" y="364" width="162" height="70" rx="8" fill="#2d6a4f" stroke="#2d6a4f" stroke-width="1.5"/><text x="93.0" y="395.5" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Trading again</text><text x="93.0" y="412.5" text-anchor="middle" font-size="13.5" fill="#fff">within days</text><rect x="186" y="364" width="162" height="70" rx="8" fill="#9b3b2e" stroke="#9b3b2e" stroke-width="1.5"/><text x="267.0" y="387.0" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">Weeks to months</text><text x="267.0" y="404.0" text-anchor="middle" font-size="13.5" fill="#fff">130 days for</text><text x="267.0" y="421.0" text-anchor="middle" font-size="13.5" fill="#fff">the HSE</text><text x="180.0" y="460" text-anchor="middle" font-size="11" fill="#77746d">Sources: Sophos 2025; Comptroller and Auditor General</text></svg><figcaption style="font-size:.88rem;color:var(--text-muted);margin-top:.6rem">The fork in the road is whether your backups were out of the attacker&rsquo;s reach, and tested.</figcaption></figure>
+<ol class="tl">
+<li><span class="t">Day 0</span><strong>Nothing opens.</strong> Usually early in the morning or over a weekend, because that is when nobody is watching. Files show strange extensions, the accounts package will not start, and a ransom note sits on the screen with a deadline and a link to a site where your data will be published if you do not pay. Phones still work. Email may not.</li>
+<li><span class="t">Hours 1 to 24</span><strong>Contain it and call for help.</strong> Disconnect affected machines from the network but leave them on, call your IT or security provider, and call the incident line on your cyber insurance policy. Someone has to decide who is in charge. Our <a href="/been-hacked-first-24-hours">first 24 hours guide</a> takes you through it step by step.</li>
+<li><span class="t">Days 1 to 3</span><strong>Find out how bad it is.</strong> Responders work out how they got in, what they reached, whether they are still inside and whether the backups survived. If personal data may have been taken, the 72-hour clock to tell the Data Protection Commission (Ireland) or the ICO (UK) has already started. Staff, customers and suppliers start asking questions, and the business is trading by phone, paper and goodwill.</li>
+<li><span class="t">Days 3 to 7</span><strong>The big decision.</strong> If clean, tested backups survived, you rebuild and restore. If they did not, you are choosing between rebuilding from whatever is left and talking to criminals. This is the week that decides whether this is a bad story or the end of the business.</li>
+<li><span class="t">Weeks 2 to 6</span><strong>Rebuild and catch up.</strong> Systems come back one by one, starting with whatever takes money in. Staff work overtime to catch up on orders, invoices and payroll. Some customers wait. Some do not.</li>
+<li><span class="t">Months after</span><strong>The long tail.</strong> Regulator questions, letters to affected people, possible claims, a harder insurance renewal, and a story every buyer of your business will ask about. The HSE attack took 130 days before all its servers were decrypted, and in December 2025, four and a half years on, the HSE was still settling claims from people whose data was taken.</li>
+</ol>
+<div class="note"><p>The single biggest difference between a business that is back in three days and one that is down for three weeks is whether its backups were out of the attacker&rsquo;s reach and had actually been tested. Read <a href="/immutable-backups">immutable backups and test restores, explained for owners</a>.</p></div>
+'''),
+        ('how-long', 'How long does it take to recover from ransomware?', '''
+<p>A business with clean, tested backups and a plan can usually be trading again within a few days. Without them, recovery is measured in weeks, and full recovery in months.</p>
+<p>The Sophos survey found 53% of organisations fully recovered within a week in 2025, up from 35% the year before. That means almost half took longer. Large organisations take longest: the HSE needed until 21 September 2021 to declare all servers decrypted and 99% of applications restored, 130 days after the attack.</p>
+<p>The number that matters for your business is your own: how many days could you trade without your systems, and how fast could you restore the ones that take money in? If you have never answered that, the free <a href="/business-continuity-plan">business continuity plan template</a> walks you through it in an afternoon.</p>
+'''),
+        ('cost', 'How much does a ransomware attack cost a business?', '''
+<p>Far more than the ransom. The Sophos survey put the average cost of recovery at $1.53 million in 2025, excluding any ransom paid, for organisations of 100 to 5,000 staff. For a business of 40 people the figure is smaller, but it lands on a smaller profit line.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Where the money goes</th><th>What it looks like in an owner-managed business</th></tr>
+<tr><td>Lost trading</td><td>Orders not taken or shipped, invoices not sent, customers who buy elsewhere while you are down.</td></tr>
+<tr><td>Idle wages</td><td>Staff paid to wait, then paid overtime to catch up.</td></tr>
+<tr><td>Recovery</td><td>Incident responders, rebuilding machines, replacement kit, legal advice.</td></tr>
+<tr><td>Notification and claims</td><td>Telling the regulator and affected people, handling complaints and, sometimes, claims.</td></tr>
+<tr><td>The ransom</td><td>If paid. It does not replace any of the costs above.</td></tr>
+<tr><td>Business value</td><td>A buyer&rsquo;s discount for the risk, and lost profit multiplied at exit.</td></tr>
+</table></div>
+<p>Run your own numbers in the <a href="/downtime-calculator">cost of downtime calculator</a>. With its default inputs, a business turning over &euro;5 million with 40 staff loses about 14% of a year&rsquo;s operating profit to a single week down. For an owner planning to sell in the next few years, that is a year in which the accounts tell a buyer something went badly wrong.</p>
+'''),
+        ('pay', 'Should a business pay a ransomware demand?', '''
+<p>Not without specialist and legal advice, and usually not at all. Most businesses that recover well never pay: Coveware reports that nearly 80% of the incidents it handled in the third quarter of 2026 were resolved without a ransom payment.</p>
+<ul>
+<li><strong>Paying does not guarantee anything.</strong> Decryption tools are slow and imperfect, and there is no way to prove stolen data has been deleted.</li>
+<li><strong>Paying can be illegal.</strong> Payments to sanctioned groups can breach sanctions law in the EU and the UK.</li>
+<li><strong>The rules are tightening.</strong> In July 2025 the UK Government confirmed plans to ban ransom payments by public bodies and operators of critical national infrastructure, and to require other organisations to report attacks and notify it before paying. Those proposals are still on their way into law, so check where they stand if you are in the UK.</li>
+<li><strong>Paying marks you.</strong> A business that pays is a business that may be targeted again.</li>
+</ul>
+<p>The real alternative to paying is backups the attackers could not reach, which is why we treat <a href="/backup-dr">backup and recovery</a> as a security control rather than an IT chore.</p>
+'''),
+        ('report', 'Who do you report a ransomware attack to in Ireland and the UK?', '''
+<p>Report it to the police, to your national cyber security centre, to your insurer and, if personal data may be involved, to the data protection regulator within 72 hours.</p>
+<div class="tbl-wrap"><table class="cmp">
+<tr><th>Who</th><th>Ireland</th><th>UK</th></tr>
+<tr><td>Police</td><td>An Garda S&iacute;och&aacute;na, which passes cases to the Garda National Cyber Crime Bureau</td><td>Report Fraud, which replaced Action Fraud in December 2025 (businesses under attack can call 0300 123 2040); Police Scotland on 101 in Scotland</td></tr>
+<tr><td>Cyber security centre</td><td>National Cyber Security Centre (NCSC Ireland)</td><td>National Cyber Security Centre (NCSC UK)</td></tr>
+<tr><td>Data protection regulator, if personal data may be involved</td><td>Data Protection Commission, within 72 hours of becoming aware</td><td>Information Commissioner&rsquo;s Office, within 72 hours of becoming aware</td></tr>
+<tr><td>Your insurer</td><td colspan="2">The incident line on your cyber policy, as early as possible. Many policies require prompt notice and their own approved responders.</td></tr>
+</table></div>
+<p>The 72-hour clock under GDPR starts when you become aware of the breach, not when the investigation ends, so report early and update later. Our <a href="/data-breach-notification">data breach notification guide</a> has the detail and a holding statement you can adapt.</p>
+'''),
+        ('protect', 'How do you protect a business from ransomware?', '''
+<p>Treat it as a business risk with an owner, not an IT project. The NIST Cybersecurity Framework&rsquo;s six functions give you a plain-English checklist, and the controls that matter most for ransomware fit on one page:</p>
+<ol>
+<li><strong>Govern: name one director as owner of the risk.</strong> Not &ldquo;IT&rdquo;. Agree how long the business can afford to be down, and budget to that.</li>
+<li><strong>Identify: know what you cannot trade without.</strong> The handful of systems that take money in, and where their data lives.</li>
+<li><strong>Protect: close the usual doors.</strong> Two-step sign-in on email and every remote access, prompt patching of firewalls and VPNs, and very few administrator accounts.</li>
+<li><strong>Detect: make sure someone is watching.</strong> Attackers spend days or weeks inside first. Monitored device protection turns that into hours.</li>
+<li><strong>Respond: write a one-page plan.</strong> Who is in charge, who to call, what to switch off. See our <a href="/cyber-incident-response-plan">cyber incident response plan guide</a>.</li>
+<li><strong>Recover: keep backups the attacker cannot touch, and test them.</strong> Immutable, separate from your main systems, and proven by an actual restore at least every quarter.</li>
+</ol>
+<p>For the whole picture, including how to put a number on your exposure, read <a href="/cyber-risk-management">a business owner&rsquo;s guide to managing cyber risk</a>, or try the <a href="/cyber-risk-calculator">cyber risk calculator</a>.</p>
+'''),
+    ],
+    faqs=[
+        ('What is ransomware in simple terms?', 'Criminal software that locks your files and systems, and often steals a copy of your data, then demands payment to unlock them or to stop the data being published. For a business, the real cost is the time you cannot trade.'),
+        ('How does ransomware usually get into a business?', 'Through phishing emails, stolen passwords, remote access left open to the internet, or unpatched firewalls and VPNs. Attackers usually spend days or weeks inside, finding the backups, before they set the ransomware off.'),
+        ('Can you recover from ransomware without paying?', 'Yes, if you have clean backups the attackers could not reach and you have tested restoring from them. Coveware reports that nearly 80% of the incidents it handled in the third quarter of 2026 were resolved without a payment.'),
+        ('How long does ransomware recovery take?', 'With tested backups and a plan, a smaller business can often trade again within a few days. Without them it can take weeks. In a 2025 Sophos survey, 53% of organisations hit were fully recovered within a week.'),
+        ('Do I have to report a ransomware attack?', 'If personal data may have been accessed or stolen, GDPR in Ireland and the UK requires you to tell the regulator within 72 hours of becoming aware, unless the risk to people is unlikely. You should also report it to the Garda&iacute; or Report Fraud, and to your insurer.'),
+        ('Does cyber insurance cover ransomware?', 'Many cyber policies cover incident response, recovery costs and lost income from ransomware, but only if you meet the policy conditions, such as two-step sign-in and backups, and notify the insurer promptly. Check the wording before you need it.'),
+    ],
+    sources=[SOPHOS25, SOPHOS25_PR, COVEWARE_Q3_26, CSBS2526, CAG_HSE, IT_HSE_750, UK_RANSOM_RESP, NCSC_IE_RW, REPORTFRAUD_B, GDPR33_B, NIST_CSF2],
+    related=['been-hacked-first-24-hours', 'immutable-backups', 'cyber-risk-management', 'downtime-calculator', 'business-continuity-plan', 'outsourced-cyber'],
+    cta_h='Would you be back in days, or in weeks?',
+    cta_p='Twenty minutes with someone who will look at your backups, your sign-ins and your plan, and tell you plainly how a ransomware week would go for your business.',
+    cta_secondary=('See outsourced cyber security', '/outsourced-cyber'),
 ),
 ]
