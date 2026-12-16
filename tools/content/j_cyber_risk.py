@@ -246,14 +246,15 @@ PAGES = [
 # ==========================================================================
 dict(
     kind='article', slug='cyber-risk-management',
-    title='Cyber Risk Without the Panic: A Business Owner\'s Guide | Dividend IT',
+    title='Managing Cyber Risk Without the Panic | Dividend IT',
     og_title='Cyber risk without the panic: a business owner\'s guide to managing cyber risk',
-    meta='A plain-English guide to managing cyber risk for business owners: what a breach would cost you, which kind of business you are, backup first, a proven framework, and the finance controls that stop payment fraud.',
+    meta='A plain-English guide for business owners: what a breach would cost you, backup first, a simple framework, and the finance controls that stop payment fraud.',
     card_kind='Pillar guide',
     card_title='Cyber Risk Without the Panic',
     card_desc='A business owner\'s guide to managing cyber risk in five steps, in plain English.',
     trail=[('Insights', '/insights'), ('Managing cyber risk', '/cyber-risk-management')],
     eyebrow='A business owner’s guide to managing cyber risk',
+    modified='2026-12-16',
     read=10,
     h1='Cyber risk <em>without the panic</em>',
     sub='',
@@ -345,6 +346,14 @@ dict(
 </ol>
 <p>Cyber risk is real, but it&rsquo;s manageable. Treat it like any other business risk, do the basics well, and you&rsquo;ll be a harder target than most.</p>
 '''),
+    ],
+    faqs=[
+        ('What is cyber risk management?', 'Cyber risk management is the ongoing process of working out what a cyber attack would cost your business, reducing the chance of it happening, and making sure you can recover and keep customer trust when it does. For a smaller business it comes down to five steps: ask what a breach would cost you, decide which kind of business you are, start with backup, build the rest on a proven framework such as NIST, and look after the money.'),
+        ('Who is responsible for cyber risk in a small business?', 'The directors. Day-to-day work can be done by an internal IT person or an outsourced partner, but accountability for how the business manages risk stays with the board. One named director should own it and receive a short monthly report.'),
+        ('What should a small business do first about cyber security?', 'Make sure you can recover. Backups that cannot be changed or deleted, tested by actually restoring from them, limit how bad any attack can get. Then turn on two-step sign-in everywhere and add a phone call-back check before any change of bank details is paid.'),
+        ('What is the NIST Cybersecurity Framework?', 'A free framework from the US National Institute of Standards and Technology, used by businesses of every size worldwide. It organises cyber security into six areas: govern, identify, protect, detect, respond and recover. It lines up with ISO 27001 and the EU&rsquo;s NIS2 rules.'),
+        ('How much should a business spend on cyber security?', 'Work it out from the risk rather than a percentage of revenue. Estimate what your most likely incidents would cost and how likely they are, then compare that with the cost of the controls that prevent them. For most smaller businesses, properly managed security costs a small fraction of a single serious incident.'),
+        ('Is cyber risk mainly a financial risk or a reputational one?', 'Both, but owners tend to underestimate the reputational side. The direct costs of an incident are often survivable and partly insurable. The loss of customer trust, especially in businesses that hold money or sensitive information, can last far longer and shows up in the value of the business.'),
     ],
     sources=[
         '<a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0</a>',
