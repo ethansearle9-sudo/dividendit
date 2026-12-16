@@ -59,7 +59,7 @@ gtag('js',new Date());gtag('config','G-NRJXMHZ0N7');
 function trackEvent(n,p){try{gtag('event',n,p||{});}catch(e){}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ContactPage","name":"Contact Dividend IT","url":"https://dividendit.com/contact","mainEntity":{"@type":"Organization","@id":"https://dividendit.com/#org","name":"Dividend IT","email":"ethan@dividendit.com"}}
+{"@context":"https://schema.org","@type":"ContactPage","name":"Contact Dividend IT","url":"https://dividendit.com/contact","mainEntity":{"@type":"Organization","@id":"https://dividendit.com/#org","name":"Dividend IT","email":"info@dividendit.com"}}
 </script>
 <style>
 
@@ -577,6 +577,21 @@ textarea.cap-in{min-height:130px;resize:vertical}
 
 
 /* Contact page */
+.mail-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:0}
+.mail-grid div{background:var(--cream,#f8f8f6);border:1px solid var(--hairline,#e2e0dc);border-radius:var(--r-md,8px);padding:0.75rem 0.9rem}
+.mail-grid dt{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink,#1a1917);margin-bottom:0.2rem}
+.mail-grid dd{margin:0}
+.mail-grid a{font-size:0.88rem;font-weight:600;color:var(--forest,#2d6a4f);text-decoration:none;overflow-wrap:anywhere}
+.mail-grid a:hover{text-decoration:underline}
+@media(max-width:520px){.mail-grid{grid-template-columns:1fr}}
+.loc-intro{font-size:var(--text-sm);color:var(--ink-muted);line-height:1.65;max-width:640px;margin-bottom:var(--s3)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.loc-card{margin-bottom:0}
+.loc-links{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0!important}
+.loc-links a{display:inline-block;font-size:0.85rem;font-weight:600;text-decoration:none;color:var(--forest,#2d6a4f);background:#e8f4ef;border-radius:999px;padding:0.3rem 0.8rem}
+.loc-links a:hover{background:#b7dac9;color:var(--ink,#1a1917)}
+.loc-more{margin-top:var(--s3)}
+@media(max-width:900px){.loc-grid{grid-template-columns:1fr}}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);align-items:start}
 
 .c-opt{background:var(--paper);border:1px solid var(--hairline);border-radius:var(--r-lg);padding:var(--s4);margin-bottom:var(--s3)}
@@ -645,7 +660,7 @@ textarea.cap-in{min-height:130px;resize:vertical}
 <!-- shell:head -->
 <link rel="stylesheet" href="/assets/site.css">
 <!-- /shell:head -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens on the call?","acceptedAnswer":{"@type":"Answer","text":"Twenty minutes. We ask about your business, your team, and where technology is costing you time or money, and you get a straight read on whether we can help. If we cannot, we say so."}},{"@type":"Question","name":"Do you charge for the first conversation?","acceptedAnswer":{"@type":"Answer","text":"No. There is no fee and no obligation, and you will not be put into a follow-up sequence afterwards."}},{"@type":"Question","name":"How quickly do you reply to an email?","acceptedAnswer":{"@type":"Answer","text":"Within one business day."}},{"@type":"Question","name":"Which areas do you cover?","acceptedAnswer":{"@type":"Answer","text":"Ireland, the UK from Winchester across Hampshire, and South Africa from Johannesburg across Gauteng. Most support is delivered remotely, with on-site visits where the hardware needs hands."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What happens on the call?","acceptedAnswer":{"@type":"Answer","text":"Twenty minutes. We ask about your business, your team, and where technology is costing you time or money, and you get a straight read on whether we can help. If we cannot, we say so."}},{"@type":"Question","name":"Do you charge for the first conversation?","acceptedAnswer":{"@type":"Answer","text":"No. There is no fee and no obligation, and you will not be put into a follow-up sequence afterwards."}},{"@type":"Question","name":"How quickly do you reply to an email?","acceptedAnswer":{"@type":"Answer","text":"Within one business day."}},{"@type":"Question","name":"Which areas do you cover?","acceptedAnswer":{"@type":"Answer","text":"Ireland, from Dublin, Limerick, Galway, Ennis and Shannon, and the UK, from London, Edinburgh and Winchester across Hampshire. Most support is delivered remotely, with site visits arranged where the hardware needs hands."}}]}</script>
 </head>
 <body>
 <!-- shell:nav -->
@@ -677,6 +692,7 @@ textarea.cap-in{min-height:130px;resize:vertical}
               <li><a href="/detection-response">Detection &amp; Response</a></li>
               <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
               <li><a href="/governance-cyber">Governance</a></li>
+              <li><a href="/vciso">Virtual CISO (vCISO)</a></li>
             </ul>
             <div class="nav-mega-divider"></div>
             <span class="nav-mega-sublabel">Advisory</span>
@@ -734,7 +750,6 @@ textarea.cap-in{min-height:130px;resize:vertical}
       </li>
 
       <li><a href="/who-we-serve">Who We Serve</a></li>
-      <li><a href="/where-we-work">Where We Work</a></li>
       <li class="nav-dd">
         <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
         <ul class="nav-dd-menu">
@@ -756,6 +771,7 @@ textarea.cap-in{min-height:130px;resize:vertical}
           <li><a href="/#about">About</a></li>
         </ul>
       </li>
+      <li><a href="/contact">Contact</a></li>
       <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
     </ul>
   </div>
@@ -785,7 +801,12 @@ textarea.cap-in{min-height:130px;resize:vertical}
       <div class="c-opt reveal">
         <h3>Email</h3>
         <p>Prefer to write? We reply within one business day.</p>
-        <a href="mailto:ethan@dividendit.com" class="go-link">ethan@dividendit.com</a>
+        <dl class="mail-grid">
+          <div><dt>General enquiries</dt><dd><a href="mailto:info@dividendit.com">info@dividendit.com</a></dd></div>
+          <div><dt>New business</dt><dd><a href="mailto:sales@dividendit.com">sales@dividendit.com</a></dd></div>
+          <div><dt>Existing clients</dt><dd><a href="mailto:support@dividendit.com">support@dividendit.com</a></dd></div>
+          <div><dt>Accounts</dt><dd><a href="mailto:accounts@dividendit.com">accounts@dividendit.com</a></dd></div>
+        </dl>
       </div>
     </div>
     <div class="cap-form-wrap reveal" style="background:var(--cream);border-color:var(--hairline)">
@@ -802,7 +823,19 @@ textarea.cap-in{min-height:130px;resize:vertical}
   </div>
 </section>
 
-<!-- byline:schema --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://dividendit.com/contact#page", "url": "https://dividendit.com/contact", "datePublished": "2026-11-09", "dateModified": "2026-11-12", "author": {"@type": "Person", "@id": "https://dividendit.com/#author", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT", "description": "Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.", "worksFor": {"@id": "https://dividendit.com/#org"}}, "publisher": {"@id": "https://dividendit.com/#org"}}</script>
+<section class="band-tight band-cream" id="locations">
+  <div class="wrap">
+    <h2 style="margin-bottom:0.75rem">Where we work</h2>
+    <p class="loc-intro">We support businesses across Ireland and the UK. Most support is delivered remotely, and site visits are arranged when the hardware needs hands.</p>
+    <div class="loc-grid">
+      <div class="c-opt loc-card"><h3>Ireland</h3><p class="loc-links"><a href="/it-support-dublin">Dublin</a> <a href="/it-support-limerick">Limerick</a> <a href="/it-support-galway">Galway</a> <a href="/it-support-ennis-shannon">Ennis and Shannon</a></p></div>
+      <div class="c-opt loc-card"><h3>United Kingdom</h3><p class="loc-links"><a href="/it-support-london">London</a> <a href="/it-support-edinburgh">Edinburgh</a> <a href="/it-support-winchester">Winchester and Hampshire</a></p></div>
+    </div>
+    <p class="loc-more"><a href="/where-we-work" class="go-link">How we support each location</a></p>
+  </div>
+</section>
+
+<!-- byline:schema --><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://dividendit.com/contact#page", "url": "https://dividendit.com/contact", "datePublished": "2026-07-20", "dateModified": "2026-12-16", "author": {"@type": "Person", "@id": "https://dividendit.com/#author", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT", "description": "Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.", "worksFor": {"@id": "https://dividendit.com/#org"}}, "publisher": {"@id": "https://dividendit.com/#org"}}</script>
 <!-- byline:start -->
 <style>
 .byline{border-top:1px solid var(--border);padding:2.25rem 2rem;background:var(--off-white,#faf9f7)}
@@ -817,13 +850,13 @@ textarea.cap-in{min-height:130px;resize:vertical}
 <details><summary><h3>What happens on the call?</h3></summary><div class="a"><p>Twenty minutes. We ask about your business, your team, and where technology is costing you time or money, and you get a straight read on whether we can help. If we cannot, we say so.</p></div></details>
 <details><summary><h3>Do you charge for the first conversation?</h3></summary><div class="a"><p>No. There is no fee and no obligation, and you will not be put into a follow-up sequence afterwards.</p></div></details>
 <details><summary><h3>How quickly do you reply to an email?</h3></summary><div class="a"><p>Within one business day.</p></div></details>
-<details><summary><h3>Which areas do you cover?</h3></summary><div class="a"><p>Ireland, the UK from Winchester across Hampshire, and South Africa from Johannesburg across Gauteng. Most support is delivered remotely, with on-site visits where the hardware needs hands.</p></div></details>
+<details><summary><h3>Which areas do you cover?</h3></summary><div class="a"><p>Ireland, from Dublin, Limerick, Galway, Ennis and Shannon, and the UK, from London, Edinburgh and Winchester across Hampshire. Most support is delivered remotely, with site visits arranged where the hardware needs hands.</p></div></details>
 </div></div></div></section>
 
 <section class="byline"><div class="wrap"><div class="narrow">
   <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
   <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
-  <p class="byline-dates">Published <time datetime="2026-11-09">9 November 2026</time> &middot; Updated <time datetime="2026-11-12">12 November 2026</time></p>
+  <p class="byline-dates">Published <time datetime="2026-07-20">20 July 2026</time> &middot; Updated <time datetime="2026-12-16">16 December 2026</time></p>
 </div></div></section>
 <!-- byline:end -->
 </main>
@@ -833,7 +866,7 @@ textarea.cap-in{min-height:130px;resize:vertical}
     <div class="footer-brand">
       <a href="/" class="footer-logo">Dividend <span>IT</span></a>
       <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
-      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="mailto:info@dividendit.com" class="footer-mail">info@dividendit.com</a>
       <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
     </div>
     <div class="footer-cols">
@@ -851,8 +884,9 @@ textarea.cap-in{min-height:130px;resize:vertical}
         <a href="/it-support-limerick">Limerick</a>
         <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
         <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-london">London</a>
+        <a href="/it-support-edinburgh">Edinburgh</a>
         <a href="/it-support-winchester">Winchester</a>
-        <a href="/it-support-johannesburg">Johannesburg</a>
       </div>
       <div class="footer-col">
         <h4>Resources</h4>
@@ -869,6 +903,7 @@ textarea.cap-in{min-height:130px;resize:vertical}
         <h4>Company</h4>
         <a href="/about">About</a>
         <a href="/who-we-serve">Who We Serve</a>
+        <a href="/where-we-work">Where We Work</a>
         <a href="/contact">Contact</a>
       </div>
     </div>
@@ -900,7 +935,7 @@ var b=f.querySelector('.cap-btn');b.disabled=true;b.textContent='Sending…';
 var data={name:f.name.value,email:f.email.value,message:f.message.value,source:'contact-page'};
 fetch('https://formspree.io/f/xlgvqpbb',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
 .then(function(r){if(r.ok){trackEvent('generate_lead',{location:'contact-page'});f.style.display='none';document.getElementById('contact-ok').style.display='block';}else{throw 0}})
-.catch(function(){b.disabled=false;b.textContent='Send Message →';alert('Something went wrong — email ethan@dividendit.com');});});})();
+.catch(function(){b.disabled=false;b.textContent='Send Message →';alert('Something went wrong — email info@dividendit.com');});});})();
 </script>
 <!-- shell:scripts -->
 <script src="/assets/site.js"></script>

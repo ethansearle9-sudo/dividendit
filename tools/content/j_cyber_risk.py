@@ -232,7 +232,7 @@ CALC = r'''
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
       .then(function(){ ok.style.display = 'block'; f.querySelector('button').disabled = true;
         if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'cyber-risk-calculator'}); })
-      .catch(function(){ ok.textContent = 'That did not send. Please email ethan@dividendit.com instead.'; ok.style.display = 'block'; });
+      .catch(function(){ ok.textContent = 'That did not send. Please email info@dividendit.com instead.'; ok.style.display = 'block'; });
   });
 })();
 </script>

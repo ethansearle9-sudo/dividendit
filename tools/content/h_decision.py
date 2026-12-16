@@ -19,7 +19,7 @@ dict(
         label='Side by side',
         heading='Hiring versus outsourcing, on the things that actually differ',
         intro='Same job, two ways of buying it. The figures below are the ones from this page, not round numbers.',
-        caption='Hiring a system administrator compared with outsourcing, for an Irish business of 10 to 150 people.',
+        caption='Hiring a system administrator compared with outsourcing, for an Irish business of six people or more.',
         row_header='What you are comparing',
         columns=['Hiring a system administrator', 'Outsourcing to a provider'],
         rows=[
@@ -43,7 +43,7 @@ dict(
              'Rolling monthly contract. Notice and move.'],
             ['When it is the right answer',
              'Above roughly 80 to 100 staff, or when technology is the product you sell.',
-             'Between 10 and 150 staff with no real IT function. The sweet spot is 10 to 50.'],
+             'Six or more staff with no real IT function. The sweet spot is 10 to 50.'],
         ],
         note=('Salary figures: roleup.ie, November 2026 (median IT manager salary, Ireland) and the '
               'Hero IT Salary Guide 2026 (system administrator, three to five years). The 1.3 to 1.5 '
@@ -105,7 +105,7 @@ dict(
     ],
 
     fit=[
-        "You have between 10 and 150 staff, and the sweet spot for this question is 10 to 50.",
+        "You have six or more staff, and the sweet spot for this question is 10 to 50.",
         "Nobody currently owns IT, or one person owns all of it and you know what that means.",
         "An IT failure costs you revenue rather than just inconvenience.",
         "You want the arithmetic done honestly, including the case for hiring.",
@@ -199,7 +199,7 @@ PAGES.append(dict(
     ],
     fit=["You are comparing quotes and they do not look comparable.",
          "You want to know the drivers before you sit in a sales meeting.",
-         "You have roughly 10 to 150 people.",
+         "You have six or more people.",
          "You would rather a predictable monthly number than a surprise."],
     faqs=[
         ("How much does outsourced IT cost per user per month?",

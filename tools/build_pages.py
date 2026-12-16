@@ -286,6 +286,32 @@ import entity as _entity
 PROVIDER = dict(_entity.organization(), areaServed=AREA_SERVED)
 
 
+# Shared "probably not the right fit" column, used when a page gives only the
+# "good fit" list. Four items so the two boxes stay the same height.
+NOT_FIT = [
+    "You have fewer than six people. A full managed service is usually more than you need.",
+    "You only want the cheapest break-fix support and nothing more.",
+    "You want a supplier to sell you products rather than a partner to own a plan.",
+    "You see IT purely as a cost to cut, not a risk to manage.",
+]
+
+
+def fit_lists(p):
+    """(yes, no) lists for the fit check. Accepts either a (yes, no) pair or a
+    flat list of 'good fit' strings. A flat list used to be iterated as if it
+    were the pair, which printed one character per bullet; fail the build
+    rather than let that ship again."""
+    fit = p['fit']
+    if all(isinstance(x, str) for x in fit):
+        yes, no = list(fit), NOT_FIT
+    else:
+        yes, no = fit
+    for side in (yes, no):
+        assert side and all(isinstance(x, str) and len(x) > 3 for x in side), \
+            f"{p['slug']}: fit must be a list of sentences, got {side!r}"
+    return yes, no
+
+
 def build_service(p, cards):
     trail = p['trail']
     schema = [
@@ -322,6 +348,7 @@ def build_service(p, cards):
   {''.join(f'<p>{x}</p>' for x in p['problem'])}
   {f'<p class="pillar-note">{p["pillar_note"]}</p>' if p.get('pillar_note') else ''}
   {f'<div class="pull">{p["quote"]}<span class="by">{p.get("quote_by", "")}</span></div>' if p.get('quote') else ''}
+  {p.get('figure', '')}
 </div></div></section>
 ''')
     # included
@@ -373,8 +400,9 @@ def build_service(p, cards):
 ''')
     # fit
     if p.get('fit'):
-        yes = ''.join(f'<li>{x}</li>' for x in p['fit'][0])
-        no = ''.join(f'<li>{x}</li>' for x in p['fit'][1])
+        yes_items, no_items = fit_lists(p)
+        yes = ''.join(f'<li>{x}</li>' for x in yes_items)
+        no = ''.join(f'<li>{x}</li>' for x in no_items)
         o.append(f'''<section class="blk"><div class="wrap">
   <div class="label">Is it right for you?</div>
   <h2 class="h2">An honest fit check</h2>
@@ -475,13 +503,21 @@ def build_hub(p, cards):
 ''')
     # Pillar body: a hub is the page that has to rank for the head term, so it
     # carries real prose, not just tiles. Sections render before the groups.
+    # Optional hand-built sections (raw HTML from the content module), for a
+    # hub that needs more than prose and tiles: a fit list, a diagram, cards.
+    for blk in p.get('blocks', []):
+        o.append(blk)
     for bi, (bh, paras) in enumerate(p.get('body', [])):
         o.append(f'''<section class="blk{' alt' if bi % 2 else ''}"><div class="wrap"><div class="narrow prose">
   <h2 class="h2">{bh}</h2>
   {''.join(f'<p>{x}</p>' for x in paras)}
 </div></div></section>
 ''')
-    for gi, (gh, gp, items) in enumerate(p['groups']):
+    gstart = p.get('group_alt_start', 0)
+    for gi, grp in enumerate(p['groups']):
+        gh, gp, items = grp[:3]
+        gcls = grp[3] if len(grp) > 3 else ''
+        gafter = grp[4] if len(grp) > 4 else ''
         tiles = []
         for slug, read, feature in items:
             k, t, d = cards[slug]
@@ -491,9 +527,9 @@ def build_hub(p, cards):
             # it as a set rather than as loose links. .hub li uses
             # display:contents so the grid layout is unchanged.
             tiles.append(f'<li><a href="/{slug}"{cls}><span class="k">{e(k)}</span><span class="t">{e(t)}</span><span class="d">{e(d)}</span><span class="r">{read}</span></a></li>')
-        o.append(f'''<section class="blk{' alt' if gi % 2 == 0 else ''}"><div class="wrap">
+        o.append(f'''<section class="blk{' alt' if (gi + gstart) % 2 == 0 else ''}"><div class="wrap">
   <h2 class="h2">{gh}</h2><p class="intro">{gp}</p>
-  <ul class="hub">{''.join(tiles)}</ul>
+  <ul class="hub{(' ' + gcls) if gcls else ''}">{''.join(tiles)}</ul>{gafter}
 </div></section>
 ''')
     if p.get('faqs'):

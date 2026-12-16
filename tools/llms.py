@@ -13,12 +13,12 @@ import html, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://dividendit.com'
 # Live pages we deliberately do not point AI assistants at.
-SKIP = {'it-support-johannesburg'}
+SKIP = set()
 
 GROUPS = [
     ('Tools', lambda s: 'calculator' in s),
     ('Where we work', lambda s: s.startswith('it-support-') and s.split('it-support-')[1] in
-        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester', 'johannesburg')),
+        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester', 'london', 'edinburgh')),
     ('Industries', lambda s: s.startswith('it-support-')),
     ('Owner guides and research', lambda s: s in (
         'guide', 'exit-value', 'succession', 'startup-survival', 'own-vs-rent-compute', 'true-cost',
@@ -52,11 +52,11 @@ for loc in locs:
 
 out = ['# Dividend IT', '',
        '> Outsourced IT support and cyber security for business owners and shareholders of companies '
-       'with roughly 10 to 150 people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK '
-       '(Winchester and Hampshire). Founded by Ethan Searle. Written for '
+       'with six or more people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK '
+       '(London, Edinburgh, and Winchester and Hampshire). Founded by Ethan Searle. Written for '
        'the person who signs the cheque: what technology costs, what it risks, and what it does to the '
        'value of the business.', '',
-       'Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it', '']
+       'Contact: info@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it', '']
 for g, _ in GROUPS:
     if buckets[g]:
         out.append(f'## {g}')

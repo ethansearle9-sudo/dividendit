@@ -1,8 +1,8 @@
 # Dividend IT
 
-> Outsourced IT support and cyber security for business owners and shareholders of companies with roughly 10 to 150 people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK (Winchester and Hampshire). Founded by Ethan Searle. Written for the person who signs the cheque: what technology costs, what it risks, and what it does to the value of the business.
+> Outsourced IT support and cyber security for business owners and shareholders of companies with six or more people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK (London, Edinburgh, and Winchester and Hampshire). Founded by Ethan Searle. Written for the person who signs the cheque: what technology costs, what it risks, and what it does to the value of the business.
 
-Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it
+Contact: info@dividendit.com. Book a 20-minute call: https://calendly.com/dividendit/an-honest-read-on-your-it
 
 ## Tools
 
@@ -15,11 +15,13 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 
 ## Where we work
 
-- [IT Support Dublin: Outsourced IT and Cyber Security](https://dividendit.com/it-support-dublin): IT support Dublin: outsourced IT and cyber security for businesses of 10 to 150 people, for owners who cannot outbid the multinationals for IT staff.
+- [IT Support Dublin: Outsourced IT and Cyber Security](https://dividendit.com/it-support-dublin): IT support Dublin: outsourced IT and cyber security for businesses of six people or more, for owners who cannot outbid the multinationals for IT staff.
+- [IT Support Edinburgh: Outsourced IT and Cyber Security](https://dividendit.com/it-support-edinburgh): IT support Edinburgh: outsourced IT and cyber security for Edinburgh and Lothians businesses of six people or more, built for firms that hold client money and data.
 - [IT Support Ennis and Shannon: Outsourced IT and Security](https://dividendit.com/it-support-ennis-shannon): IT support Clare: outsourced IT and cyber security for Ennis, Shannon and across the county, with cover that does not depend on one person being free.
-- [IT Support Galway: Outsourced IT and Cyber Security](https://dividendit.com/it-support-galway): IT support Galway: outsourced IT and cyber security for businesses of 10 to 150 people, including the medtech cluster and the companies that supply it.
-- [IT Support Limerick: Outsourced IT and Cyber Security](https://dividendit.com/it-support-limerick): IT support Limerick: outsourced IT and cyber security for Mid-West businesses of 10 to 150 people, built around manufacturing and the Shannon corridor.
-- [IT Support Winchester: Outsourced IT and Cyber Security](https://dividendit.com/it-support-winchester): IT support Winchester: outsourced IT and cyber security for Hampshire businesses of 10 to 150 people, without London rates or London response times.
+- [IT Support Galway: Outsourced IT and Cyber Security](https://dividendit.com/it-support-galway): IT support Galway: outsourced IT and cyber security for businesses of six people or more, including the medtech cluster and the companies that supply it.
+- [IT Support Limerick: Outsourced IT and Cyber Security](https://dividendit.com/it-support-limerick): IT support Limerick: outsourced IT and cyber security for Mid-West businesses of six people or more, built around manufacturing and the Shannon corridor.
+- [IT Support London: Outsourced IT and Cyber Security](https://dividendit.com/it-support-london): IT support London: outsourced IT and cyber security for owner-led London businesses of six people or more, with a named team rather than a ticket queue.
+- [IT Support Winchester: Outsourced IT and Cyber Security](https://dividendit.com/it-support-winchester): IT support Winchester: outsourced IT and cyber security for Hampshire businesses of six people or more, with a full team and on-site help across Hampshire.
 
 ## Industries
 
@@ -62,8 +64,8 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 - [Outsourced IT & Cybersecurity](https://dividendit.com/): Outsourced IT support and cybersecurity that pays back. For owners who want technology to protect the business, drive efficiency and build enterprise value.
 - [Outsourced IT Services](https://dividendit.com/services): Outsourced IT services and cybersecurity for SMBs: service desk, security, Microsoft 365 and infrastructure, on rolling monthly contracts with no lock-in.
 - [Privacy Policy](https://dividendit.com/privacy): How Dividend IT collects, uses and protects your personal data, which cookies the site uses, and how to exercise your rights under GDPR.
-- [Where We Work: IT Support Across Ireland](https://dividendit.com/where-we-work): IT support Ireland, the UK and South Africa. The local argument is different in each place, so each has its own page.
-- [Who We Serve: Industries We Support](https://dividendit.com/who-we-serve): Industry IT support from Dividend IT: distribution, manufacturing, FMCG, financial services, medical, hotels and non-profits, and what is different about each.
+- [Where We Work: IT Support in Ireland and the UK](https://dividendit.com/where-we-work): IT support across Ireland and the UK. The local argument is different in each place, so each has its own page.
+- [Who We Serve: IT and Cyber Security for Business Owners](https://dividendit.com/who-we-serve): Dividend IT works for owners of businesses with six or more people who want full value for what they built: IT, AI and cyber security, run the way an owner would.
 
 ## Services
 
@@ -92,9 +94,9 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 - [LEO Grant IT Partner Ireland: Digital for Business](https://dividendit.com/leo-grant): LEO grants for Irish small businesses: which schemes fund technology, what they cover, and how to use one without wasting the money.
 - [Lost or Stolen Work Laptop: What to Do](https://dividendit.com/lost-or-stolen-laptop): A lost or stolen work laptop can be a hardware bill or a reportable data breach. What to do in the first hour, and the controls that keep company data off the device.
 - [M&A IT Integration and Strategy](https://dividendit.com/ma-it-strategy): M&A IT integration, planned and delivered: from pre-deal assessment through to combining systems, data and people once it closes.
-- [Managed Cyber Security Services for Business](https://dividendit.com/fully-managed-cyber): Fully managed cyber security services for businesses of 10 to 150 people: the tools, the monitoring, the response and the reporting under one accountable partner.
+- [Managed Cyber Security Services for Business](https://dividendit.com/fully-managed-cyber): Fully managed cyber security services for businesses of six people or more: the tools, the monitoring, the response and the reporting under one accountable partner.
 - [Managed Detection and Response (MDR) for Business](https://dividendit.com/detection-response): Managed detection and response for business: monitoring across devices, email and accounts, with analysts who investigate, contain and report in plain English.
-- [Managed IT Services: Fully Managed IT Support](https://dividendit.com/fully-managed-it): Fully managed IT services for businesses of 10 to 150 people: help desk, devices, Microsoft 365, security, servers and suppliers for one all-inclusive monthly fee.
+- [Managed IT Services: Fully Managed IT Support](https://dividendit.com/fully-managed-it): Fully managed IT services for businesses of six people or more: help desk, devices, Microsoft 365, security, servers and suppliers for one all-inclusive monthly fee.
 - [Managed Network Services for Business](https://dividendit.com/network-wifi): Managed network services for business: switches, routers, firewalls and WiFi designed, documented and monitored so that your network simply works.
 - [Managed Server Support and Monitoring](https://dividendit.com/proactive-server): Managed server support for business: continuous monitoring, tested patching, backup verification and capacity planning for physical, virtual and cloud servers.
 - [Managing Cyber Risk Without the Panic](https://dividendit.com/cyber-risk-management): A plain-English guide for business owners: what a breach would cost you, backup first, a simple framework, and the finance controls that stop payment fraud.
@@ -109,3 +111,4 @@ Contact: ethan@dividendit.com. Book a 20-minute call: https://calendly.com/divid
 - [Public Cloud Services and Cloud Migration](https://dividendit.com/public-cloud): Public cloud services for business: the right workloads placed in the cloud, migrated safely and managed with cost governance, so the bill reflects what you use.
 - [Small Business Cyber Incident Response Plan](https://dividendit.com/cyber-incident-response-plan): How to write a cyber incident response plan for a small business: who leads, who to call, how to contain an attack, and how it fits with disaster recovery and business continuity.
 - [Virtual CIO and Fractional CIO Services](https://dividendit.com/cio-as-a-service): A virtual CIO, or fractional CIO, who owns your technology strategy, reports to the board and holds your suppliers to account.
+- [Virtual CISO (vCISO) Services for Business](https://dividendit.com/vciso): A virtual CISO (vCISO) is a part-time senior security lead who owns your cyber risk plan, reports to the board and takes charge if something goes wrong.

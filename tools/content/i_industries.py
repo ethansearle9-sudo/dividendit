@@ -15,7 +15,7 @@ PARENT = ('Who We Serve', '/who-we-serve')
 
 def ind(slug, name, **kw):
     d = dict(kind='service', slug=slug,
-             pillar_note=('This is one of the industries we work in. The others, and what is different about each, are on our <a href="/who-we-serve">managed IT services by industry</a> page.'), service_name=f'IT Support for {name}',
+             pillar_note=('This is one example of a business model we work with. The four models, and what each one needs from IT, are on our <a href="/who-we-serve#models">who we serve</a> page.'), service_name=f'IT Support for {name}',
              card_kind='Industry', card_title=name,
              eyebrow='Who We Serve', trail=[PARENT, (name, '/' + slug)])
     d.update(kw)
@@ -29,8 +29,8 @@ ind('it-support-distribution', 'Distribution and Wholesale',
     meta="IT support for distribution and wholesale, where an outage means an order is not placed and the product is not on the shelf.",
     card_desc="For distributors where an outage means orders are not placed and stock does not move.",
     h1="IT support for <em>distribution and wholesale</em>",
-    lead="In distribution, an IT failure does not inconvenience you. It stops an order being placed, and your customer notices before you do. We support distributors and wholesalers of roughly 10 to 150 people across the whole order-to-cash chain, email, ERP, stock and the EDI links into your customers, with cover outside office hours.",
-    glance=[('Who this is for', 'Distributors and wholesalers of roughly 10 to 150 people'),
+    lead="In distribution, an IT failure does not inconvenience you. It stops an order being placed, and your customer notices before you do. We support distributors and wholesalers of six people or more across the whole order-to-cash chain, email, ERP, stock and the EDI links into your customers, with cover outside office hours.",
+    glance=[('Who this is for', 'Distributors and wholesalers of six people or more'),
             ('What is usually at stake', 'Order-to-cash: email, ERP, stock and the EDI links to customers'),
             ('The expensive incident', 'Payment diversion on supplier invoices'),
             ('How it works', 'Remote-first support with cover outside office hours')],
@@ -66,7 +66,7 @@ ind('it-support-distribution', 'Distribution and Wholesale',
         ("It protects margin", "Manual workarounds during an outage cost labour you did not budget for."),
         ("It reads well to a buyer", "Distribution businesses are bought for their system of delivery. If that system is documented and well run, it is worth more."),
     ],
-    fit=["You distribute or wholesale, with roughly 10 to 150 staff.",
+    fit=["You distribute or wholesale, with six or more staff.",
          "Orders arrive by email, EDI or a portal, and stop if those stop.",
          "You pay a lot of supplier invoices every month.",
          "Nobody in the business owns IT, or one person owns all of it."],
@@ -93,7 +93,7 @@ ind('it-support-manufacturing', 'Manufacturing',
     card_desc="For manufacturers where downtime is measured in lost production, not lost email.",
     h1="IT support for <em>manufacturing</em>",
     lead="Most IT providers plan maintenance around their week. In manufacturing that is how you end up patching during a production run. We plan ours around production instead, cover across shifts, and protect the production systems, the ERP behind them and the drawings and designs that are your intellectual property.",
-    glance=[('Who this is for', 'Manufacturers of roughly 10 to 150 people'),
+    glance=[('Who this is for', 'Manufacturers of six people or more'),
             ('What is usually at stake', 'Production systems, the ERP behind them, and the drawings and designs'),
             ('The quiet risk', 'Intellectual property walking out, or being encrypted'),
             ('How it works', 'Maintenance planned around production, cover across shifts')],
@@ -129,7 +129,7 @@ ind('it-support-manufacturing', 'Manufacturing',
         ("The IP stays yours", "Protection against both encryption and quiet copying, which is the version that does not make the news."),
         ("It stands up to customer audits", "Larger customers increasingly audit their supply chain. Evidence of how you run security is a commercial asset."),
     ],
-    fit=["You manufacture, with roughly 10 to 150 staff.",
+    fit=["You manufacture, with six or more staff.",
          "Stopped production has an immediate and measurable cost.",
          "You hold designs, drawings or process knowledge worth protecting.",
          "You have been patched or rebooted at a time that suited your provider, not you."],
@@ -155,8 +155,8 @@ ind('it-support-financial-services', 'Financial Services and Wealth Management',
     meta="IT support for financial services, wealth management and insurance firms, where a compromised mailbox is a client trust incident.",
     card_desc="For wealth, insurance and financial firms where IT should be invisible and security is client trust.",
     h1="IT support for <em>financial services and wealth</em>",
-    lead="In a wealth or insurance business, a compromised mailbox is not an IT incident. It is a client trust incident, and it is the one you cannot undo. We support wealth managers, brokers and insurance firms of roughly 10 to 150 people, protecting client data and payment instructions and keeping the evidence regulators and auditors ask for.",
-    glance=[('Who this is for', 'Wealth managers, brokers, insurance and financial firms, roughly 10 to 150 people'),
+    lead="In a wealth or insurance business, a compromised mailbox is not an IT incident. It is a client trust incident, and it is the one you cannot undo. We support wealth managers, brokers and insurance firms of six people or more, protecting client data and payment instructions and keeping the evidence regulators and auditors ask for.",
+    glance=[('Who this is for', 'Wealth managers, brokers, insurance and financial firms, six people or more'),
             ('What is usually at stake', 'Client data, client money instructions, and client confidence'),
             ('The expensive incident', 'A mailbox takeover used to redirect a client payment'),
             ('How it works', 'Remote-first support with evidence kept for regulators and auditors')],
@@ -191,7 +191,7 @@ ind('it-support-financial-services', 'Financial Services and Wealth Management',
         ("It keeps advisers advising", "Invisible IT means fee earners spend their time earning fees."),
         ("It stands up in due diligence", "Financial services businesses are bought and sold on the quality of their systems and records as much as their book."),
     ],
-    fit=["You are a wealth, broking, insurance or financial firm of roughly 10 to 150 people.",
+    fit=["You are a wealth, broking, insurance or financial firm of six people or more.",
          "Client instructions and client data move through email.",
          "Somebody asks you security questions you would rather answer from evidence.",
          "You want IT nobody in the firm has to think about."],
@@ -217,8 +217,8 @@ ind('it-support-medical', 'Medical, Healthcare and Life Sciences',
     meta="IT support for medical practices, device distributors and life sciences suppliers, where patient data carries the highest obligations.",
     card_desc="For medical practices, device distributors and life sciences suppliers.",
     h1="IT support for medical practices and life sciences",
-    lead="Health data carries the strictest obligations in data protection law, and most practices and suppliers are running it on systems nobody has reviewed in years. We support practices, device distributors, animal health and life sciences suppliers of roughly 10 to 150 people, and keep the evidence your audits and regulated customers ask for.",
-    glance=[('Who this is for', 'Practices, device distributors, animal health and life sciences suppliers, 10 to 150 people'),
+    lead="Health data carries the strictest obligations in data protection law, and most practices and suppliers are running it on systems nobody has reviewed in years. We support practices, device distributors, animal health and life sciences suppliers of six people or more, and keep the evidence your audits and regulated customers ask for.",
+    glance=[('Who this is for', 'Practices, device distributors, animal health and life sciences suppliers, six people or more'),
             ('What is usually at stake', 'Patient and clinical data, practice systems, and supply into regulated customers'),
             ('The obligation', 'Health data is special category data under GDPR'),
             ('How it works', 'Remote-first support with evidence kept for audits and customers')],
@@ -254,7 +254,7 @@ ind('it-support-medical', 'Medical, Healthcare and Life Sciences',
         ("It protects contracts", "A good questionnaire answer keeps you on an approved supplier list."),
         ("It keeps clinics running", "Downtime in a practice is cancelled appointments, which is revenue and goodwill at once."),
     ],
-    fit=["You are a practice, distributor or supplier in medical, animal health or life sciences, 10 to 150 people.",
+    fit=["You are a practice, distributor or supplier in medical, animal health or life sciences, six people or more.",
          "You hold or touch patient or clinical data.",
          "You supply into regulated customers who ask questions.",
          "Nobody in the business owns IT, or one person owns all of it."],
@@ -280,8 +280,8 @@ ind('it-support-fmcg', 'FMCG and Food Producers',
     meta="IT support for food producers and FMCG brands, built around retailer supply chains, seasonal peaks and traceability.",
     card_desc="For FMCG brands and food producers supplying retail, where peaks are unforgiving.",
     h1="IT support for food producers and FMCG brands",
-    lead="Retail does not accept that your systems were down. The order window closes, the promotion runs without you, and the shelf gets filled by someone else. We support FMCG brands and food producers of roughly 10 to 150 people across retailer ordering, production records and traceability, with cover through promotional peaks and early starts.",
-    glance=[('Who this is for', 'FMCG brands and food producers of roughly 10 to 150 people'),
+    lead="Retail does not accept that your systems were down. The order window closes, the promotion runs without you, and the shelf gets filled by someone else. We support FMCG brands and food producers of six people or more across retailer ordering, production records and traceability, with cover through promotional peaks and early starts.",
+    glance=[('Who this is for', 'FMCG brands and food producers of six people or more'),
             ('What is usually at stake', 'Retailer ordering, production records and traceability data'),
             ('The hard constraint', 'Seasonal and promotional peaks that cannot slip'),
             ('How it works', 'Remote-first support with cover through peaks and early starts')],
@@ -317,7 +317,7 @@ ind('it-support-fmcg', 'FMCG and Food Producers',
         ("It makes a recall manageable", "Fast, accurate traceability is the difference between a controlled recall and an uncontrolled one."),
         ("It protects cash", "Payment diversion targets exactly the routine supplier payments this sector runs on."),
     ],
-    fit=["You produce or brand FMCG or food products, with roughly 10 to 150 staff.",
+    fit=["You produce or brand FMCG or food products, with six or more staff.",
          "You supply retailers with fixed ordering windows.",
          "You have seasonal or promotional peaks that cannot slip.",
          "You need to answer traceability questions quickly."],
@@ -343,7 +343,7 @@ ind('it-support-hospitality', 'Hotels and Hospitality',
     meta="IT support for hotel and hospitality groups run from a central office: guest WiFi, staff roaming between properties, PMS and card payments.",
     card_desc="For hotel and hospitality groups with a central office and managers at every property.",
     h1="IT support for <em>hotels and hospitality groups</em>",
-    lead="A hotel group is run from two places at once: a central office that owns finance, reservations and standards, and a small management team at every property who have to deliver on them tonight. We support hospitality groups of roughly 10 to 150 central and management staff, so every property runs the same way, guests get WiFi that just works, and your people can walk into any of your hotels and carry on working.",
+    lead="A hotel group is run from two places at once: a central office that owns finance, reservations and standards, and a small management team at every property who have to deliver on them tonight. We support hospitality groups with six or more central and management staff, so every property runs the same way, guests get WiFi that just works, and your people can walk into any of your hotels and carry on working.",
     glance=[('Who this is for', 'Hotel and hospitality groups with a central office and managers at each property'),
             ('What is usually at stake', 'Guest WiFi, the property management system, card payments and bookings'),
             ('The operating model', 'Central operations setting the standard, key managers running each site'),
@@ -352,7 +352,7 @@ ind('it-support-hospitality', 'Hotels and Hospitality',
     problem_h="Your guests judge the WiFi before they judge the room.",
     problem=[
         "In most businesses, the network is something staff complain about. In a hotel, it is something guests review. Slow or patchy WiFi shows up in the stars you are rated on, and a guest who cannot connect at 11pm does not ring IT. They ring reception, and reception cannot fix it.",
-        "Groups add a second problem. Finance, revenue and operations managers do not sit still. They move between properties all week, and every time they walk into another hotel they expect their laptop and phone to connect, find the printer and reach the systems they use, without a password on a sticky note at the front desk. In one South African hotel group we supported, senior staff were rolling from one property to the next every day. Seamless roaming was not a nice-to-have. It was how the group was run.",
+        "Groups add a second problem. Finance, revenue and operations managers do not sit still. They move between properties all week, and every time they walk into another hotel they expect their laptop and phone to connect, find the printer and reach the systems they use, without a password on a sticky note at the front desk. In many groups, senior staff move from one property to the next every day. Seamless roaming was not a nice-to-have. It was how the group was run.",
         "Then there is the standard. Central operations sets how things should work, but each property has a handful of key managers and no IT person. If every hotel has drifted into its own set of devices, passwords and workarounds, the centre cannot see problems until a guest does.",
         "<strong>What a group needs is one design, rolled out the same way everywhere, and watched from the centre.</strong>",
     ],
@@ -406,8 +406,8 @@ ind('it-support-nonprofits', 'Non-Profits and Social Enterprises',
     meta="IT support for non-profits, charities and social enterprises, where every euro of overhead answers to a funder and beneficiary data must be protected.",
     card_desc="For non-profits and social enterprises, where overhead answers to funders.",
     h1="IT support for <em>non-profits and social enterprises</em>",
-    lead="A non-profit is judged on how much of every euro reaches the people it serves. That makes IT an awkward line: too little and the organisation is exposed, too much and it looks like overhead. We support non-profits, charities and social enterprises of roughly 10 to 150 people, with secure, sensible IT that funders can see is well spent.",
-    glance=[('Who this is for', 'Non-profits, charities and social enterprises of roughly 10 to 150 people'),
+    lead="A non-profit is judged on how much of every euro reaches the people it serves. That makes IT an awkward line: too little and the organisation is exposed, too much and it looks like overhead. We support non-profits, charities and social enterprises of six people or more, with secure, sensible IT that funders can see is well spent.",
+    glance=[('Who this is for', 'Non-profits, charities and social enterprises of six people or more'),
             ('What is usually at stake', 'Donor and beneficiary data, grant reporting and the trust of funders'),
             ('The operating model', 'Funded by grants and donors, often with programmes and staff spread across sites'),
             ('How it works', 'Remote-first support, priced per user, with discounts used where they exist')],
@@ -417,7 +417,7 @@ ind('it-support-nonprofits', 'Non-Profits and Social Enterprises',
         "Non-profits carry the same risks as any business, often with more sensitive data. Beneficiary records, donor details and safeguarding information are exactly the kind of data that does the most damage if it leaks, and the organisation's reputation is what keeps the funding coming.",
         "But the money is different. Grants are restricted, overhead is scrutinised and IT is usually bought one emergency at a time. The result is a patchwork: donated laptops, a mix of free and paid accounts, shared passwords and no one who owns the whole picture.",
         "The cost of software has also moved. Microsoft ended its free Microsoft 365 Business Premium grant for non-profits in 2025 and moved to discounted pricing, so many organisations are paying for licences they once got free, or running on cheaper plans without the security features they used to have.",
-        "Larger non-profits and social enterprises often look like a group of businesses: several programmes or trading arms with a central office. In one South African non-profit group we supported, the central team carried the IT for every programme. <strong>Getting that right meant one standard across the group, built to give funders and the board confidence.</strong>",
+        "Larger non-profits and social enterprises often look like a group of businesses: several programmes or trading arms with a central office. In groups like these, the central team usually carries the IT for every programme. <strong>Getting that right meant one standard across the group, built to give funders and the board confidence.</strong>",
     ],
     included_h="What matters in a non-profit",
     included=[
@@ -443,7 +443,7 @@ ind('it-support-nonprofits', 'Non-Profits and Social Enterprises',
         ("It frees programme staff", "People hired to deliver the mission stop losing hours to IT problems."),
         ("It stands up to scrutiny", "When a board or funder asks how data is protected, there is a clear answer."),
     ],
-    fit=["You are a non-profit, charity or social enterprise of roughly 10 to 150 people.",
+    fit=["You are a non-profit, charity or social enterprise of six people or more.",
          "You hold sensitive data about beneficiaries or donors.",
          "Your IT has been built one emergency or donation at a time.",
          "Nobody in the organisation owns IT, or one person does it on top of their real job."],
@@ -466,65 +466,132 @@ ind('it-support-nonprofits', 'Non-Profits and Social Enterprises',
 ]
 
 
+# Who We Serve hub (rewritten 16 Dec 2026). Leads with the owner-shareholder
+# and Dividend IT's why / how / what, then the four operating models. Every grid is even
+# (two equal columns, three equal cards, eight tiles in two rows of four).
+_GC_SVG = (
+    '<svg class="gc-fig" viewBox="0 0 320 320" role="img" aria-labelledby="gc-t gc-d">'
+    '<title id="gc-t">Why, how and what</title>'
+    '<desc id="gc-d">Three circles, one inside the other. Why sits at the centre, how around it, and what on the outside.</desc>'
+    '<circle cx="160" cy="160" r="152" fill="#e8f4ef" stroke="#b7dac9" stroke-width="2"/>'
+    '<circle cx="160" cy="160" r="104" fill="#b7dac9"/>'
+    '<circle cx="160" cy="160" r="56" fill="#2d6a4f"/>'
+    '<g font-family="DM Sans, sans-serif" font-weight="700" font-size="15" letter-spacing="2.5" text-anchor="middle">'
+    '<text x="160" y="165" fill="#ffffff">WHY</text>'
+    '<text x="160" y="87" fill="#1a1917">HOW</text>'
+    '<text x="160" y="35" fill="#2d6a4f">WHAT</text>'
+    '</g></svg>')
+
+_SYSTEMS = '''<section class="blk alt" id="systems"><div class="wrap">
+  <div class="head-c"><h2 class="h2">A business becomes valuable when it runs on systems, not heroics</h2>
+  <p class="intro">That moment comes when your people, processes and technology are good enough that the business delivers without you holding every piece of it in your head. Get that right and three things happen at once.</p></div>
+  <div class="grid3 g3s">
+    <div class="card gc-card"><span class="k">1</span><h3>You get your time back</h3>
+      <p>The business stops depending on you to remember, check and fix everything. Your days go back to the work only you can do, or to life outside it.</p></div>
+    <div class="card gc-card"><span class="k">2</span><h3>You build something genuinely competitive</h3>
+      <p>Work gets done the same way every time, faster and with fewer mistakes, so the business can win and keep customers on more than your personal effort.</p></div>
+    <div class="card gc-card"><span class="k">3</span><h3>You create real, transferable value</h3>
+      <p>A business that runs without you is one you can pass to the next generation, hand to an executive team to run as a dividend machine, or one day sell.</p></div>
+  </div>
+</div></section>
+'''
+
+_FIT = '''<section class="blk"><div class="wrap">
+  <div class="head-c"><h2 class="h2">The owner we work for</h2>
+  <p class="intro">You have spent twenty or thirty years building something real. Your technology has grown up alongside the business, one decision at a time, and nobody has ever looked at it the way a successor, a management team or a buyer will.</p></div>
+  <div class="fit fit-even">
+    <div class="yes"><h3>We are probably right for you if</h3><ul>
+      <li>You own all or part of a business with six or more people.</li>
+      <li>You want the business to deliver without you holding every piece of it in your head.</li>
+      <li>Nobody senior owns IT, or one person does it on top of their real job.</li>
+      <li>You want straight answers about risk, without the jargon or the scare stories.</li>
+    </ul></div>
+    <div class="no"><h3>We are probably not right for you if</h3><ul>
+      <li>You have fewer than six people. Below that, the economics rarely work for either side.</li>
+      <li>You see IT purely as a cost to cut, not a risk to manage.</li>
+      <li>You only want the cheapest break-fix support and nothing more.</li>
+      <li>You want a supplier to sell you products rather than a partner to own a plan.</li>
+    </ul></div>
+  </div>
+</div></section>
+'''
+
+_GOLDEN = '''<section class="blk alt" id="why"><div class="wrap">
+  <div class="head-c"><h2 class="h2">Why we do this, how we do it and what we do</h2>
+  <p class="intro">Most IT providers start with what they sell. We start with why we exist, because that decides every piece of advice we give you. The story behind it is on our <a href="/about">about page</a>.</p></div>
+  ''' + _GC_SVG + '''
+  <div class="grid3 g3s">
+    <div class="card gc-card"><span class="k">Why</span><h3>You should get the full value of what you built</h3>
+      <p>We believe the owner who spent decades building a business should get its full value, however they choose to realise it.</p>
+      <p>Too many never do. A risk nobody was watching takes it from them, or quietly takes it off the price.</p></div>
+    <div class="card gc-card"><span class="k">How</span><h3>We run technology the way an owner would</h3><ul>
+      <li>We answer to the owner, not the IT manager, in plain English.</li>
+      <li>We manage cyber as a business risk, with a recognised framework (NIST), not with fear.</li>
+      <li>We judge every decision twice: what it costs, and what it does to what the business is worth.</li>
+      <li>We have no product to push. Cloud, on site or a mix, whatever drives the value of the business.</li>
+    </ul></div>
+    <div class="card gc-card"><span class="k">What</span><h3>We find where the business is losing time, money or safety, and fix it</h3><ul>
+      <li><strong>Review.</strong> How the business runs today: your processes, your uptime and your cyber security.</li>
+      <li><strong>Map.</strong> Where it is not working, and what that costs you, in plain English.</li>
+      <li><strong>Build and run.</strong> A better way of working, run for you so it keeps paying back.</li>
+    </ul></div>
+  </div>
+</div></section>
+'''
+
+_BUYER = '''<section class="blk"><div class="wrap">
+  <div class="head-c"><h2 class="h2">Three questions that decide what your business is worth</h2>
+  <p class="intro">Whoever takes the business on next, whether family, an executive team or a buyer, will look at your technology the way they look at your accounts. Their questions come down to three things, and they are the same three ways a cyber attack hurts a business.</p></div>
+  <div class="grid3 g3s">
+    <div class="card"><span class="tick">1</span><h3>Can the business keep trading?</h3>
+      <p>If your systems were locked tomorrow, how long before orders, production or client work stopped, and how quickly could you recover? The <a href="/downtime-calculator">downtime calculator</a> puts a figure on it.</p></div>
+    <div class="card"><span class="tick">2</span><h3>Is the data under control?</h3>
+      <p>Where customer, staff and financial data lives, who can reach it, and what you would have to report if it leaked. Our guide to <a href="/data-breach-notification">data breach notification</a> covers the rules.</p></div>
+    <div class="card"><span class="tick">3</span><h3>Could money go to the wrong account?</h3>
+      <p>Payment fraud is the one cyber risk every business shares. Ten quick questions in the <a href="/payment-fraud-check#check">payment fraud check</a> show how exposed you are.</p></div>
+  </div>
+  <p class="after">None of this calls for panic. It calls for someone to manage it as a business risk, with a framework a board, a successor or a buyer will recognise. Our guide, <a href="/cyber-risk-management">Cyber Risk Without the Panic</a>, sets out how.</p>
+</div></section>
+'''
+
+_MODELS = '''<section class="blk alt" id="models"><div class="wrap">
+  <div class="head-c"><h2 class="h2">Four ways a business runs, and what each needs from IT</h2>
+  <p class="intro">We do not start with your sector. We start with how the business makes its money, because that decides what breaks first, what it costs when it does and what we protect first. Most businesses fit one of these four models, and some fit two.</p></div>
+  <div class="grid2 models">
+    <article class="card model"><div class="mhead"><span class="k">Model 1</span><h3>Supply chain operators</h3><p>Distributors, manufacturers and food producers. Revenue depends on orders going in and product going out.</p></div><div class="mrow"><span class="ml">What breaks</span><p>Ordering, the ERP, the EDI links to customers and the production line. When systems stop, product stops.</p></div><div class="mrow"><span class="ml">What it costs</span><p>Lost orders and idle shifts from the first hour, and customers who may not wait. The <a href="/downtime-calculator">downtime calculator</a> puts a figure on it.</p></div><div class="mrow"><span class="ml">What we do</span><p>Protect order-to-cash and production first, test recovery against the hours you can afford to lose and plan changes around shifts and the order cycle.</p></div><div class="mrow mex"><span class="ml">For example</span><p><a href="/it-support-distribution">Distribution and wholesale</a> <a href="/it-support-manufacturing">Manufacturing</a> <a href="/it-support-fmcg">FMCG and food</a></p></div></article>
+    <article class="card model"><div class="mhead"><span class="k">Model 2</span><h3>Trust-based firms</h3><p>Advisory, financial and clinical firms. The value sits in client relationships and the data that comes with them.</p></div><div class="mrow"><span class="ml">What breaks</span><p>Confidence. A compromised mailbox, a leaked client file or a diverted payment does more damage than a day of downtime.</p></div><div class="mrow"><span class="ml">What it costs</span><p>Client and regulator trust, a deadline to report the breach and reputational harm that lasts long after the incident.</p></div><div class="mrow"><span class="ml">What we do</span><p>Lock down identity and email, verify every payment instruction, know where client data lives and keep the evidence a regulator or buyer will ask for.</p></div><div class="mrow mex"><span class="ml">For example</span><p><a href="/it-support-financial-services">Financial services and wealth</a> <a href="/it-support-medical">Medical and life sciences</a></p></div></article>
+    <article class="card model"><div class="mhead"><span class="k">Model 3</span><h3>Multi-site operators</h3><p>Groups run from a central office, with managers at every location. The standard has to hold at every site.</p></div><div class="mrow"><span class="ml">What breaks</span><p>Consistency. Each site drifts into its own setup, and people cannot work when they move between sites.</p></div><div class="mrow"><span class="ml">What it costs</span><p>The customer experience at the site that fails, and central staff time spent fixing the same problem in different places.</p></div><div class="mrow"><span class="ml">What we do</span><p>One standard across every site, run from the centre, with access that follows people between locations and every site monitored as one estate.</p></div><div class="mrow mex"><span class="ml">For example</span><p><a href="/it-support-hospitality">Hotels and hospitality</a></p></div></article>
+    <article class="card model"><div class="mhead"><span class="k">Model 4</span><h3>Mission-funded organisations</h3><p>Non-profits, charities and social enterprises. Every euro of overhead answers to a funder, a donor or a board.</p></div><div class="mrow"><span class="ml">What breaks</span><p>Funder and donor confidence, when overhead creeps up or beneficiary data is not properly protected.</p></div><div class="mrow"><span class="ml">What it costs</span><p>Funding at renewal time, and the trust of the people the organisation exists to serve.</p></div><div class="mrow"><span class="ml">What we do</span><p>A predictable cost per person, licences matched to each role using the discounts available, protected beneficiary and donor data, and reporting a board can rely on.</p></div><div class="mrow mex"><span class="ml">For example</span><p><a href="/it-support-nonprofits">Non-profits and social enterprises</a></p></div></article>
+  </div>
+  <p class="after c">If your business is not in the examples, that is not a no. The model matters more than the sector label: a logistics firm runs like a supply chain operator, and an accountancy practice like a trust-based firm.</p>
+  <p class="after c">Whichever model fits, every client gets the same baseline: a service desk, monitoring and patching, a security standard aligned to the NIST Cybersecurity Framework, backup and recovery that has actually been tested, and a named person who owns the plan rather than just the tickets. Pricing is per user, per month, with tools included, on a rolling monthly contract.</p>
+</div></section>
+'''
+
 PAGES.append(dict(
     kind='hub', slug='who-we-serve',
     faqs=[
-        ("Why does the industry matter for IT support?",
-         "Because the thing that must not stop is different in each one. In distribution it is the order going in. In manufacturing it is the production run. In financial services it is client data and payment instructions. That changes what gets protected first, when maintenance can happen, and what the cover has to look like."),
-        ("Do you only work with those industries?",
-         "No. Those are the sectors where we have done the most work and where the argument differs enough to be worth writing down separately. We work with businesses of roughly 10 to 150 people more generally."),
+        ("Who does Dividend IT work for?",
+         "Owners and shareholders of businesses with six or more people in Ireland and the UK, most often people who have spent decades building the business and want it to run on systems rather than on them, whether they keep it, hand it on or sell it. We answer to the owner, not the IT manager."),
+        ("Why does IT matter to what a business is worth?",
+         "Because whoever takes the business on next checks it, whether that is family, an executive team or a buyer. They want to know the business can keep trading if its systems fail, that its data is under control and that money cannot be diverted by fraud. Problems found late tend to slow a handover or come off the price, so it pays to fix them years before."),
+        ("What is Dividend IT's why, how and what?",
+         "Why: the owner who spent decades building a business should get its full value, however they choose to realise it: keeping it, handing it on or selling it. How: we answer to the owner in plain English, manage cyber as a business risk with the NIST framework, and judge every technology decision by its cost and its effect on value. What: we review how the business runs today (processes, uptime and cyber security), map where it is not working and what that costs, then build a better way of working and run it."),
+        ("Why do you group businesses by how they run rather than by industry?",
+         "Because the sector label says little about what breaks. A distributor and a food producer share one problem: when systems stop, product stops. A wealth manager and a medical practice share another: a breach damages client trust before it damages operations. We look at how the business makes its money, then decide what to protect first, when maintenance can happen and what the cover has to look like."),
+        ("What are the four business models you work with?",
+         "Supply chain operators, where revenue depends on product moving. Trust-based firms, where the value sits in client relationships and data. Multi-site operators, run from a central office with managers at every location. Mission-funded organisations, where overhead answers to funders. If your business is not in our examples, the model usually still fits, and some businesses fit two."),
         ("What size of business do you work with?",
-         "Roughly 10 to 150 people, with the strongest fit between about 10 and 50. Below that the economics rarely work for either side. Above it, you are often better off hiring internally and keeping a provider behind that person."),
+         "Six people or more. Below that the economics rarely work for either side. There is no real upper limit: larger businesses that have their own IT team often bring us in alongside it, for cyber security, projects or cover."),
     ],
-    card_kind='Industries', card_title='Who We Serve',
-    card_desc='The sectors we work in, and what is different about each one.',
-    title="Who We Serve: Industries We Support",
-    meta="Industry IT support from Dividend IT: distribution, manufacturing, FMCG, financial services, medical, hotels and non-profits, and what is different about each.",
+    card_kind='Who We Serve', card_title='Who We Serve',
+    card_desc='The business owners we work for, why we do it, and the four business models we know best.',
+    title="Who We Serve: IT and Cyber Security for Business Owners",
+    meta="Dividend IT works for owners of businesses with six or more people who want full value for what they built: IT, AI and cyber security, run the way an owner would.",
     eyebrow='Who We Serve',
-    h1='Who we <em>serve</em>',
-    sub='The argument for outsourcing IT is not the same in a factory as it is in a wealth management firm. These pages say what is actually different about each sector rather than repeating the same promises. We group them by how the organisation runs: supply chain operators, trust-based firms, multi-site groups such as hotels, and mission-funded non-profits.',
+    h1='For the owner who built the business and wants its <em>full value</em>',
+    sub='We work for business owners and shareholders, usually people who have put decades into a company of six people or more. We run IT, AI and cyber security so the business runs on systems instead of on you, whether you plan to keep it, hand it on or sell it.',
     trail=[('Who We Serve', '/who-we-serve')],
-    body=[
-        ("Why industry changes what good IT looks like",
-         ["The technology underneath is largely the same from one business to the next. What changes is what an outage costs, which data carries an obligation, who is allowed to ask you hard questions about your security, and when in the year you cannot afford anything to go wrong.",
-          "Those four things decide how IT should be designed and when work can be done. An IT provider who does not know them will sell you a competent service that is wrong for your business, and you will only find out on your worst week.",
-          "We group the industries we work in by operating model, because that is what decides the design: supply chain operators (distribution, manufacturing, FMCG), trust-based firms (financial services, medical), multi-site operators (hotels and hospitality) and mission-funded organisations (non-profits and social enterprises). Those are the industries where the question is not whether technology works, but whether it holds when the business is under load."]),
-        ("What every client gets, whatever the industry",
-         ["The baseline does not move. Service desk, monitoring and patching, a security standard aligned to the NIST Cybersecurity Framework, backup and recovery that has actually been tested, and a named person who owns the plan rather than just the tickets.",
-          "Pricing is per user, per month, with tools included, on a rolling monthly contract. That is the same whether you run a warehouse or a wealth management firm.",
-          "Cyber risk is the same in every sector, too. Our <a href=\"/cyber-risk-management\">business owner&rsquo;s guide to managing cyber risk</a> sets out the six steps in plain English, and the <a href=\"/cyber-risk-calculator\">cyber risk calculator</a> puts a number on what an attack would cost you."]),
-        ("What changes from one industry to another",
-         ["In distribution and wholesale, an outage is not an inconvenience: the order is not placed and the shelf stays empty. Work gets planned around the order cycle, not around our calendar.",
-          "In manufacturing, production cannot stop for a patch window, and the design library is the most valuable thing you own. Cover has to span shifts rather than office hours.",
-          "In financial services, a compromised mailbox is not an IT incident, it is a client trust incident, and you are judged on how fast you can prove what happened.",
-          "In medical and life sciences, patient data carries the highest obligation of anything we handle, and the clock on notifying a breach starts whether or not you have noticed it.",
-          "In FMCG and food, the retailer's calendar is the real calendar, seasonal peaks are unforgiving, and traceability has to survive an audit.",
-          "In hotels and hospitality, guests judge the WiFi before the room, and managers moving between properties need to connect anywhere in the group without asking.",
-          "In non-profits, every euro of IT spend is read as overhead by funders, while beneficiary data needs the same protection as any bank's client records.",
-          "The pages below set out each of these honestly, including where we would tell you we are not the right fit."]),
-        ("If your industry is not listed",
-         ["These are the industries we know best, not the only ones we work in. The test is not your sector, it is whether you have between 10 and 150 people, no real IT function of your own, and technology that has quietly become a risk rather than an advantage.",
-          "There are industries we do not take on, and we will say so early rather than waste your time."]),
-    ],
-    groups=[
-        ('Supply chain operators', 'Businesses whose product stops moving when IT stops.', [
-            ('it-support-distribution', 'Distribution', True),
-            ('it-support-manufacturing', 'Manufacturing', False),
-            ('it-support-fmcg', 'FMCG & Food', False),
-        ]),
-        ('Trust-based firms', 'Businesses where a breach damages confidence before it damages operations.', [
-            ('it-support-financial-services', 'Financial & Wealth', True),
-            ('it-support-medical', 'Medical & Life Sciences', False),
-        ]),
-        ('Multi-site operators', 'Groups run from a central office, with a small team of managers at every site.', [
-            ('it-support-hospitality', 'Hotels & Hospitality', True),
-        ]),
-        ('Mission-funded organisations', 'Organisations where every euro of overhead answers to a funder.', [
-            ('it-support-nonprofits', 'Non-Profits', True),
-        ]),
-        ('Whatever your industry: cyber risk', 'Every sector above shares one risk. Start with what an attack would cost you, then manage it like any other business risk.', [
-            ('cyber-risk-management', '18 min read', True),
-            ('cyber-risk-calculator', 'Calculator', False),
-        ]),
-    ],
+    blocks=[_SYSTEMS, _FIT, _GOLDEN, _BUYER, _MODELS],
+    groups=[],
 ))

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual CISO (vCISO) Services for Business | Dividend IT</title>
+  <meta name="description" content="A virtual CISO (vCISO) is a part-time senior security lead who owns your cyber risk plan, reports to the board and takes charge if something goes wrong." />
+  <link rel="canonical" href="https://dividendit.com/vciso" />
+  <meta property="og:title" content="Virtual CISO (vCISO) Services for Business" />
+  <meta property="og:description" content="A virtual CISO (vCISO) is a part-time senior security lead who owns your cyber risk plan, reports to the board and takes charge if something goes wrong." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dividendit.com/vciso" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Virtual CISO (vCISO)", "serviceType": "Virtual CISO (vCISO)", "description": "A virtual CISO (vCISO) is a part-time senior security lead who owns your cyber risk plan, reports to the board and takes charge if something goes wrong.", "url": "https://dividendit.com/vciso", "provider": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "info@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}], "audience": {"@type": "BusinessAudience", "name": "Business owners and shareholders"}, "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "@id": "https://dividendit.com/#author", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT", "description": "Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.", "worksFor": {"@id": "https://dividendit.com/#org"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Outsourced Cyber Security", "item": "https://dividendit.com/outsourced-cyber"}, {"@type": "ListItem", "position": 3, "name": "Virtual CISO (vCISO)", "item": "https://dividendit.com/vciso"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a vCISO?", "acceptedAnswer": {"@type": "Answer", "text": "A vCISO, or virtual chief information security officer, is a senior security leader who works with your business part-time. They own your cyber risk plan, report to the board and lead the response to an incident, without the cost of a full-time executive."}}, {"@type": "Question", "name": "What is the difference between a vCISO and a virtual CIO?", "acceptedAnswer": {"@type": "Answer", "text": "A virtual CIO leads your technology strategy: systems, spend and suppliers. A vCISO leads security: how much cyber risk the business carries, whether the controls work and what happens in an incident. In a smaller business the two roles can overlap, but they ask different questions."}}, {"@type": "Question", "name": "Can you be our vCISO if you are also our IT provider?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Many businesses take it alongside our managed or co-managed cyber security. Your vCISO reports to you, not to our service team, and findings about our own work go in the report like any other. If you want independent oversight of another provider, we can act as your vCISO on its own."}}, {"@type": "Question", "name": "What does a vCISO do during a cyber incident?", "acceptedAnswer": {"@type": "Answer", "text": "They lead the business side: setting priorities with you, coordinating the technical response with your IT provider and handling the notifications. Where personal data is involved, that includes reporting to the Data Protection Commission within 72 hours. Our incident response plan guide shows what the plan should cover."}}, {"@type": "Question", "name": "How much time do we get?", "acceptedAnswer": {"@type": "Answer", "text": "It is shaped around your business: typically a quarterly review and board report, a yearly incident rehearsal and access between them for decisions that cannot wait. When something goes wrong, your vCISO is the first person you call."}}, {"@type": "Question", "name": "Do we need a vCISO for NIS2?", "acceptedAnswer": {"@type": "Answer", "text": "NIS2 makes management bodies in the sectors it covers responsible for approving and overseeing cyber risk measures. A vCISO gives directors the reporting and evidence to do that, but the law does not require you to appoint one. Take legal advice on whether NIS2 applies to you. Our governance page explains how it reaches suppliers."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+              <li><a href="/vciso">Virtual CISO (vCISO)</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+          <li><a href="/downtime-calculator">Downtime Calculator</a></li>
+          <li><a href="/ai-automation-calculator">AI Automation Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="sv-hero"><div class="wrap">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/outsourced-cyber">Outsourced Cyber Security</a><span>/</span>Virtual CISO (vCISO)</div>
+  <div class="sv-hero-grid">
+    <div>
+      <div class="label">Outsourced Cyber Security</div>
+      <h1>Virtual CISO: a senior <em>security lead</em>, part-time</h1>
+      <p class="sv-lead">Someone has to own cyber risk in your business. In most firms of six people or more nobody does, so it lands on the owner by default. A virtual chief information security officer (vCISO) takes that seat part-time: they own the security plan, report to you and the board in plain English, check that the controls really work and take charge if something goes wrong.</p>
+      <div class="actions"><a class="btn" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="#included">See what's included</a></div>
+    </div>
+    <aside class="glance" aria-label="At a glance"><h2>At a glance</h2><dl><dt>Best for</dt><dd>Owners who carry cyber risk themselves, with no security lead</dd><dt>Also called</dt><dd>vCISO, virtual CISO or fractional CISO</dd><dt>You get</dt><dd>A security plan, quarterly board reporting and an incident lead</dd><dt>Works to</dt><dd>The NIST Cybersecurity Framework, all six functions</dd></dl></aside>
+  </div>
+</div></section>
+<section class="blk"><div class="wrap"><div class="narrow prose">
+  <div class="label">The problem</div>
+  <h2 class="h2">When something goes wrong, who is in charge?</h2>
+  <p>Picture the call. The systems are locked, or a payment has gone to the wrong account. In the next few hours someone has to decide what to switch off, what to tell customers and staff, and when to ring the bank, the Garda, the Data Protection Commission and the insurer. In most owner-run businesses that someone is you, doing it for the first time.</p><p>Your IT provider keeps the systems running and the tools switched on. That matters, but it is a different job from deciding how much cyber risk the business should carry, checking that the controls actually work and answering to the board for it. That is a leadership job, and it usually has no owner.</p><p>The hype does not help. Every week brings a new scare and a new product to fix it. A CISO cuts through that: <strong>cyber is treated as a business risk like any other, managed against a framework, with money spent on what protects the business you have built</strong>. Large companies employ one full-time. A vCISO gives you the same thinking for a few days a month.</p>
+  <p class="pillar-note">New to this? Our plain-English guide, <a href="/cyber-risk-management">Cyber Risk Without the Panic</a>, sets out the framework your vCISO works to.</p>
+  
+  <figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 360" role="img" aria-label="Where a virtual CISO sits in your business" font-family="DM Sans, Arial, sans-serif"><defs><marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs><text x="380" y="30" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1917">Where a virtual CISO sits in your business</text><rect x="250" y="52" width="260" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="380" y="79" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">You and your board</text><text x="380" y="100" text-anchor="middle" font-size="13" fill="#3d3c3a">decide how much risk to carry</text><rect x="250" y="156" width="260" height="64" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="2"/><text x="380" y="183" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Your vCISO</text><text x="380" y="204" text-anchor="middle" font-size="13" fill="#3d3c3a">your security lead, part-time</text><rect x="20" y="276" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="104" y="303" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Your IT provider</text><text x="104" y="324" text-anchor="middle" font-size="13" fill="#3d3c3a">runs the controls</text><rect x="204" y="276" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="288" y="303" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Your insurer</text><text x="288" y="324" text-anchor="middle" font-size="13" fill="#3d3c3a">cover and claims</text><rect x="388" y="276" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="472" y="303" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Customers, suppliers</text><text x="472" y="324" text-anchor="middle" font-size="13" fill="#3d3c3a">questionnaires, contracts</text><rect x="572" y="276" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="656" y="303" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Garda and regulator</text><text x="656" y="324" text-anchor="middle" font-size="13" fill="#3d3c3a">if something happens</text><g fill="none" stroke="#8a8780" stroke-width="1.25"><path d="M380 118V154" marker-start="url(#arv)" marker-end="url(#arv)"/><path d="M380 220V248"/><path d="M104 248H656"/><path d="M104 248V274" marker-end="url(#arv)"/><path d="M288 248V274" marker-end="url(#arv)"/><path d="M472 248V274" marker-end="url(#arv)"/><path d="M656 248V274" marker-end="url(#arv)"/></g></svg></div><figcaption>Your vCISO answers to you, and deals with everyone who asks about or acts on your cyber risk.</figcaption></figure>
+</div></div></section>
+<section class="blk alt" id="included"><div class="wrap">
+  <div class="label">What's included</div>
+  <h2 class="h2">What your virtual CISO does</h2>
+  
+  <div class="grid3"><div class="card"><span class="tick">&#10003;</span><h3>Owns the cyber risk plan</h3><p>A risk register rated by business impact and a 12-month security roadmap, tied to your business plan and reviewed every quarter.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Reports to you and the board</h3><p>A short quarterly report on where you stand across the six NIST functions, what has changed and what needs a decision, in business language.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Takes charge in an incident</h3><p>A named person who leads the business response: working with your IT provider on containment, and handling the calls to your bank, the Garda, the Data Protection Commission and your insurer.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Holds providers to account</h3><p>Independent checks that your IT provider's controls are in place and working, plus proportionate reviews of the suppliers who hold your data.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Answers the hard questions</h3><p>Insurance proposal forms, customer security questionnaires, NIS2 supply chain requests and a buyer's due diligence, answered accurately with evidence.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Gets your people ready</h3><p>Practical policies, awareness training and a yearly incident rehearsal with your leadership team, so the first run of the plan is not the real thing.</p></div></div>
+</div></section>
+<section class="blk"><div class="wrap"><div class="narrow">
+  <div class="label">Side by side</div>
+  <h2 class="h2">Virtual CISO, full-time CISO or your IT provider?</h2>
+  <p class='intro'>Three ways a business ends up handling cyber risk, and what each one gives you.</p>
+  <div class="cmp-wrap"><table class="cmp">
+    <caption>Virtual CISO, full-time CISO and IT provider compared</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Virtual CISO</th><th scope="col">Full-time CISO</th><th scope="col">IT provider alone</th></tr></thead>
+    <tbody><tr><th scope="row">Owns cyber risk for the business</th><td>Yes</td><td>Yes</td><td>Usually not: they run the tools</td></tr><tr><th scope="row">Reports to the board</th><td>Yes, every quarter</td><td>Yes</td><td>Rarely, and on their own work</td></tr><tr><th scope="row">Leads an incident</th><td>Yes, with your IT provider</td><td>Yes</td><td>The technical recovery only</td></tr><tr><th scope="row">Time</th><td>A few days a month, more when needed</td><td>Full-time</td><td>As set by the support contract</td></tr><tr><th scope="row">Cost</th><td>A monthly fee, a fraction of a salary</td><td>A senior executive salary</td><td>In the support fee, but the risk job is left undone</td></tr><tr><th scope="row">Best for</th><td>Businesses of six people or more</td><td>Large or heavily regulated organisations</td><td>Keeping systems running day to day</td></tr></tbody>
+  </table></div>
+  
+</div></div></section>
+<section class="blk dark"><div class="wrap">
+  <div class="label">How it works</div>
+  <h2 class="h2">How the engagement works</h2>
+  <div class="steps"><div class="step"><h3>Listen</h3><p>Your vCISO learns the business and what would hurt most: being unable to trade, losing data or losing money to fraud.</p></div><div class="step"><h3>Baseline</h3><p>A review against the NIST Cybersecurity Framework, with every gap rated by business impact.</p></div><div class="step"><h3>Plan</h3><p>A risk register, a roadmap and an incident plan, agreed with you and your leadership team.</p></div><div class="step"><h3>Lead</h3><p>Quarterly reviews and board reports, a yearly rehearsal and a senior person to call when it matters.</p></div></div>
+</div></section>
+<section class="blk alt"><div class="wrap"><div class="split">
+  <div><div class="label">What it's worth</div><h2 class="h2">Security leadership protects what you have built</h2><p class="intro">Whether you plan to hand the business on or sell it, cyber risk is now one of the first questions an insurer, lender or buyer asks. A vCISO makes sure you have the answer.</p></div>
+  <ul class="vlist"><li><strong>It limits the damage. </strong>A rehearsed plan and a named lead turn the worst day into a managed one, and shorten the time you cannot trade.</li><li><strong>It stops wasted spend. </strong>Money goes to the controls that reduce your real risk, not to the latest product or scare.</li><li><strong>It stands up to scrutiny. </strong>Insurers, customers and a buyer's advisers see a business that knows its risk and manages it, which removes a reason to slow a deal or discount the price.</li></ul>
+</div></div></section>
+<section class="blk"><div class="wrap">
+  <div class="label">Is it right for you?</div>
+  <h2 class="h2">An honest fit check</h2>
+  <div class="fit"><div class="yes"><h3>A good fit if</h3><ul><li>Cyber risk sits with you by default, and you would rather it did not</li><li>Your insurer, customers or a buyer are asking questions you cannot answer with evidence</li><li>You want an independent check that your IT provider's controls actually work</li><li>You are planning a sale or succession in the next few years</li></ul></div><div class="no"><h3>Probably not the right fit if</h3><ul><li>You need the security tools and monitoring run for you. That is <a href="/fully-managed-cyber">fully managed cyber security</a>, which a vCISO can sit alongside</li><li>You already have a full-time security leader</li><li>You want a one-off review. Start with a <a href="/cyber-risk-assessment">risk assessment</a></li><li>You want a certificate on the wall with no change to how risk is managed</li></ul></div></div>
+</div></section>
+<section class="blk alt"><div class="wrap"><div class="narrow">
+  <div class="label">Questions owners ask</div>
+  <h2 class="h2">Frequently asked questions</h2>
+  <div class="faq">
+<details><summary><h3>What is a vCISO?</h3></summary><div class="a"><p>A vCISO, or virtual chief information security officer, is a senior security leader who works with your business part-time. They own your cyber risk plan, report to the board and lead the response to an incident, without the cost of a full-time executive.</p></div></details>
+<details><summary><h3>What is the difference between a vCISO and a virtual CIO?</h3></summary><div class="a"><p>A <a href="/cio-as-a-service">virtual CIO</a> leads your technology strategy: systems, spend and suppliers. A vCISO leads security: how much cyber risk the business carries, whether the controls work and what happens in an incident. In a smaller business the two roles can overlap, but they ask different questions.</p></div></details>
+<details><summary><h3>Can you be our vCISO if you are also our IT provider?</h3></summary><div class="a"><p>Yes. Many businesses take it alongside our managed or co-managed cyber security. Your vCISO reports to you, not to our service team, and findings about our own work go in the report like any other. If you want independent oversight of another provider, we can act as your vCISO on its own.</p></div></details>
+<details><summary><h3>What does a vCISO do during a cyber incident?</h3></summary><div class="a"><p>They lead the business side: setting priorities with you, coordinating the technical response with your IT provider and handling the notifications. Where personal data is involved, that includes reporting to the Data Protection Commission within 72 hours. Our <a href="/cyber-incident-response-plan">incident response plan guide</a> shows what the plan should cover.</p></div></details>
+<details><summary><h3>How much time do we get?</h3></summary><div class="a"><p>It is shaped around your business: typically a quarterly review and board report, a yearly incident rehearsal and access between them for decisions that cannot wait. When something goes wrong, your vCISO is the first person you call.</p></div></details>
+<details><summary><h3>Do we need a vCISO for NIS2?</h3></summary><div class="a"><p>NIS2 makes management bodies in the sectors it covers responsible for approving and overseeing cyber risk measures. A vCISO gives directors the reporting and evidence to do that, but the law does not require you to appoint one. Take legal advice on whether NIS2 applies to you. Our <a href="/governance-cyber">governance page</a> explains how it reaches suppliers.</p></div></details>
+</div>
+</div></div></section>
+<section class="blk"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related services and guides</h2>
+  <div class="rel"><a class="rc" href="/governance-cyber"><span class="rk">Cyber security service</span><span class="rt">Cyber Security Governance</span><span class="rd">Policies, supplier risk, board reporting and evidence that stands up.</span></a><a class="rc" href="/cyber-incident-response-plan"><span class="rk">Guide</span><span class="rt">Cyber Incident Response Plan</span><span class="rd">Who leads, who to call, and what to do in the first hours of an attack.</span></a><a class="rc" href="/cio-as-a-service"><span class="rk">Outsourced IT service</span><span class="rt">CIO as a Service</span><span class="rd">A senior technology leader on your side, for a fraction of the cost.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Put someone in charge of cyber risk.</h2>
+  <p>A 20-minute call about your business, what it depends on and who would take charge if something went wrong. No jargon, no obligation.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-16">16 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:info@dividendit.com" class="footer-mail">info@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-london">London</a>
+        <a href="/it-support-edinburgh">Edinburgh</a>
+        <a href="/it-support-winchester">Winchester</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+        <a href="/downtime-calculator">Downtime Calculator</a>
+        <a href="/ai-automation-calculator">AI Automation Calculator</a>
+        <a href="/business-continuity-plan">Continuity Plan Template</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/where-we-work">Where We Work</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

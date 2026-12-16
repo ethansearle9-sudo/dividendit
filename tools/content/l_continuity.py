@@ -272,14 +272,14 @@ dict(
     extra_schema=[{
         '@context': 'https://schema.org', '@type': 'DigitalDocument',
         'name': 'Business Continuity Plan Template',
-        'description': 'A free seven-section business continuity plan template for businesses of 10 to 150 people, in Word and PDF.',
+        'description': 'A free seven-section business continuity plan template for businesses of six people or more, in Word and PDF.',
         'url': 'https://dividendit.com/business-continuity-plan#template',
         'encodingFormat': ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/pdf'],
         'isAccessibleForFree': True,
         'author': {'@id': 'https://dividendit.com/#org'},
     }],
     h1='Business continuity plan for a small business, <em>with a free template</em>',
-    sub='A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of 10 to 150 people it should fit on a few pages, and it is mostly about your systems, your people and your cash.',
+    sub='A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of six people or more it should fit on a few pages, and it is mostly about your systems, your people and your cash.',
     sections=[
         ('what', 'What a business continuity plan is, in one paragraph', '''
 <p>A business continuity plan says which parts of the business must keep going, what they depend on, how long each can stop, and who does what when something goes wrong. It is written before the bad day, so that on the bad day nobody is guessing.</p>
