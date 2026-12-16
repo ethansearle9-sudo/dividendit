@@ -256,7 +256,8 @@ dict(
     eyebrow='A business owner&rsquo;s guide to managing cyber risk',
     read=10,
     h1='Cyber risk <em>without the panic</em>',
-    sub='The hype is real, but panic doesn&rsquo;t help. Manage cyber like any other business risk: work out what could actually happen to you, decide what you can live with, and put the basics in place properly. Five steps, in plain English, for the person whose money, reputation and business value are on the line.',
+    sub='',
+    mid_cta=False,
     sections=[
         ('panic', 'Why panic doesn&rsquo;t help', '''
 <p>The hype around cyber attacks is real. Every week another big name is breached, and every owner I speak to has a story about a supplier or a friend who was caught out. But panic doesn&rsquo;t help, and neither does buying every product a salesperson puts in front of you. The answer is to manage cyber like any other business risk. Work out what could actually happen to your business, decide what you can live with, and put the basics in place properly.</p>
@@ -349,7 +350,6 @@ dict(
     related=['payment-fraud-check', 'cyber-risk-calculator', 'downtime-calculator', 'immutable-backups', 'business-continuity-plan', 'cyber-incident-response-plan'],
     cta_h='Want a straight read on your cyber risk?',
     cta_p='Twenty minutes, no jargon, no obligation. You will leave knowing where the business is exposed, what it could cost, and what to fix first.',
-    cta_secondary=('Take the payment fraud check', '/payment-fraud-check'),
 ),
 
 # ==========================================================================
