@@ -93,6 +93,10 @@ CALC = STYLE + r"""
       + '<div class="dtc-cta"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent(\'book_call_click\',{location:\'ai-calculator-result\'})">Find your first three processes: 20 minutes, free</a>'
       + '<a class="btn" href="/ai-for-business">How we do it</a></div>';
   }
+  /* Prefill from another calculator's link, e.g. ?cur=EUR&rev=5000000&staff=40&pay=55000 */
+  var qs = new URLSearchParams(location.search);
+  ['rev', 'staff', 'pay'].forEach(function(k){ var v = parseFloat(qs.get(k)); if (isFinite(v) && v > 0) document.getElementById('aic-' + k).value = v; });
+  if (qs.get('cur') === 'GBP' || qs.get('cur') === 'EUR') document.getElementById('aic-cur').value = qs.get('cur');
   var f = document.getElementById('aic'), used = false;
   f.addEventListener('input', calc); f.addEventListener('change', calc);
   f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'ai-automation'}); } });
