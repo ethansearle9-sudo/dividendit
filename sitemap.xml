@@ -7,7 +7,9 @@
   <url><loc>https://dividendit.com/insights</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://dividendit.com/services</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://dividendit.com/about</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dividendit.com/ai-automation-calculator</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/ai-for-business</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dividendit.com/ai-process-review</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/backup-dr</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/been-hacked-first-24-hours</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/business-continuity-plan</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
@@ -24,7 +26,7 @@
   <url><loc>https://dividendit.com/cyber-risk</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/cyber-risk-assessment</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/cyber-risk-calculator</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
-  <url><loc>https://dividendit.com/cyber-risk-management</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dividendit.com/cyber-risk-management</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/data-breach-notification</loc><lastmod>2026-12-10</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/detection-response</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/do-i-need-an-it-manager</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
@@ -67,6 +69,7 @@
   <url><loc>https://dividendit.com/network-wifi</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/outsourced-it-cost</loc><lastmod>2026-11-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/own-vs-rent-compute</loc><lastmod>2026-11-10</lastmod><priority>0.6</priority></url>
+  <url><loc>https://dividendit.com/payment-fraud-check</loc><lastmod>2026-12-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/pen-testing</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/privacy</loc><lastmod>2026-11-12</lastmod><priority>0.6</priority></url>
   <url><loc>https://dividendit.com/private-cloud</loc><lastmod>2026-11-09</lastmod><priority>0.6</priority></url>

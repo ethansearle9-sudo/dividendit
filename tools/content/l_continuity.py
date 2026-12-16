@@ -23,7 +23,14 @@ STYLE = r'''
 .dtc-kpi span{font-size:.8rem;color:rgba(255,255,255,.72);line-height:1.35;display:block;margin-top:.3rem}
 .dtc-out p{color:rgba(255,255,255,.85);font-size:.92rem;margin:.6rem 0 0;max-width:none}
 .dtc-out a{color:#b7dac9}
+.dtc-out p strong{color:#fff!important}
 .dtc-cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1.2rem}
+.dtc-ramp{background:var(--accent-green-light);border:1px solid var(--accent-green-mid);border-radius:12px;padding:1.6rem;margin:1.5rem 0}
+.dtc-ramp .label{margin-bottom:.6rem}
+.dtc-ramp h3{margin:0 0 .5rem;font-family:var(--font-display);font-weight:400;font-size:1.45rem;color:var(--text-dark)}
+.dtc-ramp p{font-size:.95rem;margin:0;max-width:none}
+.dtc-ramp .dtc-cta{align-items:center}
+.dtc-ramp small{font-size:.8rem;color:var(--text-muted)}
 .bcp-dl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem}
 .bcp-dl h3{margin:0 0 .4rem}
 .bcp-dl .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
@@ -88,6 +95,7 @@ CALC = STYLE + r'''
   </div>
 </form>
 <div class="dtc-out" id="dtc-out" aria-live="polite"></div>
+<aside class="dtc-ramp" id="dtc-ramp" aria-label="The upside: AI automation calculator"></aside>
 <script>
 (function(){
   /* Business models, matching how Who We Serve groups industries.
@@ -183,6 +191,16 @@ CALC = STYLE + r'''
       + '<p>The number that changes this most is how fast you can recover, which comes down to backups you have actually tested and a plan everyone knows. Our free <a href="/business-continuity-plan#template">business continuity plan template</a> walks you through both. See also <a href="' + m.link[0] + '">' + m.link[1] + '</a>.</p>'
       + '<div class="dtc-cta"><a class="btn green" href="/business-continuity-plan#template">Get the free plan template</a>'
       + '<a class="btn" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent(\'book_call_click\',{location:\'downtime-calculator-result\'})">Talk through your number: 20 minutes, free</a></div>';
+    /* The off-ramp: the same numbers, the upside. Typical settings from /ai-automation-calculator:
+       25% of time on routine work, half of it taken on by AI, 37.5-hour week. */
+    var freed = staff * 0.25 * 0.5, people = freed >= 10 ? Math.round(freed) : Math.round(freed * 2) / 2;
+    var q = 'cur=' + cur + '&rev=' + Math.round(rev) + '&staff=' + Math.round(staff) + '&pay=' + Math.round(pay);
+    document.getElementById('dtc-ramp').innerHTML = '<div class="label">The other side of the ledger</div>'
+      + '<h3>Technology is a risk you can manage. It is also how you grow.</h3>'
+      + '<p>Downtime is worth planning for, not losing sleep over. The same systems, set up well, can give your team time back: with your numbers and typical settings, AI could free about <strong>'
+      + Math.round(freed * 37.5) + ' hours a week</strong>, ' + (people === 1 ? 'one person' : people + ' people') + '&rsquo;s worth of time, for work that grows the business and what it is worth.</p>'
+      + '<div class="dtc-cta"><a class="btn green" href="/ai-automation-calculator?' + q + '" onclick="trackEvent(\'offramp_click\',{from:\'downtime-calculator\',to:\'ai-automation-calculator\'})">See what AI could add</a>'
+      + '<small>Your numbers carry across.</small></div>';
   }
   var f = el('dtc'), used = false;
   el('dtc-model').addEventListener('change', function(){ setModel(); if (typeof trackEvent === 'function') trackEvent('calculator_model', {calculator: 'downtime', model: el('dtc-model').value}); });
@@ -383,7 +401,7 @@ dict(
         ('Do you store the numbers I enter?', 'No. The calculation runs in your browser and nothing is sent anywhere.'),
     ],
     sources=[],
-    related=['business-continuity-plan', 'cyber-risk-calculator', 'backup-dr', 'immutable-backups', 'cost-calculator', 'true-cost'],
+    related=['business-continuity-plan', 'cyber-risk-calculator', 'ai-automation-calculator', 'backup-dr', 'immutable-backups', 'cost-calculator'],
     cta_h='Want to bring that number down?',
     cta_p='A 20-minute call on how fast you could really recover, and what would shorten it. No jargon, no obligation.',
     cta_secondary=('Get the free continuity plan template', '/business-continuity-plan#template'),

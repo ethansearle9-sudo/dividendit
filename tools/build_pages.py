@@ -47,6 +47,12 @@ def strip(s):
     return re.sub(r'<[^>]+>', '', s)
 
 
+def plain(s):
+    """Tag-free, entity-free text for JSON-LD. JSON does not decode HTML
+    entities, so '&rsquo;' would reach Google and answer engines literally."""
+    return html.unescape(strip(s))
+
+
 def head(p, schema):
     import dates as _dates
     _pub, _mod = _dates.for_slug(p['slug'])
@@ -203,12 +209,12 @@ def _answer_text(a):
     s = re.sub(r'</t[dh]>\s*', ' — ', s)
     s = re.sub(r'</tr>\s*', '. ', s)
     s = re.sub(r'\s*—\s*\.', '.', s)
-    return re.sub(r'\s+', ' ', strip(s)).strip()
+    return re.sub(r'\s+', ' ', plain(s)).strip()
 
 
 def faq_schema(faqs):
     return {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
-        {'@type': 'Question', 'name': strip(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _answer_text(a)}}
+        {'@type': 'Question', 'name': plain(q), 'acceptedAnswer': {'@type': 'Answer', 'text': _answer_text(a)}}
         for q, a in faqs]}
 
 
@@ -242,13 +248,13 @@ MID_CTA = {
                        'Twenty minutes with someone who has handled it before. We will tell you what to check first.'),
     'Fraud guide': ('Not sure your payment process would catch this?',
                     'Twenty minutes to walk through how money leaves your business and where it could be diverted.'),
-    'Owner guide': ('Want a second opinion on your own numbers?',
-                    'Twenty minutes on what a buyer would see in your business and what would move the price.'),
+    'Owner guide': ('How would your IT and security look to a buyer?',
+                    'Twenty minutes with your IT and cyber partner: what is exposed, what is costing you, and what to fix first. No jargon, no obligation.'),
 }
 
 
 def mid_cta(p):
-    h, t = MID_CTA.get(p.get('card_kind'), ('Would a straight answer on your own setup help?',
+    h, t = p.get('mid_cta_text') or MID_CTA.get(p.get('card_kind'), ('Would a straight answer on your own setup help?',
                                            'Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.'))
     return f'''<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
   <p class="mid-cta-h">{h}</p><p>{t}</p>
@@ -396,12 +402,18 @@ def build_service(p, cards):
 
 
 def build_article(p, cards):
+    import dates as _dates
     url = SITE + '/' + p['slug']
+    # Real dates from git history (as the byline at the foot of the page uses),
+    # unless the page sets its own. Used for the schema and the header line.
+    _pub, _mod = _dates.for_slug(p['slug'])
+    published, modified = p.get('published', _pub), p.get('modified', _mod)
+    updated = _dates.datetime.date.fromisoformat(modified).strftime('%B %Y')
     schema = [
-        {'@context': 'https://schema.org', '@type': 'Article', 'headline': strip(p['h1']), 'description': p['meta'],
+        {'@context': 'https://schema.org', '@type': 'Article', 'headline': plain(p['h1']), 'description': plain(p['meta']),
          'author': {'@type': 'Person', 'name': 'Ethan Searle', 'jobTitle': 'Founder, Dividend IT'},
          'publisher': PROVIDER,
-         'datePublished': p.get('published', TODAY), 'dateModified': TODAY, 'mainEntityOfPage': url, 'url': url,
+         'datePublished': published, 'dateModified': modified, 'mainEntityOfPage': url, 'url': url,
          'image': SITE + '/og-image.png'},
         crumbs_schema(p['trail'])]
     if p.get('faqs'):
@@ -417,8 +429,8 @@ def build_article(p, cards):
   {crumbs_html(p['trail'])}
   <div class="label">{e(p['eyebrow'])}</div>
   <h1>{p['h1']}</h1>
-  <p class="ar-sub">{p['sub']}</p>
-  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>{p['read']} min read</span><span>&middot;</span><span>Updated November 2026</span></div>
+  {f'<p class="ar-sub">{p["sub"]}</p>' if p["sub"] else ""}
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>{p['read']} min read</span><span>&middot;</span><span>Updated {updated}</span></div>
   {urgent}
   <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol>{toc}</ol></div>
 </div></div></section>
@@ -449,7 +461,7 @@ def build_article(p, cards):
 
 
 def build_hub(p, cards):
-    schema = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': strip(p['h1']), 'url': SITE + '/' + p['slug'], 'description': p['meta']},
+    schema = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': plain(p['h1']), 'url': SITE + '/' + p['slug'], 'description': plain(p['meta'])},
               crumbs_schema(p['trail'])]
     if p.get('faqs'):
         schema.append(faq_schema(p['faqs']))

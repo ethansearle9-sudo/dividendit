@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Fraud Check for Irish Businesses | Dividend IT</title>
+  <meta name="description" content="A free 10-question payment fraud check for Irish business owners. Find out how easy it would be to divert a payment from your business, and the fixes that matter most." />
+  <link rel="canonical" href="https://dividendit.com/payment-fraud-check" />
+  <meta property="og:title" content="Payment fraud check: how easy would it be to steal a payment from your business?" />
+  <meta property="og:description" content="A free 10-question payment fraud check for Irish business owners. Find out how easy it would be to divert a payment from your business, and the fixes that matter most." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/payment-fraud-check" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Payment fraud check: how easy would it be to steal a payment from you?", "description": "A free 10-question payment fraud check for Irish business owners. Find out how easy it would be to divert a payment from your business, and the fixes that matter most.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "ethan@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-12-15", "dateModified": "2026-12-16", "mainEntityOfPage": "https://dividendit.com/payment-fraud-check", "url": "https://dividendit.com/payment-fraud-check", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Invoice fraud", "item": "https://dividendit.com/invoice-fraud"}, {"@type": "ListItem", "position": 4, "name": "Payment fraud check", "item": "https://dividendit.com/payment-fraud-check"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I check if my business is vulnerable to payment fraud?", "acceptedAnswer": {"@type": "Answer", "text": "Ask whether a fraudster could change where a payment goes without anyone checking. The key controls are calling back on a known number before paying a new account, a second approver for new payees and large payments, and multi-factor sign-in on every mailbox. This free check scores your business on ten controls in about three minutes."}}, {"@type": "Question", "name": "What is the single most effective control against invoice fraud?", "acceptedAnswer": {"@type": "Answer", "text": "Call-back verification: confirming every new payee or change of bank details by phone, on a number you already had before the request arrived. It stops most invoice fraud because the fraudster controls the email but not your phone book."}}, {"@type": "Question", "name": "Who do I report payment fraud to in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Ring your bank’s fraud line first so they can try to recall the payment, then report it to An Garda Síochána and get a reference number. Tell your insurer the same day."}}, {"@type": "Question", "name": "Do you store my answers?", "acceptedAnswer": {"@type": "Answer", "text": "No. The check runs in your browser. If you ask for the full action plan, your name, email, score and the numbers of the questions you did not answer yes to are sent to us so we can follow up once."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Payment Fraud Check", "url": "https://dividendit.com/payment-fraud-check", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "provider": {"@id": "https://dividendit.com/#org"}}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li><a href="/where-we-work">Where We Work</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+          <li><a href="/downtime-calculator">Downtime Calculator</a></li>
+          <li><a href="/ai-automation-calculator">AI Automation Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span><a href="/invoice-fraud">Invoice fraud</a><span>/</span>Payment fraud check</div>
+  <div class="label">Free check</div>
+  <h1>Payment fraud check: <em>how easy would it be to steal a payment from you?</em></h1>
+  <p class="ar-sub">The hype around cyber attacks is real, but panic does not help. Manage it like any other business risk: understand what could happen to you, then close the gaps that matter most. Payment fraud is the one that reaches almost every business, so start here. Ten questions, about three minutes, and you get a score and your three most important fixes straight away. Your answers are not stored. Want the first-hour card for your finance team? <a href="#card">Jump to the free download</a>.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>3 min read</span><span>&middot;</span><span>Updated December 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#why">Why payment fraud is the place to start</a></li><li><a href="#check">Take the payment fraud check</a></li><li><a href="#myths">Two things owners tell themselves</a></li><li><a href="#what">What the ten questions check</a></li><li><a href="#already">If money has already gone</a></li><li><a href="#card">Free first-hour card for your finance team</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="why"><div class="wrap"><div class="narrow">
+<h2>Why payment fraud is the place to start</h2>
+
+<p>Every week brings news of another big company being breached. What gets stolen is usually personal data: names, email addresses, phone numbers, account details. Some of it is ours, and some of it belongs to our customers and suppliers.</p>
+<p>Criminals use that data to pretend to be someone you trust: a supplier asking you to pay a new account, your bank, or your own managing director asking for an urgent transfer. This is social engineering. Email, a phone call or a text is just how the request arrives. The goal is the same each time: get you to send money to the wrong place.</p>
+<p>What a breach does to your business depends on what kind of business you run. A firm that ships stock every day is hit hardest by not being able to trade. A firm that holds client records faces regulators and its reputation. Payment fraud is different, because it reaches everyone. So the first step is simple: look after the money and don&rsquo;t get caught. For the wider picture, see our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>.</p>
+<p>Stopping payment fraud takes two halves working together. On the technical side, email security that checks who is really sending, and spots when they behave out of character, stops a lot of impersonation before it reaches anyone. On the finance side, the controls stop a payment even when a convincing fake gets through. This check covers both.</p>
+<p>The quickest technical win is domain protection, known as DMARC. Without it, anyone can send email that looks exactly like it comes from your address, and your customers and suppliers can&rsquo;t tell the difference. Fixing it is usually a quick job for your IT provider, yet roughly three in four Irish domains still have no DMARC policy that actually blocks fake email (<a href="https://dmarcdkim.com/dmarc-adoption/ireland/november-2026" rel="noopener" target="_blank">DMARC adoption in Ireland, November 2026</a>). Question 7 below checks yours.</p>
+
+</div></div></section>
+<section class="ar-sec" id="check"><div class="wrap"><div class="narrow">
+<h2>Take the payment fraud check</h2>
+
+<style>
+.pfc{background:var(--off-white);border:1px solid var(--border);border-radius:12px;padding:1.6rem;margin:1.5rem 0 2rem}
+.pfc-q{border:0;border-bottom:1px solid var(--border);margin:0;padding:1.1rem 0}
+.pfc-q:first-child{padding-top:0}
+.pfc-q:last-of-type{border-bottom:0}
+.pfc-q legend{display:block;width:100%;font-weight:600;color:var(--text-dark);line-height:1.45;margin-bottom:.75rem;padding:0}
+.pfc-n{display:inline-flex;align-items:center;justify-content:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--text-dark);color:#fff;font-size:.8rem;margin-right:.55rem;vertical-align:middle}
+.pfc-side{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-green);margin-right:.55rem;vertical-align:middle}
+.pfc-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.pfc-opts label{position:relative;margin:0}
+.pfc-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.pfc-opts span{display:flex;align-items:center;justify-content:center;height:2.75rem;border:1px solid var(--mid-grey);border-radius:6px;background:#fff;font-size:.95rem;font-weight:600;color:var(--text-dark);cursor:pointer;transition:background .15s,border-color .15s}
+.pfc-opts input:focus-visible+span{outline:2px solid var(--accent-green);outline-offset:2px}
+.pfc-opts input:checked+span{background:var(--text-dark);border-color:var(--text-dark);color:#fff}
+.pfc-progress{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;font-size:.88rem;color:var(--text-muted)}
+.pfc-bar{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.pfc-bar i{display:block;height:100%;width:0;background:var(--accent-green);transition:width .2s}
+.pfc-out{background:var(--text-dark);color:#fff;border-radius:12px;padding:1.6rem;margin:1.5rem 0;display:none}
+.pfc-out h3{color:#fff;margin:0 0 1rem;font-family:var(--font-display);font-weight:400;font-size:1.45rem}
+.pfc-score{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:center;margin-bottom:1.1rem}
+.pfc-dial{width:6.5rem;height:6.5rem;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;border:6px solid}
+.pfc-dial b{font-family:var(--font-display);font-weight:400;font-size:2rem;line-height:1}
+.pfc-dial span{font-size:.72rem;color:rgba(255,255,255,.7);margin-top:.15rem}
+.pfc-red{border-color:#e07a6b}.pfc-amber{border-color:#e8b44f}.pfc-green{border-color:#7cc49b}
+.pfc-verdict strong{display:block;font-size:1.1rem;margin-bottom:.3rem;color:#fff}
+.pfc-verdict p{margin:0;color:rgba(255,255,255,.85);font-size:.93rem;max-width:none}
+.pfc-fixes{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.pfc-fixes li{background:rgba(255,255,255,.07);border-radius:8px;padding:.85rem 1rem;font-size:.92rem;color:rgba(255,255,255,.88);line-height:1.5}
+.pfc-fixes li b{color:#fff}
+.pfc-out p{color:rgba(255,255,255,.85);font-size:.92rem;max-width:none}
+.pfc-out a{color:#b7dac9}
+.pfc-gate{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem;display:none}
+.pfc-gate h3{margin:0 0 .4rem}
+.pfc-gate .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
+.pfc-gate input{width:100%;padding:.65rem .75rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit}
+.pfc-gate button,.pfc-plan button{background:var(--accent-green);color:#fff;border:0;border-radius:6px;padding:.75rem 1.4rem;font:inherit;font-weight:600;cursor:pointer}
+.pfc-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.pfc-plan{display:none;background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.6rem;margin:1.5rem 0 2rem}
+.pfc-plan h3{margin:0 0 .3rem}
+.pfc-plan h4{margin:1.3rem 0 .5rem;font-size:1rem}
+.pfc-plan ol{margin:.4rem 0 0 1.2rem;font-size:.93rem}
+.pfc-plan li{margin:.45rem 0}
+.pfc-plan .meta{font-size:.85rem;color:var(--text-muted);margin:0 0 1rem}
+@media(max-width:600px){.pfc,.pfc-gate,.pfc-plan,.pfc-out{padding:1.1rem}.pfc-score{grid-template-columns:1fr;justify-items:center;text-align:center}}
+@media print{
+  body *{visibility:hidden!important}
+  #pfc-plan,#pfc-plan *{visibility:visible!important}
+  #pfc-plan{position:absolute;left:0;top:0;width:100%;border:0;padding:0;margin:0}
+  #pfc-plan button{display:none!important}
+}
+</style>
+<form class="pfc" id="pfc" onsubmit="return false" aria-label="Payment fraud check">
+  <fieldset class="pfc-q" data-q="callback" data-w="15">
+    <legend><span class="pfc-n">1</span><span class="pfc-side">Finance</span>When a supplier asks to change their bank details, do you always phone them on a number you already had, before paying?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="callback" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="callback" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="callback" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="mfa" data-w="15">
+    <legend><span class="pfc-n">2</span><span class="pfc-side">Technology</span>Does every mailbox, including yours and finance&rsquo;s, need a code or app approval to sign in, not just a password?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="mfa" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="mfa" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="mfa" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="dual" data-w="12">
+    <legend><span class="pfc-n">3</span><span class="pfc-side">Finance</span>Does a second person have to approve new payees, changed bank details and payments over a set amount?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="dual" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="dual" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="dual" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="firsthour" data-w="12">
+    <legend><span class="pfc-n">4</span><span class="pfc-side">Finance</span>If money went to a fraudster this afternoon, does your team know exactly who to ring in the first hour?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="firsthour" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="firsthour" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="firsthour" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="ceo" data-w="10">
+    <legend><span class="pfc-n">5</span><span class="pfc-side">Finance</span>Do staff know they must stop and check an &ldquo;urgent, confidential&rdquo; payment request from the boss, and that they will never be blamed for doing so?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="ceo" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="ceo" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="ceo" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="training" data-w="8">
+    <legend><span class="pfc-n">6</span><span class="pfc-side">People</span>Has your finance team seen real examples of fake invoices and bank-change emails in the last 12 months?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="training" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="training" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="training" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="dmarc" data-w="8">
+    <legend><span class="pfc-n">7</span><span class="pfc-side">Technology</span>Is your email domain protected so criminals cannot send emails that look exactly like they come from you?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="dmarc" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="dmarc" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="dmarc" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="supplierlock" data-w="8">
+    <legend><span class="pfc-n">8</span><span class="pfc-side">Finance</span>Can only one or two named people change supplier bank details in your accounts and banking systems?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="supplierlock" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="supplierlock" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="supplierlock" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="rules" data-w="7">
+    <legend><span class="pfc-n">9</span><span class="pfc-side">Technology</span>Would you be alerted if someone set up a hidden forwarding rule in one of your mailboxes?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="rules" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="rules" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="rules" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <fieldset class="pfc-q" data-q="banklimits" data-w="5">
+    <legend><span class="pfc-n">10</span><span class="pfc-side">Finance</span>Have you set payment limits and alerts with your bank, so large or unusual payments get flagged?</legend>
+    <div class="pfc-opts" role="radiogroup">
+      <label><input type="radio" name="banklimits" value="yes"><span>Yes</span></label>
+      <label><input type="radio" name="banklimits" value="unsure"><span>Not sure</span></label>
+      <label><input type="radio" name="banklimits" value="no"><span>No</span></label>
+    </div>
+  </fieldset>
+  <div class="pfc-progress"><div class="pfc-bar"><i id="pfc-bar"></i></div><span id="pfc-count">0 of 10 answered</span></div>
+</form>
+<div class="pfc-out" id="pfc-out" aria-live="polite"></div>
+<div class="pfc-gate" id="pfc-gate">
+  <h3>Get your full action plan</h3>
+  <p style="margin:0;font-size:.95rem">Every gap from your answers, the fix for each in plain English, and a first-hour card for the day money goes missing. One page, ready to print or save as a PDF for your finance team.</p>
+  <form id="pfc-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" required>
+      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
+    </div>
+    <div class="pfc-hp" aria-hidden="true"><label for="pfc-web">Leave this field empty</label>
+      <input type="text" id="pfc-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="Payment fraud check: action plan">
+    <input type="hidden" name="score" id="pfc-f-score">
+    <input type="hidden" name="gaps" id="pfc-f-gaps">
+    <button type="submit">Show my action plan &rarr;</button>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:.6rem 0 0">Your plan appears straight away. Ethan may email once to ask if it helped. No sales sequence.</p>
+  </form>
+</div>
+<div class="pfc-plan" id="pfc-plan" aria-live="polite"></div>
+<script>
+(function(){
+  var Q = {"callback": {"n": 1, "side": "Finance", "w": 15, "q": "When a supplier asks to change their bank details, do you always phone them on a number you already had, before paying?", "why": "This one control stops most invoice fraud. The fraudster controls the email, so any number in it is theirs.", "fix": "Make call-back verification a written rule: every new payee or changed bank detail is confirmed by phone on a number from your own records. No exceptions, whoever asks.", "t": "Call back before you pay a new account"}, "mfa": {"n": 2, "side": "Technology", "w": 15, "q": "Does every mailbox, including yours and finance&rsquo;s, need a code or app approval to sign in, not just a password?", "why": "Almost every payment fraud starts with a stolen email password. A second step means a stolen password alone gets nobody in.", "fix": "Turn on multi-factor sign-in for every mailbox, starting with the owner, directors and anyone who touches payments.", "t": "Put a second step on every mailbox"}, "dual": {"n": 3, "side": "Finance", "w": 12, "q": "Does a second person have to approve new payees, changed bank details and payments over a set amount?", "why": "One person under pressure can be fooled. Two people checking separately rarely are.", "fix": "Set a dual-approval threshold in your banking platform, and require a second person for every new payee or changed bank detail.", "t": "Two people for new payees and big payments"}, "firsthour": {"n": 4, "side": "Finance", "w": 12, "q": "If money went to a fraudster this afternoon, does your team know exactly who to ring in the first hour?", "why": "Banks can sometimes recall a payment, but only if they hear within hours. Most businesses lose the first day working out what to do.", "fix": "Write a one-page first-hour card: your bank&rsquo;s 24-hour fraud line, the Garda, your insurer and your IT provider, with mobile numbers. Pin it where finance can see it.", "t": "Know who to ring in the first hour"}, "ceo": {"n": 5, "side": "Finance", "w": 10, "q": "Do staff know they must stop and check an &ldquo;urgent, confidential&rdquo; payment request from the boss, and that they will never be blamed for doing so?", "why": "Fraudsters pose as the owner, often when they know you are travelling. Staff pay because questioning the boss feels risky.", "fix": "Tell the team in writing that you will never ask for an urgent payment by email alone, and thank the first person who checks with you.", "t": "Make it safe to question the boss"}, "training": {"n": 6, "side": "People", "w": 8, "q": "Has your finance team seen real examples of fake invoices and bank-change emails in the last 12 months?", "why": "Today&rsquo;s fake invoices are genuine invoices with one detail changed. People only spot them once they have seen how good they look.", "fix": "Run a 30-minute session with real examples, then repeat it every year and whenever a new person joins finance.", "t": "Show finance what a fake invoice looks like"}, "dmarc": {"n": 7, "side": "Technology", "w": 8, "q": "Is your email domain protected so criminals cannot send emails that look exactly like they come from you?", "why": "Without this protection, anyone can send email from your exact address to your customers and ask them to pay a new account. Roughly three in four Irish domains still lack it in full.", "fix": "Ask your IT provider to set SPF, DKIM and DMARC on your domain, with DMARC set to quarantine or reject.", "t": "Stop criminals sending email as you"}, "supplierlock": {"n": 8, "side": "Finance", "w": 8, "q": "Can only one or two named people change supplier bank details in your accounts and banking systems?", "why": "The more people who can change a bank detail, the more people a fraudster can fool.", "fix": "Limit who can edit supplier bank details to one or two named people, and log every change.", "t": "Limit who can change bank details"}, "rules": {"n": 9, "side": "Technology", "w": 7, "q": "Would you be alerted if someone set up a hidden forwarding rule in one of your mailboxes?", "why": "Attackers who get into a mailbox add rules that hide the real supplier&rsquo;s replies, so nobody notices for weeks.", "fix": "Have alerts set up for new forwarding and inbox rules, and make sure someone actually reads and acts on them.", "t": "Get alerted to hidden mailbox rules"}, "banklimits": {"n": 10, "side": "Finance", "w": 5, "q": "Have you set payment limits and alerts with your bank, so large or unusual payments get flagged?", "why": "Limits and alerts give you one last chance to stop a payment before it leaves.", "fix": "Ask your bank to set daily limits and alerts for new payees and large payments, sent to someone other than the person paying.", "t": "Set limits and alerts with your bank"}};
+  var ids = Object.keys(Q), answers = {}, used = false;
+  function esc(s){ var d = document.createElement('div'); d.innerHTML = s; return d.innerHTML; }
+  function gaps(){
+    return ids.filter(function(k){ return answers[k] && answers[k] !== 'yes'; })
+              .sort(function(a, b){ return Q[b].w - Q[a].w || Q[a].n - Q[b].n; });
+  }
+  function score(){ return ids.reduce(function(s, k){ return s + (answers[k] === 'yes' ? Q[k].w : 0); }, 0); }
+  function render(){
+    var done = ids.filter(function(k){ return answers[k]; }).length;
+    document.getElementById('pfc-bar').style.width = (done * 10) + '%';
+    document.getElementById('pfc-count').textContent = done + ' of 10 answered';
+    if (done < ids.length) return;
+    var s = score(), g = gaps(), band, head, text;
+    if (s >= 80) { band = 'green'; head = 'A hard target.'; text = 'Your business would be hard to rob. Close the gaps below and keep the controls you have working, because fraudsters move on to easier targets.'; }
+    else if (s >= 50) { band = 'amber'; head = 'Some doors are open.'; text = 'You have some of the right controls, but a patient fraudster would find a way through. The fixes below matter most.'; }
+    else { band = 'red'; head = 'An easy target, for now.'; text = 'Right now a fraudster could divert a payment from your business without much effort. The good news: the fixes below are mostly free and can be in place within a week.'; }
+    var unsure = ids.filter(function(k){ return answers[k] === 'unsure'; }).length;
+    var top = g.slice(0, 3).map(function(k){ return '<li><b>' + Q[k].t + '.</b> ' + Q[k].why + '</li>'; }).join('');
+    document.getElementById('pfc-out').innerHTML = '<h3>How easy would it be to steal a payment from you?</h3>'
+      + '<div class="pfc-score"><div class="pfc-dial pfc-' + band + '"><b>' + s + '</b><span>out of 100</span></div>'
+      + '<div class="pfc-verdict"><strong>' + head + '</strong><p>' + text + '</p></div></div>'
+      + (g.length ? '<p style="margin:0 0 .7rem"><strong>Your three most important fixes:</strong></p><ul class="pfc-fixes">' + top + '</ul>' : '<p>You answered yes to every control. Test them: ask someone to send finance a fake bank-change request and see what happens.</p>')
+      + (unsure ? '<p>You answered &ldquo;not sure&rdquo; ' + unsure + (unsure === 1 ? ' time' : ' times') + '. We score those as gaps, because if you are not sure, a fraudster will be the one who finds out.</p>' : '');
+    document.getElementById('pfc-out').style.display = 'block';
+    document.getElementById('pfc-gate').style.display = 'block';
+    document.getElementById('pfc-f-score').value = s;
+    document.getElementById('pfc-f-gaps').value = g.map(function(k){ return Q[k].n + ' ' + k + ' (' + answers[k] + ')'; }).join(', ');
+    if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'payment-fraud-check', score_band: band}); }
+  }
+  function plan(name, company){
+    var g = gaps(), s = score(), d = new Date().toLocaleDateString('en-IE', {day: 'numeric', month: 'long', year: 'numeric'});
+    var fixes = g.length ? '<ol>' + g.map(function(k){ return '<li><strong>' + Q[k].fix + '</strong> <span style="color:var(--text-muted)">' + Q[k].why + '</span></li>'; }).join('') + '</ol>'
+      : '<p>You have every control in place. Test them once a quarter with a fake bank-change request.</p>';
+    document.getElementById('pfc-plan').innerHTML = '<h3>Payment fraud action plan' + (company ? ' for ' + esc(company) : '') + '</h3>'
+      + '<p class="meta">Score ' + s + ' out of 100. Prepared ' + d + (name ? ' for ' + esc(name) : '') + ' at dividendit.com/payment-fraud-check</p>'
+      + '<h4>Close these gaps, in this order</h4>' + fixes
+      + '<h4>If money has already gone: the first hour</h4><ol>'
+      + '<li><strong>Ring your bank&rsquo;s 24-hour fraud line now.</strong> Ask them to recall the payment and alert the receiving bank. Minutes count.</li>'
+      + '<li><strong>Report it to the Garda</strong> at your local station and get a reference number. Your bank and insurer will ask for it.</li>'
+      + '<li><strong>Do not delete anything.</strong> Keep the emails, invoices and bank records exactly as they are.</li>'
+      + '<li><strong>Change the password and sign out every session</strong> on any mailbox that may be involved, and check it for forwarding rules.</li>'
+      + '<li><strong>Phone the real supplier or customer</strong> on a number you trust, so they can check their own systems.</li>'
+      + '<li><strong>Tell your insurer</strong> the same day. Some policies only pay if they hear quickly.</li></ol>'
+      + '<p style="margin-top:1.2rem"><button type="button" onclick="window.print()">Print or save as PDF</button></p>';
+    document.getElementById('pfc-gate').style.display = 'none';
+    document.getElementById('pfc-plan').style.display = 'block';
+  }
+  var f = document.getElementById('pfc');
+  f.addEventListener('change', function(ev){ if (ev.target.name) { answers[ev.target.name] = ev.target.value; render(); } });
+  var started = Date.now(), lf = document.getElementById('pfc-form');
+  lf.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = lf.name.value.trim(), company = lf.company.value.trim();
+    if (lf._gotcha.value || Date.now() - started < 4000) { plan(name, company); return; }
+    if (!lf.email.value || lf.email.value.indexOf('@') < 1 || !name) { lf.reportValidity && lf.reportValidity(); return; }
+    var data = {}; new FormData(lf).forEach(function(v, k){ data[k] = v; });
+    fetch(lf.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .finally(function(){ plan(name, company); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'payment-fraud-check'}); });
+  });
+})();
+</script>
+
+</div></div></section>
+<section class="ar-sec" id="myths"><div class="wrap"><div class="narrow">
+<h2>Two things owners tell themselves</h2>
+
+<p><strong>&ldquo;We are too small to be worth targeting.&rdquo;</strong> Wrong. Payment fraud is not aimed at big companies. It is aimed at any business that pays invoices by bank transfer and runs on email, which is nearly all of them. Smaller businesses are easier, because one person often sets up payees and pays them.</p>
+<p><strong>&ldquo;Our IT company has that covered.&rdquo;</strong> Only half of it. The most common fraud uses a real email thread, often from your supplier&rsquo;s hacked mailbox rather than yours. No security software can see that the bank details are wrong. What stops it is a finance process, and that is why half of this check is about how you pay, not about technology.</p>
+
+</div></div></section>
+<section class="ar-sec" id="what"><div class="wrap"><div class="narrow">
+<h2>What the ten questions check</h2>
+
+<p>Each question is one control that stops a payment going to the wrong place. They are weighted by how much fraud each one stops, and the two biggest carry 15 points each:</p>
+<ol>
+<li><strong>Call back before you pay a new account.</strong> Phone on a number you already had, never one from the email.</li>
+<li><strong>Put a second step on every mailbox.</strong> A stolen password alone should get nobody in.</li>
+<li><strong>Two people for new payees and big payments.</strong> One person under pressure can be fooled. Two rarely are.</li>
+<li><strong>Know who to ring in the first hour.</strong> Banks can sometimes recall a payment, but only if they hear fast.</li>
+<li><strong>Make it safe to question the boss.</strong> Fake &ldquo;urgent, confidential&rdquo; requests from the owner rely on staff being afraid to check.</li>
+<li><strong>Show finance what a fake invoice looks like.</strong> Today&rsquo;s fakes are real invoices with one detail changed.</li>
+<li><strong>Stop criminals sending email as you.</strong> Domain protection (DMARC) stops your exact address being used against your customers.</li>
+<li><strong>Limit who can change bank details.</strong> Fewer people means fewer people to fool.</li>
+<li><strong>Get alerted to hidden mailbox rules.</strong> Attackers hide the real supplier&rsquo;s replies so nobody notices for weeks.</li>
+<li><strong>Set limits and alerts with your bank.</strong> A last chance to stop the payment before it leaves.</li>
+</ol>
+<p>The full story of how these frauds unfold, step by step, is in our <a href="/invoice-fraud">guide to invoice fraud and payment diversion</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="already"><div class="wrap"><div class="narrow">
+<h2>If money has already gone</h2>
+
+<p>Stop here and ring your bank&rsquo;s 24-hour fraud line. Ask them to recall the payment and contact the receiving bank. Then report it to the Garda and get a reference number. Hours matter: the sooner the bank hears, the better the chance of getting money back.</p>
+<p>Keep the six first-hour steps where finance can see them with our <a href="#card">free first-hour fraud card</a> below. Then work through <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="card"><div class="wrap"><div class="narrow">
+<h2>Free first-hour card for your finance team</h2>
+
+<style>
+.fhc-dl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem}
+.fhc-dl h3{margin:0 0 .4rem}
+.fhc-dl .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
+.fhc-dl input{width:100%;padding:.65rem .75rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit}
+.fhc-dl button{background:var(--accent-green);color:#fff;border:0;border-radius:6px;padding:.75rem 1.4rem;font:inherit;font-weight:600;cursor:pointer}
+.fhc-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.fhc-files{display:none;margin-top:1rem}
+.fhc-files a{display:inline-block;margin:.3rem 1rem .3rem 0;font-weight:600}
+.fhc-dl ul{margin:.6rem 0 0 1.1rem;font-size:.93rem}
+@media(max-width:600px){.fhc-dl{padding:1.1rem}}
+</style>
+<p>When money goes missing, people panic and lose the first hour working out who to call. Give your finance team the answer in advance: a one-page card with the six steps, space for your own bank, Garda station, IT provider and insurer, and room for your logo at the top. Print it and pin it up beside whoever makes payments.</p>
+<div class="fhc-dl" id="fhc-dl">
+  <h3>Free first-hour fraud card</h3>
+  <p style="margin:0;font-size:.95rem">One page, in Word to add your logo and numbers, or PDF to print as it is.</p>
+  <ul>
+    <li>The six things to do in the first hour, in order</li>
+    <li>Space for your bank&rsquo;s fraud line, Garda station, IT provider and insurer</li>
+    <li>A line that tells staff nobody will be blamed for raising the alarm</li>
+  </ul>
+  <form id="fhc-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" required>
+      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
+    </div>
+    <div class="fhc-hp" aria-hidden="true"><label for="fhc-web">Leave this field empty</label>
+      <input type="text" id="fhc-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="First-hour fraud card download">
+    <button type="submit">Get the card &rarr;</button>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:.6rem 0 0">The download links appear straight away. Ethan may email once to ask if it helped. No sales sequence.</p>
+  </form>
+  <div class="fhc-files" id="fhc-files" aria-live="polite">
+    <p style="margin:0 0 .3rem"><strong>Here you go.</strong> Download whichever suits you:</p>
+    <a href="/assets/downloads/first-hour-fraud-card.docx" download onclick="trackEvent('file_download',{file:'fraud-card-docx'})">Word, to add your logo (.docx)</a>
+    <a href="/assets/downloads/first-hour-fraud-card.pdf" download onclick="trackEvent('file_download',{file:'fraud-card-pdf'})">PDF to print (.pdf)</a>
+  </div>
+</div>
+<script>
+(function(){
+  var started = Date.now(), f = document.getElementById('fhc-form'), files = document.getElementById('fhc-files');
+  function show(){ f.style.display = 'none'; files.style.display = 'block'; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (f._gotcha.value || Date.now() - started < 4000) { show(); return; }
+    if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
+    var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
+    fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'fraud-card'}); });
+  });
+})();
+</script>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>How do I check if my business is vulnerable to payment fraud?</h3></summary><div class="a"><p>Ask whether a fraudster could change where a payment goes without anyone checking. The key controls are calling back on a known number before paying a new account, a second approver for new payees and large payments, and multi-factor sign-in on every mailbox. This free check scores your business on ten controls in about three minutes.</p></div></details>
+<details><summary><h3>What is the single most effective control against invoice fraud?</h3></summary><div class="a"><p>Call-back verification: confirming every new payee or change of bank details by phone, on a number you already had before the request arrived. It stops most invoice fraud because the fraudster controls the email but not your phone book.</p></div></details>
+<details><summary><h3>Who do I report payment fraud to in Ireland?</h3></summary><div class="a"><p>Ring your bank&rsquo;s fraud line first so they can try to recall the payment, then report it to An Garda S&iacute;och&aacute;na and get a reference number. Tell your insurer the same day.</p></div></details>
+<details><summary><h3>Do you store my answers?</h3></summary><div class="a"><p>No. The check runs in your browser. If you ask for the full action plan, your name, email, score and the numbers of the questions you did not answer yes to are sent to us so we can follow up once.</p></div></details>
+</div></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/invoice-fraud"><span class="rk">Fraud guide</span><span class="rt">Invoice Fraud and Payment Diversion</span><span class="rd">How criminals redirect supplier payments, and the controls that stop it.</span></a><a class="rc" href="/email-interception-man-in-the-middle"><span class="rk">Fraud guide</span><span class="rt">Email Interception and Man-in-the-Middle Attacks</span><span class="rd">How criminals get between you and the people you pay, in plain English.</span></a><a class="rc" href="/how-to-spot-a-phishing-email"><span class="rk">Staff guide</span><span class="rt">How to Spot a Phishing Email</span><span class="rd">A ten-second check your team can use on every email that asks for something.</span></a><a class="rc" href="/been-hacked-first-24-hours"><span class="rk">Incident guide</span><span class="rt">Been Hacked? What to Do in the First 24 Hours</span><span class="rd">A calm, hour-by-hour plan for owners who think something is wrong.</span></a><a class="rc" href="/cyber-risk-calculator"><span class="rk">Tool</span><span class="rt">Cyber Risk Calculator</span><span class="rd">What an attack would cost you, how likely it is, and what it does to business value.</span></a><a class="rc" href="/iam"><span class="rk">Cyber security service</span><span class="rt">Identity and Access Management</span><span class="rd">Make sure a stolen password is never enough to get in.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Want the technical half closed for you?</h2>
+  <p>We will check every mailbox for warning signs, switch on the controls in this check and help your finance team put the call-back rule in writing. Twenty minutes to start.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="/invoice-fraud">Read the invoice fraud guide</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-15">15 December 2026</time> &middot; Updated <time datetime="2026-12-16">16 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:ethan@dividendit.com" class="footer-mail">ethan@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Shannon</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-winchester">Winchester</a>
+        <a href="/it-support-johannesburg">Johannesburg</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+        <a href="/downtime-calculator">Downtime Calculator</a>
+        <a href="/ai-automation-calculator">AI Automation Calculator</a>
+        <a href="/business-continuity-plan">Continuity Plan Template</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>
