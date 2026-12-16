@@ -286,6 +286,32 @@ import entity as _entity
 PROVIDER = dict(_entity.organization(), areaServed=AREA_SERVED)
 
 
+# Shared "probably not the right fit" column, used when a page gives only the
+# "good fit" list. Four items so the two boxes stay the same height.
+NOT_FIT = [
+    "You have fewer than six people. A full managed service is usually more than you need.",
+    "You only want the cheapest break-fix support and nothing more.",
+    "You want a supplier to sell you products rather than a partner to own a plan.",
+    "You see IT purely as a cost to cut, not a risk to manage.",
+]
+
+
+def fit_lists(p):
+    """(yes, no) lists for the fit check. Accepts either a (yes, no) pair or a
+    flat list of 'good fit' strings. A flat list used to be iterated as if it
+    were the pair, which printed one character per bullet; fail the build
+    rather than let that ship again."""
+    fit = p['fit']
+    if all(isinstance(x, str) for x in fit):
+        yes, no = list(fit), NOT_FIT
+    else:
+        yes, no = fit
+    for side in (yes, no):
+        assert side and all(isinstance(x, str) and len(x) > 3 for x in side), \
+            f"{p['slug']}: fit must be a list of sentences, got {side!r}"
+    return yes, no
+
+
 def build_service(p, cards):
     trail = p['trail']
     schema = [
@@ -374,8 +400,9 @@ def build_service(p, cards):
 ''')
     # fit
     if p.get('fit'):
-        yes = ''.join(f'<li>{x}</li>' for x in p['fit'][0])
-        no = ''.join(f'<li>{x}</li>' for x in p['fit'][1])
+        yes_items, no_items = fit_lists(p)
+        yes = ''.join(f'<li>{x}</li>' for x in yes_items)
+        no = ''.join(f'<li>{x}</li>' for x in no_items)
         o.append(f'''<section class="blk"><div class="wrap">
   <div class="label">Is it right for you?</div>
   <h2 class="h2">An honest fit check</h2>
