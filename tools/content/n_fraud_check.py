@@ -231,6 +231,62 @@ CHECK = STYLE + '<form class="pfc" id="pfc" onsubmit="return false" aria-label="
 '''
 
 
+CARD = r'''
+<style>
+.fhc-dl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem}
+.fhc-dl h3{margin:0 0 .4rem}
+.fhc-dl .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
+.fhc-dl input{width:100%;padding:.65rem .75rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit}
+.fhc-dl button{background:var(--accent-green);color:#fff;border:0;border-radius:6px;padding:.75rem 1.4rem;font:inherit;font-weight:600;cursor:pointer}
+.fhc-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.fhc-files{display:none;margin-top:1rem}
+.fhc-files a{display:inline-block;margin:.3rem 1rem .3rem 0;font-weight:600}
+.fhc-dl ul{margin:.6rem 0 0 1.1rem;font-size:.93rem}
+@media(max-width:600px){.fhc-dl{padding:1.1rem}}
+</style>
+<p>When money goes missing, people panic and lose the first hour working out who to call. Give your finance team the answer in advance: a one-page card with the six steps, space for your own bank, Garda station, IT provider and insurer, and room for your logo at the top. Print it and pin it up beside whoever makes payments.</p>
+<div class="fhc-dl" id="fhc-dl">
+  <h3>Free first-hour fraud card</h3>
+  <p style="margin:0;font-size:.95rem">One page, in Word to add your logo and numbers, or PDF to print as it is.</p>
+  <ul>
+    <li>The six things to do in the first hour, in order</li>
+    <li>Space for your bank&rsquo;s fraud line, Garda station, IT provider and insurer</li>
+    <li>A line that tells staff nobody will be blamed for raising the alarm</li>
+  </ul>
+  <form id="fhc-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" required>
+      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company" autocomplete="organization">
+    </div>
+    <div class="fhc-hp" aria-hidden="true"><label for="fhc-web">Leave this field empty</label>
+      <input type="text" id="fhc-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="First-hour fraud card download">
+    <button type="submit">Get the card &rarr;</button>
+    <p style="font-size:.8rem;color:var(--text-muted);margin:.6rem 0 0">The download links appear straight away. Ethan may email once to ask if it helped. No sales sequence.</p>
+  </form>
+  <div class="fhc-files" id="fhc-files" aria-live="polite">
+    <p style="margin:0 0 .3rem"><strong>Here you go.</strong> Download whichever suits you:</p>
+    <a href="/assets/downloads/first-hour-fraud-card.docx" download onclick="trackEvent('file_download',{file:'fraud-card-docx'})">Word, to add your logo (.docx)</a>
+    <a href="/assets/downloads/first-hour-fraud-card.pdf" download onclick="trackEvent('file_download',{file:'fraud-card-pdf'})">PDF to print (.pdf)</a>
+  </div>
+</div>
+<script>
+(function(){
+  var started = Date.now(), f = document.getElementById('fhc-form'), files = document.getElementById('fhc-files');
+  function show(){ f.style.display = 'none'; files.style.display = 'block'; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (f._gotcha.value || Date.now() - started < 4000) { show(); return; }
+    if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
+    var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
+    fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'fraud-card'}); });
+  });
+})();
+</script>
+'''
+
 PAGES = [
 dict(
     kind='article', slug='payment-fraud-check',
@@ -250,7 +306,7 @@ dict(
         'provider': {'@id': 'https://dividendit.com/#org'},
     }],
     h1='Payment fraud check: <em>how easy would it be to steal a payment from you?</em>',
-    sub='The hype around cyber attacks is real, but panic does not help. Manage it like any other business risk: understand what could happen to you, then close the gaps that matter most. Payment fraud is the one that reaches almost every business, so start here. Ten questions, about three minutes, and you get a score and your three most important fixes straight away. Your answers are not stored.',
+    sub='The hype around cyber attacks is real, but panic does not help. Manage it like any other business risk: understand what could happen to you, then close the gaps that matter most. Payment fraud is the one that reaches almost every business, so start here. Ten questions, about three minutes, and you get a score and your three most important fixes straight away. Your answers are not stored. Want the first-hour card for your finance team? <a href="#card">Jump to the free download</a>.',
     sections=[
         ('why', 'Why payment fraud is the place to start', '''
 <p>Every week brings news of another big company being breached. What gets stolen is usually personal data: names, email addresses, phone numbers, account details. Some of it is ours, and some of it belongs to our customers and suppliers.</p>
@@ -282,8 +338,9 @@ dict(
 '''),
         ('already', 'If money has already gone', '''
 <p>Stop here and ring your bank&rsquo;s 24-hour fraud line. Ask them to recall the payment and contact the receiving bank. Then report it to the Garda and get a reference number. Hours matter: the sooner the bank hears, the better the chance of getting money back.</p>
-<p>Then work through <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+<p>Keep the six first-hour steps where finance can see them with our <a href="#card">free first-hour fraud card</a> below. Then work through <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
 '''),
+        ('card', 'Free first-hour card for your finance team', CARD),
     ],
     faqs=[
         ('How do I check if my business is vulnerable to payment fraud?', 'Ask whether a fraudster could change where a payment goes without anyone checking. The key controls are calling back on a known number before paying a new account, a second approver for new payees and large payments, and multi-factor sign-in on every mailbox. This free check scores your business on ten controls in about three minutes.'),
