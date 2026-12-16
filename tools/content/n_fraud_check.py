@@ -306,7 +306,7 @@ dict(
         'provider': {'@id': 'https://dividendit.com/#org'},
     }],
     h1='Payment fraud check: <em>how easy would it be to steal a payment from you?</em>',
-    sub='The hype around cyber attacks is real, but panic does not help. Manage it like any other business risk: understand what could happen to you, then close the gaps that matter most. Payment fraud is the one that reaches almost every business, so start here. Ten questions, about three minutes, and you get a score and your three most important fixes straight away. Your answers are not stored.',
+    sub='The hype around cyber attacks is real, but panic does not help. Manage it like any other business risk: understand what could happen to you, then close the gaps that matter most. Payment fraud is the one that reaches almost every business, so start here. Ten questions, about three minutes, and you get a score and your three most important fixes straight away. Your answers are not stored. Want the first-hour card for your finance team? <a href="#card">Jump to the free download</a>.',
     sections=[
         ('why', 'Why payment fraud is the place to start', '''
 <p>Every week brings news of another big company being breached. What gets stolen is usually personal data: names, email addresses, phone numbers, account details. Some of it is ours, and some of it belongs to our customers and suppliers.</p>
@@ -338,7 +338,7 @@ dict(
 '''),
         ('already', 'If money has already gone', '''
 <p>Stop here and ring your bank&rsquo;s 24-hour fraud line. Ask them to recall the payment and contact the receiving bank. Then report it to the Garda and get a reference number. Hours matter: the sooner the bank hears, the better the chance of getting money back.</p>
-<p>Then work through <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+<p>Keep the six first-hour steps where finance can see them with our <a href="#card">free first-hour fraud card</a> below. Then work through <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
 '''),
         ('card', 'Free first-hour card for your finance team', CARD),
     ],
