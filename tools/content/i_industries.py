@@ -466,65 +466,137 @@ ind('it-support-nonprofits', 'Non-Profits and Social Enterprises',
 ]
 
 
+# Who We Serve hub (rewritten 16 Dec 2026). Leads with the owner-shareholder
+# and Dividend IT's why / how / what, then the industries. Every grid is even
+# (two equal columns, three equal cards, eight tiles in two rows of four).
+_GC_SVG = (
+    '<svg class="gc-fig" viewBox="0 0 320 320" role="img" aria-labelledby="gc-t gc-d">'
+    '<title id="gc-t">Why, how and what</title>'
+    '<desc id="gc-d">Three circles, one inside the other. Why sits at the centre, how around it, and what on the outside.</desc>'
+    '<circle cx="160" cy="160" r="152" fill="#e8f4ef" stroke="#b7dac9" stroke-width="2"/>'
+    '<circle cx="160" cy="160" r="104" fill="#b7dac9"/>'
+    '<circle cx="160" cy="160" r="56" fill="#2d6a4f"/>'
+    '<g font-family="DM Sans, sans-serif" font-weight="700" font-size="15" letter-spacing="2.5" text-anchor="middle">'
+    '<text x="160" y="165" fill="#ffffff">WHY</text>'
+    '<text x="160" y="87" fill="#1a1917">HOW</text>'
+    '<text x="160" y="35" fill="#2d6a4f">WHAT</text>'
+    '</g></svg>')
+
+_FIT = '''<section class="blk"><div class="wrap">
+  <div class="head-c"><h2 class="h2">The owner we work for</h2>
+  <p class="intro">You have spent twenty or thirty years building something real. Now you are starting to think about what happens next: a sale, a management buyout or handing it to the next generation. Your technology has grown up alongside the business, one decision at a time, and nobody has ever looked at it the way a buyer will.</p></div>
+  <div class="fit fit-even">
+    <div class="yes"><h3>We are probably right for you if</h3><ul>
+      <li>You own all or part of a business of roughly 10 to 150 people.</li>
+      <li>You expect to sell, hand over or step back within the next ten years.</li>
+      <li>Nobody senior owns IT, or one person does it on top of their real job.</li>
+      <li>You want straight answers about risk, without the jargon or the scare stories.</li>
+    </ul></div>
+    <div class="no"><h3>We are probably not right for you if</h3><ul>
+      <li>You have fewer than about ten people. The economics rarely work for either side.</li>
+      <li>You have well over 150 people. You are usually better off hiring an IT lead and keeping a provider behind them.</li>
+      <li>You only want the cheapest break-fix support and nothing more.</li>
+      <li>You want a supplier to sell you products rather than a partner to own a plan.</li>
+    </ul></div>
+  </div>
+</div></section>
+'''
+
+_GOLDEN = '''<section class="blk alt" id="why"><div class="wrap">
+  <div class="head-c"><h2 class="h2">Why we do this, how we do it and what we do</h2>
+  <p class="intro">Most IT providers start with what they sell. We start with why we exist, because that decides every piece of advice we give you. The story behind it is on our <a href="/about">about page</a>.</p></div>
+  ''' + _GC_SVG + '''
+  <div class="grid3 g3s">
+    <div class="card gc-card"><span class="k">Why</span><h3>You should get the full value of what you built</h3>
+      <p>We believe the owner who spent decades building a business should get the full value of it when they step away.</p>
+      <p>Too many never do. A risk nobody was watching takes it from them, or quietly takes it off the price.</p></div>
+    <div class="card gc-card"><span class="k">How</span><h3>We run technology the way an owner would</h3><ul>
+      <li>We answer to the owner, not the IT manager, in plain English.</li>
+      <li>We manage cyber as a business risk, with a recognised framework (NIST), not with fear.</li>
+      <li>We judge every decision twice: what it costs, and what it does to what the business is worth.</li>
+      <li>We have no product to push. Cloud, on site or a mix, whatever suits you.</li>
+    </ul></div>
+    <div class="card gc-card"><span class="k">What</span><h3>IT, AI and cyber security for owner-led businesses</h3><ul>
+      <li><a href="/fully-managed-it">Managed</a> or <a href="/co-managed-it">co-managed</a> IT support</li>
+      <li><a href="/outsourced-cyber">Outsourced cyber security</a> and a <a href="/vciso">virtual CISO</a></li>
+      <li><a href="/it-strategy">IT strategy</a> and <a href="/ai-for-business">AI for business</a></li>
+      <li><a href="/ma-it-due-diligence">IT</a> and <a href="/ma-cyber-due-diligence">cyber due diligence</a> when you buy or sell</li>
+    </ul></div>
+  </div>
+</div></section>
+'''
+
+_BUYER = '''<section class="blk"><div class="wrap">
+  <div class="head-c"><h2 class="h2">What a buyer will ask about your IT</h2>
+  <p class="intro">When you come to sell, a buyer and their advisers look at your technology the way they look at your accounts. Their questions come down to three things, and they are the same three ways a cyber attack hurts a business.</p></div>
+  <div class="grid3 g3s">
+    <div class="card"><span class="tick">1</span><h3>Can the business keep trading?</h3>
+      <p>If your systems were locked tomorrow, how long before orders, production or client work stopped, and how quickly could you recover? The <a href="/downtime-calculator">downtime calculator</a> puts a figure on it.</p></div>
+    <div class="card"><span class="tick">2</span><h3>Is the data under control?</h3>
+      <p>Where customer, staff and financial data lives, who can reach it, and what you would have to report if it leaked. Our guide to <a href="/data-breach-notification">data breach notification</a> covers the rules.</p></div>
+    <div class="card"><span class="tick">3</span><h3>Could money go to the wrong account?</h3>
+      <p>Payment fraud is the one cyber risk every business shares. Ten quick questions in the <a href="/payment-fraud-check#check">payment fraud check</a> show how exposed you are.</p></div>
+  </div>
+  <p class="after">None of this calls for panic. It calls for someone to manage it as a business risk, with a framework a buyer will recognise, long before the sale. Our guide, <a href="/cyber-risk-management">Cyber Risk Without the Panic</a>, sets out how.</p>
+</div></section>
+'''
+
+_TABLE = '''<div class="narrow ind-table">
+  <h3 class="h3">What changes from one industry to another</h3>
+  <p>The technology underneath is largely the same everywhere. What changes is what an outage costs, which data carries an obligation and when in the year nothing can go wrong. That decides what we protect first.</p>
+  <div class="cmp-wrap"><table class="cmp">
+    <thead><tr><th scope="col">Industry</th><th scope="col">What must not stop</th><th scope="col">What we protect first</th></tr></thead>
+    <tbody>
+      <tr><td data-label="Industry"><a href="/it-support-distribution">Distribution and wholesale</a></td><td data-label="What must not stop">Orders going in and stock moving</td><td data-label="What we protect first">Email, ERP and the EDI links to customers</td></tr>
+      <tr><td data-label="Industry"><a href="/it-support-manufacturing">Manufacturing</a></td><td data-label="What must not stop">The production run, across every shift</td><td data-label="What we protect first">Production systems and the design library</td></tr>
+      <tr><td data-label="Industry"><a href="/it-support-fmcg">FMCG and food</a></td><td data-label="What must not stop">Supply to the retailer at seasonal peaks</td><td data-label="What we protect first">Ordering, traceability and audit records</td></tr>
+      <tr><td data-label="Industry"><a href="/it-support-financial-services">Financial services and wealth</a></td><td data-label="What must not stop">Client trust</td><td data-label="What we protect first">Mailboxes, client data and payment instructions</td></tr>
+      <tr><td data-label="Industry"><a href="/it-support-medical">Medical and life sciences</a></td><td data-label="What must not stop">Patient care, and the clock on breach notification</td><td data-label="What we protect first">Patient and clinical data</td></tr>
+      <tr><td data-label="Industry"><a href="/it-support-hospitality">Hotels and hospitality</a></td><td data-label="What must not stop">The guest experience at every property</td><td data-label="What we protect first">Guest WiFi, bookings and access across the group</td></tr>
+      <tr><td data-label="Industry"><a href="/it-support-nonprofits">Non-profits</a></td><td data-label="What must not stop">Funder and donor confidence</td><td data-label="What we protect first">Beneficiary and donor data</td></tr>
+    </tbody>
+  </table></div>
+  <p>Whatever the industry, every client gets the same baseline: a service desk, monitoring and patching, a security standard aligned to the NIST Cybersecurity Framework, backup and recovery that has actually been tested, and a named person who owns the plan rather than just the tickets. Pricing is per user, per month, with tools included, on a rolling monthly contract.</p>
+</div>
+'''
+
 PAGES.append(dict(
     kind='hub', slug='who-we-serve',
     faqs=[
-        ("Why does the industry matter for IT support?",
-         "Because the thing that must not stop is different in each one. In distribution it is the order going in. In manufacturing it is the production run. In financial services it is client data and payment instructions. That changes what gets protected first, when maintenance can happen, and what the cover has to look like."),
+        ("Who does Dividend IT work for?",
+         "Owners and shareholders of businesses with roughly 10 to 150 people in Ireland and the UK, most often people who have spent decades building the business and expect to sell, hand over or step back within the next ten years. We answer to the owner, not the IT manager."),
+        ("Why does IT matter when you sell a business?",
+         "Because a buyer checks it. They want to know the business can keep trading if its systems fail, that its data is under control and that money cannot be diverted by fraud. Problems found late in a sale tend to slow the deal or come off the price, so it pays to fix them years before."),
+        ("What is Dividend IT's why, how and what?",
+         "Why: the owner who spent decades building a business should get its full value when they step away. How: we answer to the owner in plain English, manage cyber as a business risk with the NIST framework, and judge every technology decision by its cost and its effect on value. What: outsourced IT, AI and cyber security for owner-led businesses."),
+        ("Does the industry matter for IT support?",
+         "Yes, because the thing that must not stop is different in each one. In distribution it is the order going in. In manufacturing it is the production run. In financial services it is client data and payment instructions. That changes what gets protected first, when maintenance can happen and what the cover has to look like."),
         ("Do you only work with those industries?",
-         "No. Those are the sectors where we have done the most work and where the argument differs enough to be worth writing down separately. We work with businesses of roughly 10 to 150 people more generally."),
+         "No. They are the sectors we know best and where the argument differs enough to write down separately. The real test is whether you have between 10 and 150 people, no IT function of your own, and technology that has quietly become a risk rather than an advantage."),
         ("What size of business do you work with?",
          "Roughly 10 to 150 people, with the strongest fit between about 10 and 50. Below that the economics rarely work for either side. Above it, you are often better off hiring internally and keeping a provider behind that person."),
     ],
-    card_kind='Industries', card_title='Who We Serve',
-    card_desc='The sectors we work in, and what is different about each one.',
-    title="Who We Serve: Industries We Support",
-    meta="Industry IT support from Dividend IT: distribution, manufacturing, FMCG, financial services, medical, hotels and non-profits, and what is different about each.",
+    card_kind='Who We Serve', card_title='Who We Serve',
+    card_desc='The business owners we work for, why we do it, and the industries we know best.',
+    title="Who We Serve: IT and Cyber Security for Business Owners",
+    meta="Dividend IT works for owners of businesses with 10 to 150 people who want full value for what they built: IT, AI and cyber security, run the way an owner would.",
     eyebrow='Who We Serve',
-    h1='Who we <em>serve</em>',
-    sub='The argument for outsourcing IT is not the same in a factory as it is in a wealth management firm. These pages say what is actually different about each sector rather than repeating the same promises. We group them by how the organisation runs: supply chain operators, trust-based firms, multi-site groups such as hotels, and mission-funded non-profits.',
+    h1='For the owner who built the business and wants its <em>full value</em>',
+    sub='We work for business owners and shareholders, usually people who have put decades into a company of 10 to 150 people and are starting to think about selling it or handing it on. We run IT, AI and cyber security so they protect what you have built and stand up when a buyer looks closely.',
     trail=[('Who We Serve', '/who-we-serve')],
-    body=[
-        ("Why industry changes what good IT looks like",
-         ["The technology underneath is largely the same from one business to the next. What changes is what an outage costs, which data carries an obligation, who is allowed to ask you hard questions about your security, and when in the year you cannot afford anything to go wrong.",
-          "Those four things decide how IT should be designed and when work can be done. An IT provider who does not know them will sell you a competent service that is wrong for your business, and you will only find out on your worst week.",
-          "We group the industries we work in by operating model, because that is what decides the design: supply chain operators (distribution, manufacturing, FMCG), trust-based firms (financial services, medical), multi-site operators (hotels and hospitality) and mission-funded organisations (non-profits and social enterprises). Those are the industries where the question is not whether technology works, but whether it holds when the business is under load."]),
-        ("What every client gets, whatever the industry",
-         ["The baseline does not move. Service desk, monitoring and patching, a security standard aligned to the NIST Cybersecurity Framework, backup and recovery that has actually been tested, and a named person who owns the plan rather than just the tickets.",
-          "Pricing is per user, per month, with tools included, on a rolling monthly contract. That is the same whether you run a warehouse or a wealth management firm.",
-          "Cyber risk is the same in every sector, too. Our <a href=\"/cyber-risk-management\">business owner&rsquo;s guide to managing cyber risk</a> sets out the six steps in plain English, and the <a href=\"/cyber-risk-calculator\">cyber risk calculator</a> puts a number on what an attack would cost you."]),
-        ("What changes from one industry to another",
-         ["In distribution and wholesale, an outage is not an inconvenience: the order is not placed and the shelf stays empty. Work gets planned around the order cycle, not around our calendar.",
-          "In manufacturing, production cannot stop for a patch window, and the design library is the most valuable thing you own. Cover has to span shifts rather than office hours.",
-          "In financial services, a compromised mailbox is not an IT incident, it is a client trust incident, and you are judged on how fast you can prove what happened.",
-          "In medical and life sciences, patient data carries the highest obligation of anything we handle, and the clock on notifying a breach starts whether or not you have noticed it.",
-          "In FMCG and food, the retailer's calendar is the real calendar, seasonal peaks are unforgiving, and traceability has to survive an audit.",
-          "In hotels and hospitality, guests judge the WiFi before the room, and managers moving between properties need to connect anywhere in the group without asking.",
-          "In non-profits, every euro of IT spend is read as overhead by funders, while beneficiary data needs the same protection as any bank's client records.",
-          "The pages below set out each of these honestly, including where we would tell you we are not the right fit."]),
-        ("If your industry is not listed",
-         ["These are the industries we know best, not the only ones we work in. The test is not your sector, it is whether you have between 10 and 150 people, no real IT function of your own, and technology that has quietly become a risk rather than an advantage.",
-          "There are industries we do not take on, and we will say so early rather than waste your time."]),
-    ],
+    blocks=[_FIT, _GOLDEN, _BUYER],
     groups=[
-        ('Supply chain operators', 'Businesses whose product stops moving when IT stops.', [
-            ('it-support-distribution', 'Distribution', True),
-            ('it-support-manufacturing', 'Manufacturing', False),
-            ('it-support-fmcg', 'FMCG & Food', False),
-        ]),
-        ('Trust-based firms', 'Businesses where a breach damages confidence before it damages operations.', [
-            ('it-support-financial-services', 'Financial & Wealth', True),
-            ('it-support-medical', 'Medical & Life Sciences', False),
-        ]),
-        ('Multi-site operators', 'Groups run from a central office, with a small team of managers at every site.', [
-            ('it-support-hospitality', 'Hotels & Hospitality', True),
-        ]),
-        ('Mission-funded organisations', 'Organisations where every euro of overhead answers to a funder.', [
-            ('it-support-nonprofits', 'Non-Profits', True),
-        ]),
-        ('Whatever your industry: cyber risk', 'Every sector above shares one risk. Start with what an attack would cost you, then manage it like any other business risk.', [
-            ('cyber-risk-management', '18 min read', True),
-            ('cyber-risk-calculator', 'Calculator', False),
-        ]),
+        ('The industries we know best',
+         'Grouped by how the business runs: supply chain operators, trust-based firms, multi-site groups and mission-funded organisations. Cyber risk is shared by all of them.',
+         [('it-support-distribution', 'Supply chain', False),
+          ('it-support-manufacturing', 'Supply chain', False),
+          ('it-support-fmcg', 'Supply chain', False),
+          ('it-support-financial-services', 'Trust-based', False),
+          ('it-support-medical', 'Trust-based', False),
+          ('it-support-hospitality', 'Multi-site', False),
+          ('it-support-nonprofits', 'Mission-funded', False),
+          ('cyber-risk-management', 'Every industry', False)],
+         'n4',
+         '<p class="after c">If your industry is not listed, that is not a no. These are the sectors we know best, not the only ones we work in.</p>' + _TABLE),
     ],
 ))
