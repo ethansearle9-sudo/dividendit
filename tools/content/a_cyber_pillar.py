@@ -31,7 +31,7 @@ PAGES = [dict(
 <div class="note"><p><strong>If you think something is wrong right now,</strong> stop reading this and go to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p></div>
 '''),
         ('controls', 'The handful of controls that stop most of it', '''
-<p>You do not need fifty security products. For a business of 10 to 150 people, eight controls, properly run, deal with the large majority of real-world risk. The words "properly run" matter: most businesses that get hurt had some of these in place on paper.</p>
+<p>You do not need fifty security products. For a business of six people or more, eight controls, properly run, deal with the large majority of real-world risk. The words "properly run" matter: most businesses that get hurt had some of these in place on paper.</p>
 <ol>
 <li><strong>Multi-factor sign-in on everything.</strong> A password alone is no longer protection. Every email account, remote access tool and finance system should ask for a second proof of identity, ideally an app or a physical key rather than a text message.</li>
 <li><strong>Protected email.</strong> Filtering that catches fake senders and malicious links, warnings on external emails, and the email authentication records (SPF, DKIM and DMARC) that stop criminals sending email that looks like it comes from you.</li>
