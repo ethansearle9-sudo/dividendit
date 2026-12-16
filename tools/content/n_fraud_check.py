@@ -33,7 +33,7 @@ QUESTIONS = [
      'Run a 30-minute session with real examples, then repeat it every year and whenever a new person joins finance.'),
     ('dmarc', 'Technology', 8,
      'Is your email domain protected so criminals cannot send emails that look exactly like they come from you?',
-     'Without this protection, anyone can send email from your exact address to your customers and ask them to pay a new account.',
+     'Without this protection, anyone can send email from your exact address to your customers and ask them to pay a new account. Roughly three in four Irish domains still lack it in full.',
      'Ask your IT provider to set SPF, DKIM and DMARC on your domain, with DMARC set to quarantine or reject.'),
     ('supplierlock', 'Finance', 8,
      'Can only one or two named people change supplier bank details in your accounts and banking systems?',
@@ -257,6 +257,7 @@ dict(
 <p>Criminals use that data to pretend to be someone you trust: a supplier asking you to pay a new account, your bank, or your own managing director asking for an urgent transfer. This is social engineering. Email, a phone call or a text is just how the request arrives. The goal is the same each time: get you to send money to the wrong place.</p>
 <p>What a breach does to your business depends on what kind of business you run. A firm that ships stock every day is hit hardest by not being able to trade. A firm that holds client records faces regulators and its reputation. Payment fraud is different, because it reaches everyone. So the first step is simple: look after the money and don&rsquo;t get caught. For the wider picture, see our <a href="/cyber-risk-management">business owner&rsquo;s guide to managing cyber risk</a>.</p>
 <p>Stopping payment fraud takes two halves working together. On the technical side, email security that checks who is really sending, and spots when they behave out of character, stops a lot of impersonation before it reaches anyone. On the finance side, the controls stop a payment even when a convincing fake gets through. This check covers both.</p>
+<p>The quickest technical win is domain protection, known as DMARC. Without it, anyone can send email that looks exactly like it comes from your address, and your customers and suppliers can&rsquo;t tell the difference. Fixing it is usually a quick job for your IT provider, yet roughly three in four Irish domains still have no DMARC policy that actually blocks fake email (<a href="https://dmarcdkim.com/dmarc-adoption/ireland/november-2026" rel="noopener" target="_blank">DMARC adoption in Ireland, November 2026</a>). Question 7 below checks yours.</p>
 '''),
         ('check', 'Take the payment fraud check', CHECK),
         ('myths', 'Two things owners tell themselves', '''
