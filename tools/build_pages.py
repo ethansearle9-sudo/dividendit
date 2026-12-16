@@ -242,13 +242,13 @@ MID_CTA = {
                        'Twenty minutes with someone who has handled it before. We will tell you what to check first.'),
     'Fraud guide': ('Not sure your payment process would catch this?',
                     'Twenty minutes to walk through how money leaves your business and where it could be diverted.'),
-    'Owner guide': ('Want a second opinion on your own numbers?',
-                    'Twenty minutes on what a buyer would see in your business and what would move the price.'),
+    'Owner guide': ('How would your IT and security look to a buyer?',
+                    'Twenty minutes with your IT and cyber partner: what is exposed, what is costing you, and what to fix first. No jargon, no obligation.'),
 }
 
 
 def mid_cta(p):
-    h, t = MID_CTA.get(p.get('card_kind'), ('Would a straight answer on your own setup help?',
+    h, t = p.get('mid_cta_text') or MID_CTA.get(p.get('card_kind'), ('Would a straight answer on your own setup help?',
                                            'Twenty minutes, no jargon, no obligation. You leave knowing what to fix first.'))
     return f'''<aside class="mid-cta" aria-label="Book a call"><div class="wrap"><div class="narrow">
   <p class="mid-cta-h">{h}</p><p>{t}</p>
