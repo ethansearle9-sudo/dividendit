@@ -205,9 +205,9 @@ CHECK = STYLE + '<form class="pfc" id="pfc" onsubmit="return false" aria-label="
       + '<h4>Close these gaps, in this order</h4>' + fixes
       + '<h4>If money has already gone: the first hour</h4><ol>'
       + '<li><strong>Ring your bank&rsquo;s 24-hour fraud line now.</strong> Ask them to recall the payment and alert the receiving bank. Minutes count.</li>'
+      + '<li><strong>Call whoever leads your security,</strong> your IT provider or virtual chief information security officer (vCISO). They will help you handle the Garda, the press and your insurer.</li>'
       + '<li><strong>Report it to the Garda</strong> at your local station and get a reference number. Your bank and insurer will ask for it.</li>'
-      + '<li><strong>Do not delete anything.</strong> Keep the emails, invoices and bank records exactly as they are.</li>'
-      + '<li><strong>Change the password and sign out every session</strong> on any mailbox that may be involved, and check it for forwarding rules.</li>'
+      + '<li><strong>Lock down the mailbox, but delete nothing.</strong> Change the password, sign out every session and check for forwarding rules. Keep the emails, invoices and bank records exactly as they are.</li>'
       + '<li><strong>Phone the real supplier or customer</strong> on a number you trust, so they can check their own systems.</li>'
       + '<li><strong>Tell your insurer</strong> the same day. Some policies only pay if they hear quickly.</li></ol>'
       + '<p style="margin-top:1.2rem"><button type="button" onclick="window.print()">Print or save as PDF</button></p>';
@@ -244,13 +244,13 @@ CARD = r'''
 .fhc-dl ul{margin:.6rem 0 0 1.1rem;font-size:.93rem}
 @media(max-width:600px){.fhc-dl{padding:1.1rem}}
 </style>
-<p>When money goes missing, people panic and lose the first hour working out who to call. Give your finance team the answer in advance: a one-page card with the six steps, space for your own bank, Garda station, IT provider and insurer, and room for your logo at the top. Print it and pin it up beside whoever makes payments.</p>
+<p>When money goes missing, people panic and lose the first hour working out who to call. Give your finance team the answer in advance: a one-page card with the six steps, space for your own bank, Garda station, IT provider or vCISO, and insurer, and room for your logo at the top. Print it and pin it up beside whoever makes payments.</p>
 <div class="fhc-dl" id="fhc-dl">
   <h3>Free first-hour fraud card</h3>
   <p style="margin:0;font-size:.95rem">One page, in Word to add your logo and numbers, or PDF to print as it is.</p>
   <ul>
     <li>The six things to do in the first hour, in order</li>
-    <li>Space for your bank&rsquo;s fraud line, Garda station, IT provider and insurer</li>
+    <li>Space for your bank&rsquo;s fraud line, Garda station, IT provider or vCISO, and insurer</li>
     <li>A line that tells staff nobody will be blamed for raising the alarm</li>
   </ul>
   <form id="fhc-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
