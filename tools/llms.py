@@ -52,7 +52,7 @@ for loc in locs:
 
 out = ['# Dividend IT', '',
        '> Outsourced IT support and cyber security for business owners and shareholders of companies '
-       'with roughly 10 to 150 people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK '
+       'with six or more people, in Ireland (Dublin, Limerick, Galway, Ennis and Shannon) and the UK '
        '(Winchester and Hampshire). Founded by Ethan Searle. Written for '
        'the person who signs the cheque: what technology costs, what it risks, and what it does to the '
        'value of the business.', '',
