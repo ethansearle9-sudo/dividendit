@@ -577,6 +577,13 @@ textarea.cap-in{min-height:130px;resize:vertical}
 
 
 /* Contact page */
+.mail-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin:0}
+.mail-grid div{background:var(--cream,#f8f8f6);border:1px solid var(--hairline,#e2e0dc);border-radius:var(--r-md,8px);padding:0.75rem 0.9rem}
+.mail-grid dt{font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink,#1a1917);margin-bottom:0.2rem}
+.mail-grid dd{margin:0}
+.mail-grid a{font-size:0.88rem;font-weight:600;color:var(--forest,#2d6a4f);text-decoration:none;overflow-wrap:anywhere}
+.mail-grid a:hover{text-decoration:underline}
+@media(max-width:520px){.mail-grid{grid-template-columns:1fr}}
 .loc-intro{font-size:var(--text-sm);color:var(--ink-muted);line-height:1.65;max-width:640px;margin-bottom:var(--s3)}
 .loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
 .loc-card{margin-bottom:0}
@@ -794,7 +801,12 @@ textarea.cap-in{min-height:130px;resize:vertical}
       <div class="c-opt reveal">
         <h3>Email</h3>
         <p>Prefer to write? We reply within one business day.</p>
-        <a href="mailto:info@dividendit.com" class="go-link">info@dividendit.com</a>
+        <dl class="mail-grid">
+          <div><dt>General enquiries</dt><dd><a href="mailto:info@dividendit.com">info@dividendit.com</a></dd></div>
+          <div><dt>New business</dt><dd><a href="mailto:sales@dividendit.com">sales@dividendit.com</a></dd></div>
+          <div><dt>Existing clients</dt><dd><a href="mailto:support@dividendit.com">support@dividendit.com</a></dd></div>
+          <div><dt>Accounts</dt><dd><a href="mailto:accounts@dividendit.com">accounts@dividendit.com</a></dd></div>
+        </dl>
       </div>
     </div>
     <div class="cap-form-wrap reveal" style="background:var(--cream);border-color:var(--hairline)">
