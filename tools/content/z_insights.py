@@ -22,6 +22,7 @@ PAGES = [dict(
             ('signs-your-business-has-been-hacked', '8 min read', False),
         ]),
         ('Fraud and email', 'Most losses in smaller businesses start with an email. These guides show how, and what stops it.', [
+            ('business-email-compromise', '9 min read', True),
             ('invoice-fraud', '10 min read', False),
             ('payment-fraud-check', 'Free check', False),
             ('how-to-spot-a-phishing-email', '8 min read', False),
