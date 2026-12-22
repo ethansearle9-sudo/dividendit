@@ -11,6 +11,36 @@ business mix, because that is what actually changes the argument for
 outsourcing IT in one place versus another.
 """
 
+# Figure for the Shannon page: where a small supplier sits, and what goes wrong at each link.
+def _row(y, title, risk, own=False):
+    """One link in the chain: who it is on the left, what goes wrong on the right."""
+    fill, stroke, w = ('#e8f4ef', '#2d6a4f', 2) if own else ('#ffffff', '#c9c6c0', 1.25)
+    t = (f'<rect x="8" y="{y}" width="160" height="84" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="{w}"/>'
+         f'<rect x="192" y="{y}" width="160" height="84" rx="8" fill="#fdf6ec" stroke="#d9b98a" stroke-width="1.25"/>'
+         f'<path d="M169 {y + 42}H191" stroke="#8a8780" stroke-width="1.25" stroke-dasharray="4 4"/>')
+    for x, lines in ((88, title), (272, risk)):
+        first = y + 47 - (len(lines) - 1) * 9.5
+        for i, ln in enumerate(lines):
+            bold = x == 88 or i == 0
+            t += (f'<text x="{x}" y="{first + i * 19}" text-anchor="middle" font-size="{14.5 if bold else 13.5}" '
+                  f'font-weight="{600 if bold else 400}" fill="{'#1a1917' if bold else '#3d3c3a'}">{ln}</text>')
+    return t
+
+
+SHANNON_FIG = (
+    '<figure class="fig" style="max-width:480px;margin-left:auto;margin-right:auto;text-align:center">'
+    '<svg viewBox="0 0 360 346" width="100%" style="display:block;min-width:0" role="img" '
+    'aria-label="A small Shannon business sits between its suppliers and its bigger customers, with a different IT risk at each link" '
+    'font-family="DM Sans, Arial, sans-serif"><defs><marker id="arsh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+    'markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs>'
+    '<text x="180" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">What can go wrong at each link</text>'
+    + _row(40, ['Your suppliers'], ['Fake bank details', 'You pay a real invoice', 'to a criminal'])
+    + _row(148, ['Your business'], ['Systems down', 'No orders, dispatch', 'or invoices'], own=True)
+    + _row(256, ['Your bigger', 'customers'], ['A missed order', 'or a security question', 'you cannot answer'])
+    + '<g fill="none" stroke="#8a8780" stroke-width="1.25"><path d="M88 125V146" marker-end="url(#arsh)"/>'
+    '<path d="M88 233V254" marker-end="url(#arsh)"/></g></svg>'
+    '<figcaption>A smaller firm in the middle of the chain carries a different risk on each side.</figcaption></figure>')
+
 PARENT = ('Where We Work', '/where-we-work')
 
 
@@ -165,7 +195,7 @@ loc('it-support-limerick', 'Limerick', 'Ireland',
         ("What does it cost?",
          "Per user, per month, tools included. It depends on headcount and what is already in place. Twenty minutes and a look at your setup gives an honest number, and contracts roll monthly."),
     ],
-    related=['outsourced-it', 'it-support-ennis-shannon', 'do-i-need-an-it-manager', 'it-support-galway'],
+    related=['outsourced-it', 'it-support-shannon', 'it-support-ennis-shannon'],
     cta_h="Twenty minutes on your IT, no pitch",
     cta_p="An honest read on whether your technology is building value or quietly costing you.",
 ),
@@ -235,11 +265,78 @@ loc('it-support-galway', 'Galway', 'Ireland',
     cta_p="An honest read on where you stand, including how you would answer the next supplier questionnaire.",
 ),
 
-loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
-    title="IT Support Ennis and Shannon: Outsourced IT and Security",
-    meta="IT support Clare: outsourced IT and cyber security for Ennis, Shannon and across the county, with cover that does not depend on one person being free.",
-    card_desc="Outsourced IT and security for businesses in Ennis, Shannon and Clare.",
-    h1="IT support Clare, Ennis and Shannon",
+loc('it-support-shannon', 'Shannon', 'Ireland',
+    title="IT Support Shannon: Outsourced IT and Cyber Security",
+    meta="IT support Shannon: outsourced IT and cyber security for owner-led businesses of six people or more in the Free Zone, Smithstown and Shannon town.",
+    card_desc="Outsourced IT and security for owner-led businesses in Shannon and the Free Zone.",
+    h1="IT support Shannon",
+    lead="We provide outsourced IT support and cyber security to Shannon businesses of six people or more, in the Free Zone, Smithstown and the town. Most problems are fixed remotely, and we come on site when hardware needs hands. It is built for the smaller, owner-led firm that supplies, moves goods for or looks after much bigger companies.",
+    glance=[('Who we work with', 'Owner-led Shannon businesses of six people or more'),
+            ('Where', 'Shannon Free Zone, Smithstown, the airport area and Shannon town'),
+            ('Typical businesses', 'Suppliers, transport and distribution, manufacturing, trade services and professional firms'),
+            ('How it works', 'Remote-first support, on site in Shannon when hardware needs hands')],
+    problem_label='The Shannon problem',
+    problem_h="In Shannon, a small firm is often one link in a much bigger company's chain.",
+    problem=[
+        "The business park beside the airport has <a href=\"https://www.clareecho.ie/over-135-acres-still-available-for-development-in-prospering-shannon-airport-business-park/\" target=\"_blank\" rel=\"noopener\">about 300 companies and 10,000 people</a>, according to its owner. About a third of those companies are in aviation. The rest are in life sciences, logistics, automotive and other sectors.",
+        "Around them is the business you may well own: the one that supplies the parts, moves the freight, services the equipment or does the books. Your customers are often larger than you, and they expect you to answer, deliver and invoice on time.",
+        "So an IT problem doesn't stay inside your four walls. If email or the order system is down, a delivery is missed. If a supplier's bank details are changed by a criminal, the money is gone. If a customer sends a security questionnaire, somebody has to answer it properly.",
+        "<strong>You don't need a big company's IT department. You need the basics run properly, by a team, every day.</strong>",
+    ],
+    figure=SHANNON_FIG,
+    included_h="What a Shannon business gets",
+    included=[
+        ("A team that answers", "Your staff contact a service desk, not one person's mobile. Holidays, sick days and resignations stop being your problem."),
+        ("On site when it matters", "Remote first, because it is faster. When hardware needs hands, we come to the Free Zone, Smithstown or the town."),
+        ("Protection against payment fraud", "Mailbox protection, domain protection and a simple call-back rule for changed bank details. Start with the free <a href=\"/payment-fraud-check#check\">payment fraud check</a>."),
+        ("Systems kept running", "Monitoring, patching and backups that are tested by restoring from them, planned around your busiest hours."),
+        ("Help with customer security questions", "We put the controls in place and keep the evidence, so a questionnaire from a bigger customer is a form to fill in and not a scramble."),
+        ("One predictable bill", "Per user, per month, tools included, rolling monthly. No lock-in."),
+    ],
+    steps_h="How we start with a Shannon business",
+    steps=[
+        ("We look first", "A short review of your devices, sign-ins, backups and payment process. You keep the findings either way."),
+        ("We fix the security basics", "Multi-factor sign-in, device protection and a backup proven by restoring from it. Within two weeks."),
+        ("We take over the day to day", "Support, patching, monitoring and chasing vendors. Fully onboarded within 30 days."),
+        ("We report in plain English", "Every month: what happened, what we fixed and what needs a decision from you."),
+    ],
+    value_h="A business that runs on systems, not on you",
+    value_intro="Good IT is one part of a business that works whether or not you are in the building.",
+    value=[
+        ("You get your time back", "Staff ring the service desk instead of you, or the one person who knows how it all works."),
+        ("You are easier to buy from", "Bigger customers prefer suppliers who answer, deliver and can show their security is in order."),
+        ("The knowledge stays in the business", "Passwords, set-up and suppliers are written down, so nobody can walk out the door with them."),
+        ("It holds its value", "Whether you keep it, hand it on or sell it, documented systems are worth more than one person's memory."),
+    ],
+    fit=["You own or run a Shannon business of six people or more.",
+         "A day without email, orders or dispatch would cost you real money.",
+         "Your IT is one person, or whoever happens to be free.",
+         "Bigger customers have started asking about your security."],
+    faqs=[
+        ("Is there an outsourced IT provider near me in Shannon?",
+         "Yes. We support businesses in the Shannon Free Zone, Smithstown, the airport area and Shannon town, and across Clare and Limerick. Most problems are fixed remotely, and we come on site when hardware needs hands."),
+        ("Do you come on site in Shannon?",
+         "Yes. Most problems are fixed remotely because it is faster. When something needs hands on hardware, such as a failed switch or a new office set-up, we come to you."),
+        ("We already have an IT person. Can you work with them?",
+         "Yes. It is called <a href=\"/co-managed-it\">co-managed IT</a>. Your person keeps the day-to-day relationship, and we add cover for leave, specialist security skills and someone to escalate to."),
+        ("Can you help us answer a customer's security questionnaire?",
+         "Yes. We check which controls you have, close the gaps that matter and keep the evidence. We structure security around the NIST Cybersecurity Framework. We do not provide ISO 27001 certification, and we will say so if a customer requires it."),
+        ("What is the biggest cyber risk for a small Shannon business?",
+         "Payment fraud is the one we would check first. A criminal gets into a mailbox or copies a supplier's address, then sends new bank details. Any business that pays suppliers by email is exposed. Before you change bank details, ring the supplier on a number you already have. Our free <a href=\"/payment-fraud-check#check\">payment fraud check</a> shows where you stand."),
+        ("How much does IT support cost in Shannon?",
+         "It is priced per user, per month, with tools included. The figure depends on how many people you have and what is already in place. Our <a href=\"/outsourced-it-cost\">guide to outsourced IT costs</a> explains what moves the price, and contracts roll monthly."),
+    ],
+    related=['payment-fraud-check', 'it-support-ennis-shannon', 'outsourced-it'],
+    cta_h="Twenty minutes on your IT, no pitch",
+    cta_p="An honest read on where you stand and what to fix first, whether or not you work with us.",
+),
+
+loc('it-support-ennis-shannon', 'Ennis', 'Ireland',
+    title="IT Support Ennis and Clare: Outsourced IT and Security",
+    meta="IT support Ennis and Clare: outsourced IT and cyber security across the county, with cover that does not depend on one person being free.",
+    card_title='Ennis and Clare IT Support',
+    card_desc="Outsourced IT and security for businesses in Ennis and across Clare.",
+    h1="IT support Ennis and Clare",
     lead="Clare businesses have fewer credible options than Dublin or Limerick, and the ones they do have are often one person. That is the real exposure here. We support Clare businesses of six people or more across Ennis, Shannon and the Shannon Free Zone, with a full team behind the service rather than a single pair of hands.",
     glance=[('Who we work with', 'Clare businesses of six people or more'),
             ('Where', 'Ennis, Shannon, the Shannon Free Zone and across Clare'),
@@ -248,7 +345,7 @@ loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
     problem_label='The Clare problem',
     problem_h="The choice here is usually one local individual, or a provider two hours away who never comes.",
     problem=[
-        "Clare has more serious industry than its population suggests. The Shannon Free Zone put aviation, aerospace services and manufacturing on the doorstep, and there is a long tail of distribution, hospitality and professional businesses around Ennis.",
+        "Clare has more serious industry than its population suggests. The <a href=\"/it-support-shannon\">Shannon</a> Free Zone put aviation, aerospace services and manufacturing on the doorstep, and there is a long tail of distribution, hospitality and professional businesses around Ennis.",
         "What it does not have is depth of IT provision. The realistic options tend to be a capable local individual who is excellent but is one person, or a larger provider based in Limerick, Galway or Dublin for whom Clare is the edge of the map and site visits keep slipping.",
         "Neither is wrong. Both leave the same gap: when something serious happens outside office hours, or when the one person who knows your systems is unavailable, there is no second line.",
         "<strong>What works here is remote-first support that is genuinely fast, backed by a team, with someone who actually turns up when it matters.</strong>",
@@ -295,7 +392,7 @@ loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
         ("What does it cost?",
          "Per user, per month, with tools included, depending on headcount and what is already in place. Twenty minutes gives an honest number, and contracts roll monthly."),
     ],
-    related=['outsourced-it', 'it-support-limerick', 'do-i-need-an-it-manager', 'invoice-fraud'],
+    related=['outsourced-it', 'it-support-shannon', 'invoice-fraud'],
     cta_h="Twenty minutes on your IT, no pitch",
     cta_p="An honest read on where you stand and what to fix first, whether or not you work with us.",
 ),
@@ -524,17 +621,20 @@ PAGES.append(dict(
           "We are remote first because it is faster. Most issues are resolved before anyone could have reached a car park. When a job genuinely needs hands on hardware, we are on site."]),
         ("What changes from one market to another",
          ["In Dublin the problem is staffing. You are bidding for IT people against multinationals who can pay more than the role is worth to you, so building a team in-house is a fight you lose slowly.",
-          "In Limerick and the Mid-West the bench is shallower, and in Galway the medtech cluster pushes supplier questionnaires down the chain onto companies who have never had to answer them. In Clare the honest problem is that cover often depends on one person being free.",
+          "In Limerick and the Mid-West the bench is shallower, and in Galway the medtech cluster pushes supplier questionnaires down the chain onto companies who have never had to answer them. In Shannon it is being the smaller firm between bigger ones, where one stalled order or one changed bank detail costs real money. In Ennis and the rest of Clare the honest problem is that cover often depends on one person being free.",
           "In London the problem is a provider market built for bigger firms, so an owner-led business ends up as a ticket number. In Edinburgh it is small firms holding client money, investments and legal files, competing with the big institutions for technical staff. In Winchester and across Hampshire the question is paying London rates for provincial service.",
           "Same service, different reason for buying it. The local pages below set out each one plainly."]),
     ],
     groups=[
-        ('Ireland', 'Our home market, and where most of our work is.', [
+        ('Dublin and Galway', 'Two cities, two different reasons to outsource.', [
             ('it-support-dublin', 'Dublin', False),
-            ('it-support-limerick', 'Limerick', False),
             ('it-support-galway', 'Galway', False),
-            ('it-support-ennis-shannon', 'Ennis & Shannon', False),
-        ], 'n4'),
+        ], 'n2'),
+        ('The Mid-West', 'Limerick, Shannon, Ennis and the rest of Clare.', [
+            ('it-support-limerick', 'Limerick', False),
+            ('it-support-shannon', 'Shannon', False),
+            ('it-support-ennis-shannon', 'Ennis & Clare', False),
+        ], 'n3'),
         ('United Kingdom', 'London, Edinburgh and Hampshire, to the same standard as everywhere else.', [
             ('it-support-london', 'London', False),
             ('it-support-edinburgh', 'Edinburgh', False),
