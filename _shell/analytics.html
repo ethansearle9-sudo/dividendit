@@ -1,0 +1,41 @@
+<!-- Who gets counted. Shared by every page; edit _shell/analytics.html only.
+       Not counted, by Google Analytics or HubSpot: browsers that have opened /notme,
+       deploy previews, and automated browsers. See "Own visits" in the README. -->
+  <script>
+    (function(){
+      var q = new URLSearchParams(location.search);
+      var live = /^(www\.)?dividendit\.com$/.test(location.hostname);
+      function get(s, k){ try { return window[s].getItem(k); } catch (e) { return null; } }
+      function set(s, k, v){ try { v === null ? window[s].removeItem(k) : window[s].setItem(k, v); } catch (e) {} }
+
+      var me = /(^|; )ddit_notme=1/.test(document.cookie) || get('localStorage', 'ddit_optout') === '1';
+      if (q.has('notme')) {
+        me = q.get('notme') !== '0';
+        set('localStorage', 'ddit_optout', me ? '1' : null);
+        set('localStorage', 'ddit_notme_at', null);
+        if (!me && live) fetch('/notme?off=1').catch(function(){});
+      }
+      /* Safari wipes anything a script stores after 7 days away from the site, so the
+         lasting record is a cookie set by the server at /notme. Renew it monthly. */
+      if (me && live && Date.now() - (+get('localStorage', 'ddit_notme_at') || 0) > 2592e6) {
+        fetch('/notme').then(function(r){
+          if (r.ok) set('localStorage', 'ddit_notme_at', String(Date.now()));
+        }).catch(function(){});
+      }
+      /* ?testvisit=1 counts an excluded browser until the tab closes, to test a tracked link. */
+      if (q.has('testvisit')) set('sessionStorage', 'ddit_testvisit', '1');
+      var test = q.has('testvisit') || get('sessionStorage', 'ddit_testvisit') === '1';
+
+      var off = !live || navigator.webdriver === true || (me && !test);
+      window.dditNotCounted = off;
+      if (off) {
+        window['ga-disable-G-NRJXMHZ0N7'] = true;
+      } else {
+        var s = document.createElement('script');
+        s.id = 'hs-script-loader';
+        s.async = true;
+        s.src = 'https://js-eu1.hs-scripts.com/149750315.js';
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
