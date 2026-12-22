@@ -115,7 +115,8 @@ CALC = STYLE + r'''
   }
   var f = document.getElementById('dtc'), used = false;
   f.addEventListener('input', calc); f.addEventListener('change', calc);
-  f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } }
+  f.addEventListener('input', track); f.addEventListener('change', track);
   calc();
 })();
 </script>
@@ -159,7 +160,8 @@ DOWNLOAD = STYLE + r'''
     if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
     var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'bcp-template'}); });
+      .then(function(r){ return r.ok; }, function(){ return false; })
+      .then(function(sent){ show(); if (typeof trackEvent === 'function') trackEvent(sent ? 'generate_lead' : 'form_send_failed', {form: 'bcp-template'}); });
   });
 })();
 </script>
