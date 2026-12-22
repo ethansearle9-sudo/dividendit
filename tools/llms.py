@@ -18,7 +18,7 @@ SKIP = set()
 GROUPS = [
     ('Tools', lambda s: 'calculator' in s),
     ('Where we work', lambda s: s.startswith('it-support-') and s.split('it-support-')[1] in
-        ('dublin', 'limerick', 'galway', 'ennis-shannon', 'winchester', 'london', 'edinburgh')),
+        ('dublin', 'limerick', 'galway', 'shannon', 'ennis-shannon', 'winchester', 'london', 'edinburgh')),
     ('Industries', lambda s: s.startswith('it-support-')),
     ('Owner guides and research', lambda s: s in (
         'guide', 'exit-value', 'succession', 'startup-survival', 'own-vs-rent-compute', 'true-cost',

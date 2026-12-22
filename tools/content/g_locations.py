@@ -11,6 +11,36 @@ business mix, because that is what actually changes the argument for
 outsourcing IT in one place versus another.
 """
 
+# Figure for the Shannon page: where a small supplier sits, and what goes wrong at each link.
+def _row(y, title, risk, own=False):
+    """One link in the chain: who it is on the left, what goes wrong on the right."""
+    fill, stroke, w = ('#e8f4ef', '#2d6a4f', 2) if own else ('#ffffff', '#c9c6c0', 1.25)
+    t = (f'<rect x="8" y="{y}" width="160" height="84" rx="8" fill="{fill}" stroke="{stroke}" stroke-width="{w}"/>'
+         f'<rect x="192" y="{y}" width="160" height="84" rx="8" fill="#fdf6ec" stroke="#d9b98a" stroke-width="1.25"/>'
+         f'<path d="M169 {y + 42}H191" stroke="#8a8780" stroke-width="1.25" stroke-dasharray="4 4"/>')
+    for x, lines in ((88, title), (272, risk)):
+        first = y + 47 - (len(lines) - 1) * 9.5
+        for i, ln in enumerate(lines):
+            bold = x == 88 or i == 0
+            t += (f'<text x="{x}" y="{first + i * 19}" text-anchor="middle" font-size="{14.5 if bold else 13.5}" '
+                  f'font-weight="{600 if bold else 400}" fill="{'#1a1917' if bold else '#3d3c3a'}">{ln}</text>')
+    return t
+
+
+SHANNON_FIG = (
+    '<figure class="fig" style="max-width:480px;margin-left:auto;margin-right:auto;text-align:center">'
+    '<svg viewBox="0 0 360 346" width="100%" style="display:block;min-width:0" role="img" '
+    'aria-label="A small Shannon business sits between its suppliers and its bigger customers, with a different IT risk at each link" '
+    'font-family="DM Sans, Arial, sans-serif"><defs><marker id="arsh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" '
+    'markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs>'
+    '<text x="180" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">What can go wrong at each link</text>'
+    + _row(40, ['Your suppliers'], ['Fake bank details', 'You pay a real invoice', 'to a criminal'])
+    + _row(148, ['Your business'], ['Systems down', 'No orders, dispatch', 'or invoices'], own=True)
+    + _row(256, ['Your bigger', 'customers'], ['A missed order', 'or a security question', 'you cannot answer'])
+    + '<g fill="none" stroke="#8a8780" stroke-width="1.25"><path d="M88 125V146" marker-end="url(#arsh)"/>'
+    '<path d="M88 233V254" marker-end="url(#arsh)"/></g></svg>'
+    '<figcaption>A smaller firm in the middle of the chain carries a different risk on each side.</figcaption></figure>')
+
 PARENT = ('Where We Work', '/where-we-work')
 
 
@@ -165,7 +195,7 @@ loc('it-support-limerick', 'Limerick', 'Ireland',
         ("What does it cost?",
          "Per user, per month, tools included. It depends on headcount and what is already in place. Twenty minutes and a look at your setup gives an honest number, and contracts roll monthly."),
     ],
-    related=['outsourced-it', 'it-support-ennis-shannon', 'do-i-need-an-it-manager', 'it-support-galway'],
+    related=['outsourced-it', 'it-support-shannon', 'it-support-ennis-shannon'],
     cta_h="Twenty minutes on your IT, no pitch",
     cta_p="An honest read on whether your technology is building value or quietly costing you.",
 ),
@@ -235,11 +265,78 @@ loc('it-support-galway', 'Galway', 'Ireland',
     cta_p="An honest read on where you stand, including how you would answer the next supplier questionnaire.",
 ),
 
-loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
-    title="IT Support Ennis and Shannon: Outsourced IT and Security",
-    meta="IT support Clare: outsourced IT and cyber security for Ennis, Shannon and across the county, with cover that does not depend on one person being free.",
-    card_desc="Outsourced IT and security for businesses in Ennis, Shannon and Clare.",
-    h1="IT support Clare, Ennis and Shannon",
+loc('it-support-shannon', 'Shannon', 'Ireland',
+    title="IT Support Shannon: Outsourced IT and Cyber Security",
+    meta="IT support Shannon: outsourced IT and cyber security for owner-led businesses of six people or more in the Free Zone, Smithstown and Shannon town.",
+    card_desc="Outsourced IT and security for owner-led businesses in Shannon and the Free Zone.",
+    h1="IT support Shannon",
+    lead="We provide outsourced IT support and cyber security to Shannon businesses of six people or more, in the Free Zone, Smithstown and the town. Most problems are fixed remotely, and we come on site when hardware needs hands. It is built for the smaller, owner-led firm that supplies, moves goods for or looks after much bigger companies.",
+    glance=[('Who we work with', 'Owner-led Shannon businesses of six people or more'),
+            ('Where', 'Shannon Free Zone, Smithstown, the airport area and Shannon town'),
+            ('Typical businesses', 'Suppliers, transport and distribution, manufacturing, trade services and professional firms'),
+            ('How it works', 'Remote-first support, on site in Shannon when hardware needs hands')],
+    problem_label='The Shannon problem',
+    problem_h="In Shannon, a small firm is often one link in a much bigger company's chain.",
+    problem=[
+        "The business park beside the airport has <a href=\"https://www.clareecho.ie/over-135-acres-still-available-for-development-in-prospering-shannon-airport-business-park/\" target=\"_blank\" rel=\"noopener\">about 300 companies and 10,000 people</a>, according to its owner. About a third of those companies are in aviation. The rest are in life sciences, logistics, automotive and other sectors.",
+        "Around them is the business you may well own: the one that supplies the parts, moves the freight, services the equipment or does the books. Your customers are often larger than you, and they expect you to answer, deliver and invoice on time.",
+        "So an IT problem doesn't stay inside your four walls. If email or the order system is down, a delivery is missed. If a supplier's bank details are changed by a criminal, the money is gone. If a customer sends a security questionnaire, somebody has to answer it properly.",
+        "<strong>You don't need a big company's IT department. You need the basics run properly, by a team, every day.</strong>",
+    ],
+    figure=SHANNON_FIG,
+    included_h="What a Shannon business gets",
+    included=[
+        ("A team that answers", "Your staff contact a service desk, not one person's mobile. Holidays, sick days and resignations stop being your problem."),
+        ("On site when it matters", "Remote first, because it is faster. When hardware needs hands, we come to the Free Zone, Smithstown or the town."),
+        ("Protection against payment fraud", "Mailbox protection, domain protection and a simple call-back rule for changed bank details. Start with the free <a href=\"/payment-fraud-check#check\">payment fraud check</a>."),
+        ("Systems kept running", "Monitoring, patching and backups that are tested by restoring from them, planned around your busiest hours."),
+        ("Help with customer security questions", "We put the controls in place and keep the evidence, so a questionnaire from a bigger customer is a form to fill in and not a scramble."),
+        ("One predictable bill", "Per user, per month, tools included, rolling monthly. No lock-in."),
+    ],
+    steps_h="How we start with a Shannon business",
+    steps=[
+        ("We look first", "A short review of your devices, sign-ins, backups and payment process. You keep the findings either way."),
+        ("We fix the security basics", "Multi-factor sign-in, device protection and a backup proven by restoring from it. Within two weeks."),
+        ("We take over the day to day", "Support, patching, monitoring and chasing vendors. Fully onboarded within 30 days."),
+        ("We report in plain English", "Every month: what happened, what we fixed and what needs a decision from you."),
+    ],
+    value_h="A business that runs on systems, not on you",
+    value_intro="Good IT is one part of a business that works whether or not you are in the building.",
+    value=[
+        ("You get your time back", "Staff ring the service desk instead of you, or the one person who knows how it all works."),
+        ("You are easier to buy from", "Bigger customers prefer suppliers who answer, deliver and can show their security is in order."),
+        ("The knowledge stays in the business", "Passwords, set-up and suppliers are written down, so nobody can walk out the door with them."),
+        ("It holds its value", "Whether you keep it, hand it on or sell it, documented systems are worth more than one person's memory."),
+    ],
+    fit=["You own or run a Shannon business of six people or more.",
+         "A day without email, orders or dispatch would cost you real money.",
+         "Your IT is one person, or whoever happens to be free.",
+         "Bigger customers have started asking about your security."],
+    faqs=[
+        ("Is there an outsourced IT provider near me in Shannon?",
+         "Yes. We support businesses in the Shannon Free Zone, Smithstown, the airport area and Shannon town, and across Clare and Limerick. Most problems are fixed remotely, and we come on site when hardware needs hands."),
+        ("Do you come on site in Shannon?",
+         "Yes. Most problems are fixed remotely because it is faster. When something needs hands on hardware, such as a failed switch or a new office set-up, we come to you."),
+        ("We already have an IT person. Can you work with them?",
+         "Yes. It is called <a href=\"/co-managed-it\">co-managed IT</a>. Your person keeps the day-to-day relationship, and we add cover for leave, specialist security skills and someone to escalate to."),
+        ("Can you help us answer a customer's security questionnaire?",
+         "Yes. We check which controls you have, close the gaps that matter and keep the evidence. We structure security around the NIST Cybersecurity Framework. We do not provide ISO 27001 certification, and we will say so if a customer requires it."),
+        ("What is the biggest cyber risk for a small Shannon business?",
+         "Payment fraud is the one we would check first. A criminal gets into a mailbox or copies a supplier's address, then sends new bank details. Any business that pays suppliers by email is exposed. Before you change bank details, ring the supplier on a number you already have. Our free <a href=\"/payment-fraud-check#check\">payment fraud check</a> shows where you stand."),
+        ("How much does IT support cost in Shannon?",
+         "It is priced per user, per month, with tools included. The figure depends on how many people you have and what is already in place. Our <a href=\"/outsourced-it-cost\">guide to outsourced IT costs</a> explains what moves the price, and contracts roll monthly."),
+    ],
+    related=['payment-fraud-check', 'it-support-ennis-shannon', 'outsourced-it'],
+    cta_h="Twenty minutes on your IT, no pitch",
+    cta_p="An honest read on where you stand and what to fix first, whether or not you work with us.",
+),
+
+loc('it-support-ennis-shannon', 'Ennis', 'Ireland',
+    title="IT Support Ennis and Clare: Outsourced IT and Security",
+    meta="IT support Ennis and Clare: outsourced IT and cyber security across the county, with cover that does not depend on one person being free.",
+    card_title='Ennis and Clare IT Support',
+    card_desc="Outsourced IT and security for businesses in Ennis and across Clare.",
+    h1="IT support Ennis and Clare",
     lead="Clare businesses have fewer credible options than Dublin or Limerick, and the ones they do have are often one person. That is the real exposure here. We support Clare businesses of six people or more across Ennis, Shannon and the Shannon Free Zone, with a full team behind the service rather than a single pair of hands.",
     glance=[('Who we work with', 'Clare businesses of six people or more'),
             ('Where', 'Ennis, Shannon, the Shannon Free Zone and across Clare'),
@@ -248,7 +345,7 @@ loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
     problem_label='The Clare problem',
     problem_h="The choice here is usually one local individual, or a provider two hours away who never comes.",
     problem=[
-        "Clare has more serious industry than its population suggests. The Shannon Free Zone put aviation, aerospace services and manufacturing on the doorstep, and there is a long tail of distribution, hospitality and professional businesses around Ennis.",
+        "Clare has more serious industry than its population suggests. The <a href=\"/it-support-shannon\">Shannon</a> Free Zone put aviation, aerospace services and manufacturing on the doorstep, and there is a long tail of distribution, hospitality and professional businesses around Ennis.",
         "What it does not have is depth of IT provision. The realistic options tend to be a capable local individual who is excellent but is one person, or a larger provider based in Limerick, Galway or Dublin for whom Clare is the edge of the map and site visits keep slipping.",
         "Neither is wrong. Both leave the same gap: when something serious happens outside office hours, or when the one person who knows your systems is unavailable, there is no second line.",
         "<strong>What works here is remote-first support that is genuinely fast, backed by a team, with someone who actually turns up when it matters.</strong>",
@@ -295,7 +392,7 @@ loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
         ("What does it cost?",
          "Per user, per month, with tools included, depending on headcount and what is already in place. Twenty minutes gives an honest number, and contracts roll monthly."),
     ],
-    related=['outsourced-it', 'it-support-limerick', 'do-i-need-an-it-manager', 'invoice-fraud'],
+    related=['outsourced-it', 'it-support-shannon', 'invoice-fraud'],
     cta_h="Twenty minutes on your IT, no pitch",
     cta_p="An honest read on where you stand and what to fix first, whether or not you work with us.",
 ),
@@ -303,66 +400,81 @@ loc('it-support-ennis-shannon', 'Ennis and Shannon', 'Ireland',
 
 PAGES.append(
 loc('it-support-winchester', 'Winchester', 'United Kingdom',
-    title="IT Support Winchester: Outsourced IT and Cyber Security",
-    meta="IT support Winchester: outsourced IT and cyber security for Hampshire businesses of six people or more, with a full team and on-site help across Hampshire.",
-    card_desc="Outsourced IT and security for Winchester and Hampshire businesses.",
-    h1="IT support Winchester",
-    lead="Winchester businesses usually get one of two deals: a London provider charging London rates who rarely comes out, or a capable local individual who is one person. We are the third option: a full team, remote-first support, and someone on site across Hampshire when the hardware needs hands.",
-    glance=[('Who we work with', 'Winchester and Hampshire businesses of six people or more'),
-            ('Where', 'Winchester, and across Hampshire towards Basingstoke, Eastleigh and Southampton'),
-            ('Common sectors', 'Professional services, finance and wealth, distribution, specialist manufacturing'),
-            ('How it works', 'Remote-first support, on site in Hampshire when hardware needs hands')],
+    title="IT Support and IT Outsourcing in Winchester, Hampshire",
+    meta="IT support and IT outsourcing for Winchester and Hampshire businesses of six people or more. A full team, cyber security included, one monthly price per user.",
+    card_desc="IT support, IT outsourcing and security for Winchester and Hampshire businesses.",
+    h1="IT support and IT outsourcing in Winchester",
+    lead="We provide outsourced IT support and cyber security to Winchester and Hampshire businesses of six people or more. Your staff get a full team to call, most problems are fixed remotely, and we arrange a site visit when hardware needs hands. You pay one price per user, per month.",
+    glance=[('Who we work with', 'Owner-led Winchester and Hampshire businesses of six people or more'),
+            ('Where', 'Winchester, Romsey, Eastleigh, Southampton, Basingstoke, Ringwood and Lymington'),
+            ('Typical businesses', 'Professional services, finance and wealth, distribution, specialist manufacturing'),
+            ('How it works', 'Remote-first support, with site visits arranged when hardware needs hands')],
     problem_label='The Winchester problem',
-    problem_h="You are close enough to London to be charged like London, and far enough away to be visited like the provinces.",
+    problem_h="A small Winchester firm often carries big-firm risk, with nobody whose job is IT.",
     problem=[
-        "Winchester has a particular commercial profile: a lot of professional services, independent financial and wealth firms, and specialist businesses that are small in headcount and serious in value. The kind of business where ten people generate revenue that would need fifty elsewhere.",
-        "The IT market around it does not match that well. Larger providers price from London and treat Hampshire as an outlying territory, so you pay metropolitan rates and still wait for a site visit. The alternative is a very good local individual, which works until they are ill, on holiday, or busy with another client during your bad week.",
-        "There is also a quieter issue. Professional and financial firms here hold client money instructions and personal data, which makes them worth attacking regardless of size. Being a well-regarded twelve-person firm in Hampshire is not camouflage.",
-        "<strong>What fits is a team that works remotely as the default, responds in minutes rather than days, and turns up when it genuinely matters.</strong>",
+        "The Winchester district has <a href=\"https://www.winchester.gov.uk/business/invest-in-winchester\" target=\"_blank\" rel=\"noopener\">more than 8,200 businesses</a>, according to the city council. Many people who live here work in professional services, finance and technology, where a firm of ten or twenty can look after a lot of other people's money and information.",
+        "At that size, IT usually falls to one person. It might be a local contractor, an office manager who is good with computers, or you. That works until they are ill, on holiday or busy with somebody else on the morning you need them.",
+        "The risk doesn't shrink with the headcount. In the government's latest <a href=\"https://www.gov.uk/government/statistics/cyber-security-breaches-survey-20252026/cyber-security-breaches-survey-20252026\" target=\"_blank\" rel=\"noopener\">Cyber Security Breaches Survey</a>, 46% of small UK businesses reported a breach or attack in the past year. Phishing emails were by far the most common kind.",
+        "<strong>You don't need an IT department. You need the basics run properly, by a team, every day.</strong>",
     ],
-    included_h="What a Winchester business gets",
+    included_h="What outsourced IT support includes for a Winchester business",
     included=[
-        ("Response that does not depend on a van", "Most issues are fixed remotely within minutes. That matters more outside a city, not less."),
-        ("On site across Hampshire", "When something needs hands on hardware, we come out: Winchester, Basingstoke, Eastleigh and Southampton."),
-        ("Security sized for a high-value small firm", "Multi-factor sign-in, managed detection and a payment verification habit, because client money instructions are the target."),
-        ("A team, not an individual", "No single holder of every password, no gap when someone is on leave."),
-        ("Microsoft 365 configured properly", "Where most incidents in firms this size actually begin."),
-        ("One predictable bill", "Per user, per month, tools included, rolling monthly, no lock-in."),
+        ("A team that answers", "Your staff contact a service desk, not one person's mobile. Holidays, sick days and resignations stop being your problem."),
+        ("Fast remote support", "Most problems are fixed remotely, so nobody waits for a van. We arrange a visit when hardware needs hands."),
+        ("Security for firms that hold client money", "Multi-factor sign-in, managed detection and a call-back rule for changed bank details."),
+        ("Microsoft 365 set up properly", "Email, files and sign-ins configured securely, because most attacks on smaller firms start in a mailbox."),
+        ("Backups that are tested", "We prove a backup by restoring from it. See what a day offline would cost you with the <a href=\"/downtime-calculator?cur=GBP#calculator\">downtime calculator</a>."),
+        ("One predictable bill", "Per user, per month, tools included, rolling monthly. No lock-in."),
     ],
+    comparison=dict(
+        label='Your options', heading="IT outsourcing, a local contractor or your own IT person?",
+        caption='Three ways for a small Winchester business to cover IT support',
+        row_header='What matters',
+        columns=['Outsourced IT team', 'Local contractor', 'Your own IT person'],
+        rows=[
+            ('Cover for holidays and illness', 'Yes, a team shares the work', 'Only if they have someone to step in', 'Only if you arrange it'),
+            ('Range of skills', 'Support, security and planning', 'Depends on one person', 'Depends on one person'),
+            ('On site', 'Visits arranged when needed', 'Usually easy', 'Every day'),
+            ('How you pay', 'Per user, per month', 'Often by the hour or day', 'Salary plus employer costs'),
+            ('Usually suits', 'Six people or more, no IT department', 'Very small firms with simple needs', 'Firms with enough IT work to fill the week'),
+        ],
+        note='Already have an IT person? <a href="/co-managed-it">Co-managed IT</a> adds cover and security skills around them.'),
     steps_h="How we start with a Hampshire business",
     steps=[
-        ("We look before we talk", "A short review of devices, sign-ins, backups and real exposure. Findings are yours either way."),
-        ("Security basics first", "Multi-factor sign-in, device protection and a backup proven by restoring from it. Within two weeks."),
-        ("We take over the day to day", "Support, patching, monitoring and vendor chasing. Onboarded within 30 days."),
-        ("We report in plain English", "Monthly, in terms that matter to an owner rather than a technician."),
+        ("We look first", "A short review of your devices, sign-ins, backups and payment process. You keep the findings either way."),
+        ("We fix the security basics", "Multi-factor sign-in, device protection and a backup proven by restoring from it. Within two weeks."),
+        ("We take over the day to day", "Support, patching, monitoring and chasing vendors. Fully onboarded within 30 days."),
+        ("We report in plain English", "Every month: what happened, what we fixed and what needs a decision from you."),
     ],
-    value_h="Why this suits a smaller, higher-value firm",
-    value_intro="In a ten or twenty person professional firm, every hour of disruption is chargeable time that disappears.",
+    value_h="A business that runs on systems, not on you",
+    value_intro="Good IT is one part of a business that works whether or not you are in the building.",
     value=[
-        ("Fee earners keep earning", "Invisible IT means people bill rather than wait."),
-        ("Client confidence is protected", "For a professional or financial firm, a breach is a trust problem before it is a technical one."),
-        ("No single point of failure", "The commonest serious incident in a small firm is the one person who understood everything becoming unavailable."),
-        ("It answers the questions you get asked", "Insurers and institutional partners now ask about controls before they commit."),
+        ("You get your time back", "Staff ring the service desk instead of you, or the one person who knows how it all works."),
+        ("Your people keep earning", "In a professional firm, an hour spent waiting on IT is an hour nobody can bill."),
+        ("Clients can trust you with their data", "You can show clients, insurers and partners how their information is protected."),
+        ("It holds its value", "Whether you keep it, hand it on or sell it, documented systems are worth more than one person's memory."),
     ],
-    fit=["You are a Winchester or Hampshire business of six people or more.",
-         "Your people are expensive, so downtime is expensive.",
-         "You hold client data or handle client money instructions.",
-         "You have been quoted London rates for provincial service."],
+    fit=["You own or run a Winchester or Hampshire business of six people or more.",
+         "Your IT is one person, or whoever happens to be free.",
+         "You hold client data or handle client money.",
+         "A day without email or files would cost you real money."],
     faqs=[
-        ("Do you actually come on site in Winchester?",
-         "Yes. Most issues are resolved remotely and considerably faster that way, but when hardware needs hands we come out, across Winchester and Hampshire towards Basingstoke, Eastleigh and Southampton."),
+        ("Do you provide IT support near me in Winchester?",
+         "Yes. We support businesses in Winchester and across Hampshire, including Romsey, Eastleigh, Southampton, Basingstoke, Ringwood and Lymington. Support is remote first, and we don't have a Winchester office. We arrange a site visit when hardware needs hands."),
+        ("What is the difference between IT support and IT outsourcing?",
+         "IT support fixes problems when staff report them. IT outsourcing, also called managed IT services, means a provider runs the whole thing: support, security, updates, backups, suppliers and planning. We do the second, and support is part of it."),
+        ("How much does IT support cost in Winchester?",
+         "Ours is priced per user, per month, with tools included. The figure depends on how many people you have and what is already in place. Our <a href=\"/outsourced-it-cost\">guide to outsourced IT costs</a> explains what moves the price, and contracts roll monthly."),
+        ("How do I choose between IT companies in Winchester?",
+         "Ask each one four questions. Who answers when your usual contact is away? What is left out of the monthly price? When did they last restore a client's backup as a test? How do you leave if it doesn't work out? Clear answers matter more than a nearby postcode."),
         ("We are a small professional firm. Are we too small?",
-         "If you have six or more people and downtime costs you chargeable hours, no. Below that a full managed service is often more than you need, and we will say so rather than sell it."),
-        ("Why not just use a London provider?",
-         "Plenty do, and some are very good. The two things to check are what you are paying for a postcode rather than a service, and what actually happens when you need someone physically present. Ask for the site visit commitment in writing."),
-        ("Are Hampshire firms really targeted by cyber crime?",
-         "Yes, and mostly not deliberately. Attacks are automated and opportunistic, and professional and financial firms are attractive because of what moves through their mailboxes. Invoice fraud and mailbox takeover are far more common than ransomware."),
-        ("What does it cost?",
-         "Per user, per month, tools included, depending on headcount and what is in place. Twenty minutes gives an honest number, and contracts roll monthly."),
+         "Not if you have six people or more and rely on email and files to work. Below that, a full managed service is often more than you need, and we will say so."),
+        ("Where does a Hampshire business report cyber fraud?",
+         "If money has moved, ring your bank first. Then report it to <a href=\"https://www.reportfraud.police.uk/\" target=\"_blank\" rel=\"noopener\">Report Fraud</a>, the national service run by the City of London Police. If personal data was involved, you may also need to tell the Information Commissioner's Office within 72 hours."),
     ],
-    related=['it-support-financial-services', 'do-i-need-an-it-manager', 'outsourced-it-cost'],
+    related=['downtime-calculator', 'outsourced-it-cost', 'do-i-need-an-it-manager'],
     cta_h="Twenty minutes on your IT, no pitch",
-    cta_p="An honest read on whether your technology is building value or quietly costing you.",
+    cta_p="An honest read on where you stand and what to fix first, whether or not you work with us.",
 ))
 
 PAGES.append(
@@ -524,17 +636,20 @@ PAGES.append(dict(
           "We are remote first because it is faster. Most issues are resolved before anyone could have reached a car park. When a job genuinely needs hands on hardware, we are on site."]),
         ("What changes from one market to another",
          ["In Dublin the problem is staffing. You are bidding for IT people against multinationals who can pay more than the role is worth to you, so building a team in-house is a fight you lose slowly.",
-          "In Limerick and the Mid-West the bench is shallower, and in Galway the medtech cluster pushes supplier questionnaires down the chain onto companies who have never had to answer them. In Clare the honest problem is that cover often depends on one person being free.",
+          "In Limerick and the Mid-West the bench is shallower, and in Galway the medtech cluster pushes supplier questionnaires down the chain onto companies who have never had to answer them. In Shannon it is being the smaller firm between bigger ones, where one stalled order or one changed bank detail costs real money. In Ennis and the rest of Clare the honest problem is that cover often depends on one person being free.",
           "In London the problem is a provider market built for bigger firms, so an owner-led business ends up as a ticket number. In Edinburgh it is small firms holding client money, investments and legal files, competing with the big institutions for technical staff. In Winchester and across Hampshire the question is paying London rates for provincial service.",
           "Same service, different reason for buying it. The local pages below set out each one plainly."]),
     ],
     groups=[
-        ('Ireland', 'Our home market, and where most of our work is.', [
+        ('Dublin and Galway', 'Two cities, two different reasons to outsource.', [
             ('it-support-dublin', 'Dublin', False),
-            ('it-support-limerick', 'Limerick', False),
             ('it-support-galway', 'Galway', False),
-            ('it-support-ennis-shannon', 'Ennis & Shannon', False),
-        ], 'n4'),
+        ], 'n2'),
+        ('The Mid-West', 'Limerick, Shannon, Ennis and the rest of Clare.', [
+            ('it-support-limerick', 'Limerick', False),
+            ('it-support-shannon', 'Shannon', False),
+            ('it-support-ennis-shannon', 'Ennis & Clare', False),
+        ], 'n3'),
         ('United Kingdom', 'London, Edinburgh and Hampshire, to the same standard as everywhere else.', [
             ('it-support-london', 'London', False),
             ('it-support-edinburgh', 'Edinburgh', False),

@@ -90,7 +90,7 @@ CALC = '''
       <div><div class="k">To you, after net debt</div><div class="v" id="bv-eq">&ndash;</div></div>
     </div>
     <p id="bv-gap"></p>
-    <div class="bv-cta"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'valuation-calculator-result'})">Talk through your number: 20 minutes, free</a><span>We&rsquo;ll go through which of the five a buyer would mark you down on, and what it would take to fix it. No obligation.</span></div>
+    <div class="bv-cta"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent('book_call_click',{location:'valuation-calculator-result'})">Talk through your IT: 20 minutes, free</a><span>We&rsquo;ll look at the fifth one: your systems, backups and security, and what it would take to tick it. No obligation.</span></div>
     <p class="bv-warn" id="bv-small">Below about &euro;200,000 of EBITDA, small businesses are often sold on a multiple of the owner&rsquo;s total earnings rather than EBITDA, and the published figures thin out. Treat this result as a rough guide only.</p>
   </div>
 </div>
@@ -138,6 +138,68 @@ CALC = '''
 '''
 
 
+# Lead capture under the calculator: a one-page IT checklist. The figures typed
+# into the calculator are never part of this form.
+CHECKLIST = r'''
+<style>
+.bvl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.6rem;margin:1.5rem 0 2rem;scroll-margin-top:100px}
+.bvl h3{margin:0 0 .5rem}
+.bvl p{font-size:.97rem;margin:0}
+.bvl ul{margin:.8rem 0 0 1.1rem;font-size:.95rem}
+.bvl .row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1.1rem 0 .8rem}
+.bvl input{width:100%;padding:.7rem .8rem;border:1px solid var(--mid-grey);border-radius:6px;font:inherit}
+.bvl button{background:var(--accent-green);color:#fff;border:0;border-radius:6px;padding:.8rem 1.4rem;font:inherit;font-weight:600;cursor:pointer;width:100%}
+.bvl .small{font-size:.85rem;color:var(--text-muted);margin:.8rem 0 0}
+.bvl-hp{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.bvl-files{display:none;margin-top:1rem}
+.bvl-files a{display:inline-block;margin:.4rem 1rem 0 0;font-weight:600}
+@media(max-width:700px){.bvl{padding:1.2rem}.bvl .row{grid-template-columns:1fr}}
+</style>
+<div class="bvl" id="checklist">
+  <h3>What would a buyer find in your IT?</h3>
+  <p>The fifth question above covers a lot of ground. This free one-page checklist breaks it into twelve short questions. It is useful whether you plan to keep the business, hand it on or sell it.</p>
+  <ul>
+    <li>Is it secure?</li>
+    <li>Is it documented and licensed?</li>
+    <li>Does it depend on one person?</li>
+    <li>Is the spending under control?</li>
+  </ul>
+  <form id="bvl-form" action="https://formspree.io/f/xlgvqpbb" method="POST" novalidate>
+    <div class="row">
+      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autocomplete="name" required>
+      <input type="email" name="email" placeholder="Your work email" aria-label="Your work email" autocomplete="email" required>
+      <input type="text" name="company" placeholder="Company (optional)" aria-label="Company (optional)" autocomplete="organization">
+    </div>
+    <div class="bvl-hp" aria-hidden="true"><label for="bvl-web">Leave this field empty</label>
+      <input type="text" id="bvl-web" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+    <input type="hidden" name="_subject" value="Buyer's IT checklist download">
+    <button type="submit">Get the checklist &rarr;</button>
+    <p class="small">The download links appear straight away. The figures you typed into the calculator are not sent to us. Ethan may email once to ask if it helped. No sales sequence.</p>
+  </form>
+  <div class="bvl-files" id="bvl-files" aria-live="polite">
+    <p><strong>Here you go.</strong> Download whichever suits you:</p>
+    <a href="/assets/downloads/buyers-it-checklist.docx" download onclick="trackEvent('file_download',{file:'buyers-it-checklist-docx'})">Word (.docx)</a>
+    <a href="/assets/downloads/buyers-it-checklist.pdf" download onclick="trackEvent('file_download',{file:'buyers-it-checklist-pdf'})">PDF to print (.pdf)</a>
+  </div>
+</div>
+<script>
+(function(){
+  var started = Date.now(), f = document.getElementById('bvl-form'), files = document.getElementById('bvl-files');
+  function show(){ f.style.display = 'none'; files.style.display = 'block'; }
+  f.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (f._gotcha.value || Date.now() - started < 4000) { show(); return; }
+    if (!f.checkValidity()) { f.reportValidity(); return; }
+    var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
+    fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
+      .then(function(r){ return r.ok; }, function(){ return false; })
+      .then(function(sent){ show(); if (typeof trackEvent === 'function') trackEvent(sent ? 'generate_lead' : 'form_send_failed', {form: 'buyers-it-checklist'}); });
+  });
+})();
+</script>
+'''
+
+
 PAGES = [
 dict(
     kind='article', slug='business-valuation-calculator-ireland', mid_cta=False,
@@ -161,7 +223,7 @@ dict(
     sections=[
         ('calculator', 'Work out what your business is worth', CALC + '''
 <div class="note"><p><strong>This is a guide, not a valuation.</strong> It uses published averages for businesses like yours. A real buyer will look at your growth, your margins, your sector and your paperwork, and an adviser can give you a figure you can rely on.</p></div>
-'''),
+''' + CHECKLIST),
         ('how-it-works', 'How the calculator works', '''
 <p>The calculator does four things, and every number it uses is shown here so you can check it.</p>
 <ol>
