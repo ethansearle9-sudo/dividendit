@@ -219,9 +219,9 @@ CALC = r'''
   calc();
 
   var started = Date.now(), f = document.getElementById('crc-form'), used = false;
-  document.getElementById('crc').addEventListener('change', function(){
-    if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'cyber-risk'}); }
-  });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'cyber-risk'}); } }
+  document.getElementById('crc').addEventListener('input', track);
+  document.getElementById('crc').addEventListener('change', track);
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
     var ok = document.getElementById('crc-ok');
@@ -230,7 +230,7 @@ CALC = r'''
     if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
     var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .then(function(){ ok.style.display = 'block'; f.querySelector('button').disabled = true;
+      .then(function(r){ if (!r.ok) throw 0; ok.textContent = 'Thanks. Ethan will be in touch within one business day.'; ok.style.display = 'block'; f.querySelector('button').disabled = true;
         if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'cyber-risk-calculator'}); })
       .catch(function(){ ok.textContent = 'That did not send. Please email info@dividendit.com instead.'; ok.style.display = 'block'; });
   });

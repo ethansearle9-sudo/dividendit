@@ -281,7 +281,8 @@
   if (qs.get('cur') === 'GBP' || qs.get('cur') === 'EUR') document.getElementById('aic-cur').value = qs.get('cur');
   var f = document.getElementById('aic'), used = false;
   f.addEventListener('input', calc); f.addEventListener('change', calc);
-  f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'ai-automation'}); } });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'ai-automation'}); } }
+  f.addEventListener('input', track); f.addEventListener('change', track);
   calc();
 })();
 </script>

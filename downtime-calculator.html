@@ -298,7 +298,8 @@
   }
   var f = document.getElementById('dtc'), used = false;
   f.addEventListener('input', calc); f.addEventListener('change', calc);
-  f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } }
+  f.addEventListener('input', track); f.addEventListener('change', track);
   calc();
 })();
 </script>
