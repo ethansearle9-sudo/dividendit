@@ -224,7 +224,8 @@ CHECK = STYLE + '<form class="pfc" id="pfc" onsubmit="return false" aria-label="
     if (!lf.email.value || lf.email.value.indexOf('@') < 1 || !name) { lf.reportValidity && lf.reportValidity(); return; }
     var data = {}; new FormData(lf).forEach(function(v, k){ data[k] = v; });
     fetch(lf.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .finally(function(){ plan(name, company); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'payment-fraud-check'}); });
+      .then(function(r){ return r.ok; }, function(){ return false; })
+      .then(function(sent){ plan(name, company); if (typeof trackEvent === 'function') trackEvent(sent ? 'generate_lead' : 'form_send_failed', {form: 'payment-fraud-check'}); });
   });
 })();
 </script>
@@ -281,7 +282,8 @@ CARD = r'''
     if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
     var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'fraud-card'}); });
+      .then(function(r){ return r.ok; }, function(){ return false; })
+      .then(function(sent){ show(); if (typeof trackEvent === 'function') trackEvent(sent ? 'generate_lead' : 'form_send_failed', {form: 'fraud-card'}); });
   });
 })();
 </script>

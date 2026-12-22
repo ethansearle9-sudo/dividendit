@@ -1557,11 +1557,12 @@
     var toValue = document.getElementById('roi-to-value');
     if (toValue) toValue.href = '/value-calculator' + (saving > 0 ? '?saving=' + Math.round(saving) : '');
     clearTimeout(window._roiTimer);
-    window._roiTimer = setTimeout(function(){
+    if (roiState.ready) window._roiTimer = setTimeout(function(){
       trackEvent('roi_calculated', { staff: staff, level: roiState.level, tooling: roiState.tooling, inhouse: inhouse, saving: saving });
     }, 1200);
   }
   calcROI();
+  roiState.ready = true; /* only count changes the visitor makes */
   // Mobile nav toggle + dropdown tap
   (function(){
     var toggle = document.querySelector('.nav-toggle');

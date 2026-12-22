@@ -924,7 +924,6 @@ window.addEventListener('scroll',function(){var h=document.documentElement.scrol
 var p=Math.round(window.scrollY/h*100);ds.forEach(function(d){if(p>=d&&!f[d]){f[d]=true;trackEvent('scroll_depth',{depth:d,page:location.pathname})}})});
 })();
 </script>
-<script>trackEvent('page_view',{page_title:'About',page_location:location.href,page_path:location.pathname});</script>
 <!-- shell:scripts -->
 <script src="/assets/site.js"></script>
 <!-- /shell:scripts -->

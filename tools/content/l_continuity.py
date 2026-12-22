@@ -205,9 +205,10 @@ CALC = STYLE + r'''
   var f = el('dtc'), used = false;
   el('dtc-model').addEventListener('change', function(){ setModel(); if (typeof trackEvent === 'function') trackEvent('calculator_model', {calculator: 'downtime', model: el('dtc-model').value}); });
   f.addEventListener('input', calc); f.addEventListener('change', calc);
-  f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } }
+  f.addEventListener('input', track); f.addEventListener('change', track);
   /* Deep links: /downtime-calculator?model=supply preselects a business model. */
-  try { var q = new URLSearchParams(location.search).get('model'); if (q && M[q]) { el('dtc-model').value = q; setModel(); } } catch (e) {}
+  try { var qm = new URLSearchParams(location.search).get('model'); if (qm && M[qm]) { el('dtc-model').value = qm; setModel(); } } catch (e) {}
   calc();
 })();
 </script>
@@ -251,7 +252,8 @@ DOWNLOAD = STYLE + r'''
     if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
     var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'bcp-template'}); });
+      .then(function(r){ return r.ok; }, function(){ return false; })
+      .then(function(sent){ show(); if (typeof trackEvent === 'function') trackEvent(sent ? 'generate_lead' : 'form_send_failed', {form: 'bcp-template'}); });
   });
 })();
 </script>
