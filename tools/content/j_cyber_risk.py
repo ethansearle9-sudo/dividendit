@@ -219,9 +219,9 @@ CALC = r'''
   calc();
 
   var started = Date.now(), f = document.getElementById('crc-form'), used = false;
-  document.getElementById('crc').addEventListener('change', function(){
-    if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'cyber-risk'}); }
-  });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'cyber-risk'}); } }
+  document.getElementById('crc').addEventListener('input', track);
+  document.getElementById('crc').addEventListener('change', track);
   f.addEventListener('submit', function(ev){
     ev.preventDefault();
     var ok = document.getElementById('crc-ok');
@@ -230,9 +230,9 @@ CALC = r'''
     if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
     var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .then(function(){ ok.style.display = 'block'; f.querySelector('button').disabled = true;
+      .then(function(r){ if (!r.ok) throw 0; ok.textContent = 'Thanks. Ethan will be in touch within one business day.'; ok.style.display = 'block'; f.querySelector('button').disabled = true;
         if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'cyber-risk-calculator'}); })
-      .catch(function(){ ok.textContent = 'That did not send. Please email ethan@dividendit.com instead.'; ok.style.display = 'block'; });
+      .catch(function(){ ok.textContent = 'That did not send. Please email info@dividendit.com instead.'; ok.style.display = 'block'; });
   });
 })();
 </script>
@@ -246,167 +246,123 @@ PAGES = [
 # ==========================================================================
 dict(
     kind='article', slug='cyber-risk-management',
-    title='Managing Cyber Risk: A Business Owner\'s Guide | Dividend IT',
-    og_title='A business owner\'s guide to managing cyber risk',
-    meta='Cyber risk management for business owners: assess and measure your exposure, make sure you can recover, protect what matters and plan for the day it goes wrong.',
-    card_kind='Pillar guide', card_title='A Business Owner\'s Guide to Managing Cyber Risk',
-    card_desc='Assess, measure, recover, protect, detect and govern, in plain English.',
+    title='Managing Cyber Risk Without the Panic | Dividend IT',
+    og_title='Cyber risk without the panic: a business owner\'s guide to managing cyber risk',
+    meta='A plain-English guide for business owners: what a breach would cost you, backup first, a simple framework, and the finance controls that stop payment fraud.',
+    card_kind='Pillar guide',
+    card_title='Cyber Risk Without the Panic',
+    card_desc='A business owner\'s guide to managing cyber risk in five steps, in plain English.',
     trail=[('Insights', '/insights'), ('Managing cyber risk', '/cyber-risk-management')],
-    eyebrow='Cyber risk management', read=18,
-    h1='A business owner&rsquo;s guide to <em>managing cyber risk</em>',
-    sub='Cyber risk is a business risk, like a key customer leaving or a fire in the warehouse. It belongs on the owner&rsquo;s desk, not just the IT person&rsquo;s. This guide sets out a six-step way to manage it, written for the person whose money, reputation and business value are on the line.',
+    eyebrow='A business owner’s guide to managing cyber risk',
+    modified='2026-12-16',
+    read=10,
+    h1='Cyber risk <em>without the panic</em>',
+    sub='',
+    mid_cta=False,
     sections=[
-        ('short-answer', 'Managing cyber risk in one paragraph', '''
-<p><strong>Managing cyber risk means knowing what an attack would cost your business, cutting the odds of it happening, and making sure that when it does happen you can recover quickly and keep the trust of your customers.</strong> In practice it comes down to six steps, in this order:</p>
+        ('panic', 'Why panic doesn&rsquo;t help', '''
+<p>The hype around cyber attacks is real. Every week another big name is breached, and every owner I speak to has a story about a supplier or a friend who was caught out. But panic doesn&rsquo;t help, and neither does buying every product a salesperson puts in front of you. The answer is to manage cyber like any other business risk. Work out what could actually happen to your business, decide what you can live with, and put the basics in place properly.</p>
+<p>It also helps to understand what the criminals are really after. The big breaches you read about leak our personal data: names, emails, phone numbers and account details. Criminals use that data to pretend to be someone we trust, and talk us out of money. Email and the phone are only how the request arrives. So this is as much a finance problem as a technology one.</p>
+<p>The good news is that the old-fashioned basics, done properly, remove most of the risk. Here&rsquo;s how to approach it in five steps.</p>
+'''),
+        ('cost', 'Step 1: Ask what a breach would actually cost you', '''
+<p>Forget the technology for a moment. Start by asking: if the worst happened tomorrow, what would it do to the business? For most owners the answer comes down to three things.</p>
 <ol>
-<li><strong>Assess.</strong> Work out what you would lose, and how likely it is. Our <a href="/cyber-risk-calculator">cyber risk calculator</a> gives you a first number in five minutes.</li>
-<li><strong>Measure.</strong> Track a handful of simple numbers every month, so you know whether risk is going up or down.</li>
-<li><strong>Make sure you can recover.</strong> Start with <a href="/immutable-backups">backups that cannot be deleted, tested by actually restoring from them</a>. This caps the worst case whatever else fails.</li>
-<li><strong>Protect.</strong> Put the controls in place that stop the common attacks: two-step sign-in, protected email, modern device protection, patching, training and tight access.</li>
-<li><strong>Detect and respond.</strong> Have people watching around the clock, with tools that act in seconds.</li>
-<li><strong>Govern.</strong> Give the risk an owner, write down the rules, and have a plan for the day it goes wrong, including what you will say to the regulator, your customers and the press.</li>
+<li><strong>You can&rsquo;t trade.</strong> Criminals encrypt your systems and everything stops. Orders, invoicing, payroll and customer service all go quiet. Staff are paid to sit idle, customers go elsewhere, and the recovery bill arrives on top.</li>
+<li><strong>Your data is stolen.</strong> Attackers often hit you twice: they lock your systems and take a copy of your data on the way out. If you hold personal information about clients, patients or staff, that brings the regulator and a reputational hit. Criminals also resell stolen data or use it to defraud the people it belongs to. If you have trade secrets, pricing or designs you wouldn&rsquo;t want a competitor to see, that&rsquo;s a loss too.</li>
+<li><strong>Money goes to the wrong account.</strong> A convincing email or call persuades someone to pay a fraudster instead of a supplier. This one can happen even if your own systems are never breached.</li>
 </ol>
-<p>The rest of this guide takes each step in turn, in plain English, with the questions to ask whoever runs your IT.</p>
 '''),
-        ('money', 'What a cyber incident would actually cost you', '''
-<p>Most owners have never put a number on it, so cyber security gets treated as an IT cost to be kept down. Once you see the number, it becomes a business decision like any other.</p>
-<p>The UK Government&rsquo;s 2025/2026 survey found that <strong>43% of businesses identified a cyber breach or attack in the previous year, rising to 65% of medium-sized businesses</strong>. Most of those were phishing emails that were caught or did little harm. The ones that do harm cost money in five places:</p>
+        ('which', 'Step 2: Decide which kind of business you are', '''
+<p>Those three risks don&rsquo;t weigh the same for everyone. Place yourself on this table and you&rsquo;ll know where your money should go first.</p>
 <div class="tbl-wrap"><table class="cmp">
-<tr><th>Where the money goes</th><th>What it looks like</th></tr>
-<tr><td>Payment fraud</td><td>A genuine supplier payment sent to a criminal&rsquo;s account. Often the largest single loss, and rarely recovered in full.</td></tr>
-<tr><td>Downtime</td><td>Staff paid to wait, orders not shipped, invoices not sent. Days, not hours, if the backups fail.</td></tr>
-<tr><td>Recovery</td><td>Specialists, rebuilding systems, legal advice, notifying people.</td></tr>
-<tr><td>Lost customers</td><td>Clients who quietly move to a competitor they trust more.</td></tr>
-<tr><td>Business value</td><td>Lost profit multiplied at exit, plus a discount a buyer applies for the risk.</td></tr>
+<tr><th></th><th>Advisory or relationship business</th><th>Transactional or operational business</th></tr>
+<tr><td><strong>Examples</strong></td><td>Accountants, solicitors, wealth managers, consultants</td><td>Distributors, manufacturers, logistics, retailers and e-commerce</td></tr>
+<tr><td><strong>What hurts most</strong></td><td>Stolen client data: the regulator, your reputation, client trust</td><td>Not being able to trade: the website not taking orders, stock not moving, trucks waiting, fines for missed deliveries, customers going to a competitor</td></tr>
+<tr><td><strong>A day of downtime</strong></td><td>Painful but survivable. Your people can keep talking to clients and managing the relationship, and you have time to recover before clients really feel it</td><td>Expensive by the hour, and customers may not come back</td></tr>
+<tr><td><strong>Spend first on</strong></td><td>Protecting and governing data, and knowing who can see what</td><td>Fast, tested recovery, so you&rsquo;re trading again within hours</td></tr>
 </table></div>
-<p>Here is what surprises owners. Leaders who have been through a public breach often say the direct financial hit was survivable. What took far longer to repair was the damage to the brand and to customer trust. In businesses built on trust, such as financial services, professional advice and healthcare, that is the cost that matters most, and it is the one no insurance policy pays back.</p>
-<div class="note"><p><strong>Put your own number on it.</strong> The <a href="/cyber-risk-calculator">cyber risk calculator</a> estimates the cost of your most likely incidents, the chance of each, and the effect on what your business is worth. For the research behind the five costs, see <a href="/true-cost">the true cost of a cyber attack</a>.</p></div>
+<p>Payment fraud sits across both columns. Every business that pays invoices by bank transfer is a target, whatever it does.</p>
+<p><strong>Put a number on it.</strong> If you&rsquo;re on the transactional side, our free <a href="/downtime-calculator">cost of downtime calculator</a> shows what a day without systems costs you, in about a minute. To weigh all three risks together, try the <a href="/cyber-risk-calculator">cyber risk calculator</a>.</p>
 '''),
-        ('assess', 'Step 1: Assess your cyber risk', '''
-<p>A risk assessment answers three questions in business terms, not technical ones.</p>
-<h3>What would hurt most?</h3>
-<p>Start with the business, not the technology. List the things you could not trade without for a week: the money flows (who can pay, who can change bank details), the systems that take orders and send invoices, the customer data you are trusted with, and the people whose mailbox would give a criminal the most leverage, usually the owner and the finance team.</p>
-<h3>How would it happen?</h3>
-<p>In smaller businesses almost every serious incident starts in one of four ways: a stolen password, a convincing email, an unpatched weakness, or a mistake by someone with too much access. Ask which of those your business is most exposed to today.</p>
-<h3>What is it worth to fix?</h3>
-<p>Rate each risk by what it would cost and how likely it is, then fix the biggest first. That is the whole discipline. You do not need a hundred-page report; you need a short list in priority order with a cost against each line.</p>
-<p>The calculator gives you a first view. A proper <a href="/cyber-risk-assessment">cyber security risk assessment</a> checks the answers rather than taking them on trust, and turns them into a 90-day plan.</p>
-'''),
-        ('measure', 'Step 2: Measure it every month', '''
-<p>What gets measured gets managed. Most owners receive no cyber reporting at all, or a dashboard full of numbers that mean nothing to them. These eight numbers are enough, and anyone running your IT should be able to give them to you monthly.</p>
-<div class="tbl-wrap"><table class="cmp">
-<tr><th>The number</th><th>What good looks like</th><th>Why it matters</th></tr>
-<tr><td>Date of the last successful test restore</td><td>Within the last 90 days</td><td>Proves you can recover, rather than hoping</td></tr>
-<tr><td>Accounts without two-step sign-in</td><td>Zero</td><td>Stolen passwords are the most common way in</td></tr>
-<tr><td>Devices with security updates more than 14 days late</td><td>Under 5%</td><td>Old weaknesses are what attackers scan for</td></tr>
-<tr><td>Devices without active protection</td><td>Zero</td><td>One unprotected laptop is a door left open</td></tr>
-<tr><td>People with admin rights</td><td>A handful, named</td><td>Limits the damage any one stolen account can do</td></tr>
-<tr><td>Staff who clicked the last simulated phishing email</td><td>Falling, and under 5%</td><td>Shows whether training is working</td></tr>
-<tr><td>Email domain protection (DMARC)</td><td>Set to reject fakes</td><td>Stops criminals emailing your customers as you</td></tr>
-<tr><td>Serious alerts, and time to deal with them</td><td>Minutes, around the clock</td><td>An attacker caught in the first hour costs far less</td></tr>
-</table></div>
-<p>If the answer to any of these is &ldquo;we don&rsquo;t know&rdquo;, that is your first finding.</p>
-'''),
-        ('recover', 'Step 3: Make sure you can recover (start here)', '''
-<p>If you do one thing after reading this guide, make it this. Every other control reduces the chance of an attack. Good backups are the only control that limits how bad it gets once an attack has succeeded. They turn a ransomware attack from a crisis that can close a business into a few days of disruption.</p>
-<p>The catch is that criminals know this. In a Sophos study, <strong>94% of organisations hit by ransomware said the attackers tried to compromise their backups, and 57% of those attempts succeeded</strong>. Where the backups were compromised, the median recovery cost was <strong>eight times higher</strong>.</p>
-<p>So &ldquo;we have backups&rdquo; is not the answer. You need three things:</p>
+        ('backup', 'Step 3: Start with backup, because it&rsquo;s your first line of defence', '''
+<p>If everything else fails, a backup you can restore is what keeps the business alive. Every other control lowers the chance of an attack. Only backup limits the damage once one gets through. So start here.</p>
+<p><strong>Begin with two business questions, not technical ones.</strong> How long can we be down before it really hurts? That&rsquo;s your recovery time. And how much recent work could we afford to lose and re-key? That&rsquo;s your recovery point. Work backwards from those answers to the backup you need, and get your IT provider to prove it in writing.</p>
+<p><strong>Then make sure an attacker can&rsquo;t touch it.</strong> Criminals go after backups first, because a business that can restore doesn&rsquo;t pay. A sound setup for a business that can&rsquo;t afford to stop looks like this:</p>
 <ul>
-<li><strong>Immutable backups.</strong> Copies that cannot be changed or deleted for a set period, by anyone, including someone using your own administrator&rsquo;s password.</li>
-<li><strong>Automated test restores.</strong> The backup system regularly restores files and whole systems on its own and proves they work, with a report you can see.</li>
-<li><strong>Recovery targets you have agreed.</strong> How much work you can afford to lose, and how long you can be down, decided by the business and written down.</li>
+<li>Your systems back up automatically, as often as your recovery point demands.</li>
+<li>A second copy is kept close to your main systems, on a separate, locked-down backup store. That might be on your premises, in a data centre or in a private cloud. It restores fast because nothing has to come back over the internet, and it stays under your control even if your cloud backup provider has a problem. Belt and braces, yes, but these days few businesses can afford not to be.</li>
+<li>At the same time, a copy goes to the cloud and is made immutable. That means nobody can change or delete it for a set period, including an attacker with your passwords.</li>
+<li>For the most critical systems, the latest backup is restored automatically to a recovery site, somewhere other than where your main systems run. It&rsquo;s started up, checked as far as the login screen, then shut down again. If your main systems go down, you can switch over to it.</li>
 </ul>
-<p>Read more in <a href="/immutable-backups">immutable backups and test restores, explained for owners</a>, and see our <a href="/backup-dr">backup and disaster recovery service</a>.</p>
-<div class="pull">Everyone sells you the promise that nothing will go wrong. Something always will. What protects the business is how fast you can get back to work.</div>
+<style>
+.fig{margin:1.6rem 0 1.8rem}
+.fig .fig-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fig svg{display:block;width:100%;min-width:640px;height:auto}
+.fig figcaption{font-size:.85rem;color:var(--text-muted);margin-top:.5rem;text-align:center}
+@media(max-width:700px){.fig figcaption::before{content:"Swipe to see the whole picture. ";font-weight:600}}
+</style><figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 316" role="img" aria-label="Three copies, so one failure never stops the business" font-family="DM Sans, Arial, sans-serif"><defs><marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs><text x="20" y="30" font-size="17" font-weight="600" fill="#1a1917">Three copies, so one failure never stops the business</text><rect x="20" y="104" width="210" height="136" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="38" y="131" font-size="15" font-weight="600" fill="#1a1917">Your systems</text><text x="38" y="152" font-size="13" fill="#3d3c3a">Main app and files</text><text x="38" y="170" font-size="13" fill="#3d3c3a">Public or private cloud,</text><text x="38" y="188" font-size="13" fill="#3d3c3a">or on site</text><text x="38" y="206" font-size="13" fill="#3d3c3a">Backed up to your</text><text x="38" y="224" font-size="13" fill="#3d3c3a">recovery point</text><rect x="270" y="56" width="226" height="100" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="288" y="83" font-size="15" font-weight="600" fill="#1a1917">Local copy (if needed)</text><text x="288" y="104" font-size="13" fill="#3d3c3a">Separate, locked-down store</text><text x="288" y="122" font-size="13" fill="#3d3c3a">Fast restores, no internet</text><text x="288" y="140" font-size="13" fill="#3d3c3a">Stays under your control</text><rect x="270" y="196" width="226" height="100" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="2"/><text x="288" y="223" font-size="15" font-weight="600" fill="#1a1917">Immutable cloud copy</text><text x="288" y="244" font-size="13" fill="#3d3c3a">Can&#8217;t be changed or deleted,</text><text x="288" y="262" font-size="13" fill="#3d3c3a">even with stolen passwords</text><text x="288" y="280" font-size="13" fill="#3d3c3a">Every business needs this one</text><rect x="532" y="196" width="208" height="100" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="550" y="223" font-size="15" font-weight="600" fill="#1a1917">Recovery site</text><text x="550" y="244" font-size="13" fill="#3d3c3a">A second cloud or on site</text><text x="550" y="262" font-size="13" fill="#3d3c3a">Restored and checked to</text><text x="550" y="280" font-size="13" fill="#3d3c3a">the login screen, then off</text><g fill="none" stroke="#8a8780" stroke-width="1.25"><path d="M230 158.0H250V106.0H268" marker-end="url(#arb)"/><path d="M230 186.0H250V246.0H268" marker-end="url(#arb)"/><path d="M496 246.0H530" marker-end="url(#arb)"/></g></svg></div><figcaption>A layered backup: three copies, one of them immutable. Production and recovery can be any mix of public cloud, private cloud, data centre or on site.</figcaption></figure>
+<p>The technology underneath is your choice. Your main systems might run in one of the big public clouds such as Azure or AWS, in a private cloud, or on your own site, depending on how your business works and how much flexible capacity it needs. The recovery site can sit in a different place again. For example, production can run in a public cloud and recover into a private cloud. What protects you is having separate copies, one of them immutable, and proof that they restore. The brand of cloud matters much less.</p>
+<p>Not every business needs every layer. A local copy and a standby site are for businesses where downtime is measured in lost transactions and lost customers. Every business needs the immutable copy. And in this day and age, every business needs automated test restores with a report: a backup is only proven when it has been restored, and the report is your evidence for the board and the insurer.</p>
+<p><strong>A word on cloud software.</strong> Many smaller businesses, and most professional firms, now run their main business tools as online software (SaaS) for accounts, practice management or their industry&rsquo;s main system. With SaaS you are handing the provider the risk and effort of running the infrastructure. So they are obliged to do security, backup and disaster recovery well on their side.</p>
+<p>More and more providers, including Microsoft 365, Google Workspace and Salesforce, now let an independent backup service take its own copy of your data. Many still don&rsquo;t. And the law won&rsquo;t fill the gap for you. Since September 2025 the EU Data Act guarantees you can take your data with you when you leave a provider. It doesn&rsquo;t guarantee you can back it up while you stay. Read the fine print, and get in writing how your provider protects your data and how quickly you&rsquo;d get it back. Don&rsquo;t accept &ldquo;it&rsquo;s in the cloud&rdquo; as the answer. As outages and breaches at the biggest providers have shown, the cloud is not always as protected as people assume.</p>
+<p><strong>Be practical about it.</strong> We&rsquo;re fans of good SaaS. The big platforms generally run better than anything a smaller business could build itself, which is why the model has done so well. The leading accounting platforms, such as Xero and QuickBooks Online, let you export your data automatically every day through their API, and there are backup tools that do it for you. That export is a copy of your records, not a second system, so still plan for the worst case. If the platform were unavailable for days, how would you keep invoicing and paying, by hand or on another system? A provider with the safeguards in this article will usually have you trading again quickly. Just make sure you know what they are. Ask for their security certificate (SOC 2 or ISO 27001), how quickly they commit to restoring service and data, and when they last tested their own recovery. Get the answers in writing.</p>
+<p><strong>Keep the finance team working.</strong> For your accounts system in particular, it&rsquo;s worth switching one of those backup tools on, so you have a daily copy of the ledger. But a copy of the data isn&rsquo;t the same as being able to work. Agree with whoever runs your finances how you would keep paying staff and suppliers, and chasing what you&rsquo;re owed, if the system was down for a few days. Keep a recent export of supplier bank details, open invoices and money owed to you somewhere safe, and agree a simple manual way to raise and approve payments in the meantime.</p>
 '''),
-        ('protect', 'Step 4: Protect the business', '''
-<p>Protection is where most of the technology sits, and where most of the jargon lives. Here is what each piece does, in plain terms, and the question to ask about it.</p>
-<div class="tbl-wrap"><table class="cmp">
-<tr><th>Control</th><th>What it does for you</th><th>The question to ask</th></tr>
-<tr><td><a href="/iam">Identity and access management</a></td><td>Makes sure only the right people get in. Two-step sign-in on every account, and people only see what their job needs (least privileged access).</td><td>&ldquo;Is there any account, including mine, that can sign in with just a password?&rdquo;</td></tr>
-<tr><td><a href="/endpoint-security">Endpoint security and EDR</a></td><td>Protection on every laptop and server that spots suspicious behaviour, not just known viruses, and can isolate a device in seconds.</td><td>&ldquo;If a laptop was infected at 2am on Saturday, who would know, and what would happen?&rdquo;</td></tr>
-<tr><td>Patching</td><td>Applies security updates to every device and application on a schedule, with proof.</td><td>&ldquo;What percentage of our devices are fully up to date today?&rdquo;</td></tr>
-<tr><td>Email security</td><td>Filters fake senders and dangerous links before they reach staff, and warns on outside email.</td><td>&ldquo;What happens to an email that pretends to be from me?&rdquo;</td></tr>
-<tr><td>Email domain protection (DMARC)</td><td>Stops criminals sending email that appears to come from your own domain, to your customers and suppliers. A specialist DMARC service monitors and enforces it.</td><td>&ldquo;Is our DMARC policy set to reject, and who checks the reports?&rdquo;</td></tr>
-<tr><td>Staff training</td><td>Short, regular training and simulated phishing tests, plus an easy way to report something odd without embarrassment.</td><td>&ldquo;What was our click rate on the last test, and is it falling?&rdquo;</td></tr>
-<tr><td><a href="/network-security">Network security</a></td><td>Firewalls, secure Wi-Fi and filtering that block known bad websites and keep guests off the business network.</td><td>&ldquo;Is our guest Wi-Fi separate from the systems that run the business?&rdquo;</td></tr>
-<tr><td>Automated security policy</td><td>Every new laptop gets the same security settings and software automatically the moment it is switched on, so nothing depends on someone remembering.</td><td>&ldquo;If we gave a new starter a laptop tomorrow, how would we know it was secure?&rdquo;</td></tr>
-<tr><td>Company data in the cloud, not on PCs</td><td>Desktop and document folders redirect to secure company cloud storage, so nothing important lives only on one laptop.</td><td>&ldquo;If a laptop was stolen tonight, what would we lose?&rdquo;</td></tr>
-<tr><td>Encryption</td><td>Scrambles the data on every device and in storage, so a lost laptop or a stolen disk is unreadable.</td><td>&ldquo;Is every laptop encrypted, and can you prove it?&rdquo;</td></tr>
-</table></div>
-<p>The last three are what turn a lost or stolen laptop from a reportable data breach into a replacement-hardware bill. See <a href="/lost-or-stolen-laptop">what to do when a work laptop is lost or stolen</a>.</p>
-<p>None of this needs fifty products. It needs a small number of well-chosen ones, set up properly and checked every month. For the fuller picture, see our <a href="/outsourced-cyber">owner&rsquo;s guide to cyber security for small business</a>.</p>
+        ('framework', 'Step 4: Build the rest on a simple framework', '''
+<p>Once you can recover, build the rest around a proven framework. The one we use is the NIST Cybersecurity Framework, published free by the US National Institute of Standards and Technology. It&rsquo;s used by businesses of every size around the world, and insurers and regulators recognise it. It lines up with ISO 27001 and the EU&rsquo;s NIS2 rules, so the work counts if you ever need either. It covers six areas: govern, identify, protect, detect, respond and recover. For a smaller business they boil down to five jobs:</p>
+<ol>
+<li><strong>Govern.</strong> Decide who owns cyber risk, write down a few simple rules, and review them like any other risk. This one&rsquo;s a no-brainer, and it&rsquo;s what insurers ask about first.</li>
+<li><strong>Know who can get into what.</strong> List your main systems and who should have access to each. Make sure new starters get only what they need, and that leavers lose access on their last day.</li>
+<li><strong>Protect.</strong> The traditional measures most owners already know: email security, a firewall, keeping software up to date, and a second step at sign-in on every account. Email security that checks who is really sending, and spots unusual behaviour, stops a lot of fraud before anyone sees it.</li>
+<li><strong>Detect and respond.</strong> This is where most smaller businesses have nothing at all. Criminals now use AI to write convincing emails and move faster. The answer is to use AI to fight AI: systems that learn what normal looks like in your business and act within seconds when something isn&rsquo;t right, day or night.</li>
+<li><strong>Recover.</strong> Your backups and recovery site from step 3, tested regularly.</li>
+</ol>
+<p>None of this is new or exotic. Keep the basics working properly and you remove most of the risk.</p>
 '''),
-        ('detect', 'Step 5: Detect and respond, around the clock', '''
-<p>Attacks rarely happen at 10am on a Tuesday when everyone is at their desk. They happen overnight, at weekends and over bank holidays, because that is when nobody is watching.</p>
-<p>Two pieces of technology do the watching:</p>
+        ('money', 'Step 5: Look after the money', '''
+<p>Payment fraud reaches every business, breached or not, so the finance controls matter as much as the technology. The fraud follows the same four steps every time, and each step can be broken. You only need one control to hold for the money to stay put.</p>
+<figure class="fig"><div class="fig-scroll"><svg viewBox="0 0 760 280" role="img" aria-label="Every step of a payment fraud has a control that stops it" font-family="DM Sans, Arial, sans-serif"><defs><marker id="arf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs><text x="20" y="30" font-size="17" font-weight="600" fill="#1a1917">Every step of a payment fraud has a control that stops it</text><text x="20" y="52" font-size="13" fill="#8a8780">Top row: how the fraud happens. Bottom row: what stops each step.</text><rect x="20" y="76" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="104.0" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Your data leaks</text><text x="104.0" y="124" text-anchor="middle" font-size="13" fill="#3d3c3a">in someone&#8217;s breach</text><rect x="20" y="196" width="168" height="64" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="2"/><text x="104.0" y="223" text-anchor="middle" font-size="15" font-weight="400" fill="#1a1917">Assume your details</text><text x="104.0" y="244" text-anchor="middle" font-size="13" fill="#3d3c3a">are already out there</text><path d="M104 140V196" stroke="#8a8780" stroke-width="1.25" stroke-dasharray="4 4" fill="none"/><path d="M188 108.0H202" stroke="#8a8780" stroke-width="1.25" fill="none" marker-end="url(#arf)"/><rect x="204" y="76" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="288.0" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">They pose as</text><text x="288.0" y="124" text-anchor="middle" font-size="13" fill="#3d3c3a">someone you trust</text><rect x="204" y="196" width="168" height="64" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="2"/><text x="288.0" y="223" text-anchor="middle" font-size="15" font-weight="400" fill="#1a1917">DMARC, and a second</text><text x="288.0" y="244" text-anchor="middle" font-size="13" fill="#3d3c3a">step at sign-in</text><path d="M288 140V196" stroke="#8a8780" stroke-width="1.25" stroke-dasharray="4 4" fill="none"/><path d="M372 108.0H386" stroke="#8a8780" stroke-width="1.25" fill="none" marker-end="url(#arf)"/><rect x="388" y="76" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="472.0" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">A request arrives</text><text x="472.0" y="124" text-anchor="middle" font-size="13" fill="#3d3c3a">email, call or text</text><rect x="388" y="196" width="168" height="64" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="2"/><text x="472.0" y="223" text-anchor="middle" font-size="15" font-weight="400" fill="#1a1917">Call back on a number</text><text x="472.0" y="244" text-anchor="middle" font-size="13" fill="#3d3c3a">you already had</text><path d="M472 140V196" stroke="#8a8780" stroke-width="1.25" stroke-dasharray="4 4" fill="none"/><path d="M556 108.0H570" stroke="#8a8780" stroke-width="1.25" fill="none" marker-end="url(#arf)"/><rect x="572" y="76" width="168" height="64" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="656.0" y="103" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1917">Money is paid</text><text x="656.0" y="124" text-anchor="middle" font-size="13" fill="#3d3c3a">to the wrong account</text><rect x="572" y="196" width="168" height="64" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="2"/><text x="656.0" y="223" text-anchor="middle" font-size="15" font-weight="400" fill="#1a1917">A second approver</text><text x="656.0" y="244" text-anchor="middle" font-size="13" fill="#3d3c3a">and the bank name check</text><path d="M656 140V196" stroke="#8a8780" stroke-width="1.25" stroke-dasharray="4 4" fill="none"/></svg></div><figcaption>How payment fraud happens, and the control that breaks each step.</figcaption></figure>
+<p>These are the controls that stop most of it:</p>
 <ul>
-<li><strong>SIEM</strong> (security information and event management) collects the warning signs from every device, mailbox and system into one place, so a pattern that looks harmless in one place and suspicious across three gets spotted.</li>
-<li><strong>SOAR</strong> (security orchestration, automation and response) takes the first actions automatically, in seconds: locking a compromised account, isolating an infected laptop, blocking a malicious sender.</li>
+<li><strong>Call back before you pay a new account.</strong> Any new payee or change of bank details is confirmed by phone, on a number you already had. Never use a number from the email or the invoice.</li>
+<li><strong>Two people for new payees and large payments.</strong> One person sets them up and a second person approves. Someone under pressure can be fooled. Two people rarely are.</li>
+<li><strong>Never ignore the bank&rsquo;s name check.</strong> Since October 2025, Irish and EU banks must check that the name on the receiving account matches the payee before a euro transfer goes, free of charge. A &ldquo;no match&rdquo; or &ldquo;close match&rdquo; warning is a reason to stop and call. If your bank lets you switch it off for bulk payment files, don&rsquo;t.</li>
+<li><strong>Limit who can change bank details,</strong> and log every change.</li>
+<li><strong>Make it safe to question the boss.</strong> Fake &ldquo;urgent and confidential&rdquo; requests rely on staff being afraid to check. Tell your team, in writing, that nobody will ever be criticised for pausing a payment to confirm it.</li>
+<li><strong>Close the email doors.</strong> Domain protection (DMARC), so nobody can send email that looks exactly like it comes from you; roughly three in four Irish domains still don&rsquo;t have it switched on fully. A second step at sign-in on every mailbox. And an alert when someone sets up a hidden forwarding rule.</li>
+<li><strong>Know who to ring in the first hour.</strong> Your bank&rsquo;s 24-hour fraud line, then the Garda and your insurer. Banks can sometimes recall a payment, but only if they hear quickly.</li>
+<li><strong>Set limits and alerts with your bank,</strong> and have them sent to someone other than the person paying.</li>
 </ul>
-<p>The technology is only half of it. Someone has to look at the alert and decide what it means, at 3am on a Sunday. That is the part a smaller business cannot sensibly staff itself, and the main reason to use a partner. See <a href="/detection-response">detection and response</a>.</p>
-'''),
-        ('govern', 'Step 6: Govern it like any other business risk', '''
-<p>Governance sounds like paperwork. It is really just answering four questions and writing the answers down.</p>
-<h3>Who owns the risk?</h3>
-<p>One named director, not &ldquo;IT&rdquo;. Only 31% of UK businesses have a board member or trustee responsible for cyber security. Directors stay accountable whoever does the work, and under the EU&rsquo;s NIS2 rules management can be held personally responsible in sectors that are in scope.</p>
-<h3>What are the rules?</h3>
-<p>A short set of policies people actually follow: who can approve payments, how bank detail changes are checked, who gets admin access, what happens when someone leaves, how suppliers with access to your systems are vetted.</p>
-<h3>What happens on the bad day?</h3>
-<p>Three related plans, each with a different job:</p>
-<ul>
-<li>An <a href="/cyber-incident-response-plan">incident response plan</a> deals with the attack itself: who leads, who to call, how to contain it.</li>
-<li>A disaster recovery plan gets the systems and data back. See <a href="/backup-dr">backup and disaster recovery</a>.</li>
-<li>A business continuity plan keeps you trading while that happens: how orders are taken and staff are paid with the systems down.</li>
-</ul>
-<p>Only a quarter of UK businesses have a formal incident response plan. Among small businesses, the share with a continuity plan that covers cyber fell from 53% to 44% in a year.</p>
-<h3>How do you prove it?</h3>
-<p>Insurers, auditors, large customers and buyers all now ask. A monthly report and a yearly review give you the evidence. See <a href="/governance-cyber">cyber security governance</a> and <a href="/cyber-insurance">what insurers ask for</a>.</p>
-'''),
-        ('when-it-happens', 'When it happens: the regulator, the press and your customers', '''
-<p>How you handle the first 72 hours decides most of the reputational damage. Businesses rarely lose customers because they were attacked. They lose them because they went quiet, said too little too late, or were found to have played it down.</p>
-<ul>
-<li><strong>The regulator.</strong> If personal data is involved and there is a risk to people, the Data Protection Commission in Ireland or the ICO in the UK must normally be told within 72 hours of you becoming aware.</li>
-<li><strong>Your customers.</strong> If the risk to them is high, they must be told without undue delay. Tell them what happened, what it means for them, what to do, and what you are doing about it.</li>
-<li><strong>The press and your community.</strong> Have one spokesperson and a short holding statement ready before anyone calls. Brief staff, because they will be asked.</li>
-<li><strong>Your insurer, bank and the police.</strong> Often the first calls, especially where money has moved.</li>
-</ul>
-<p>The detail, with a holding statement you can adapt, is in <a href="/data-breach-notification">data breach notification: the regulator, your customers and the press</a>. If you think something is wrong right now, go to <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
-'''),
-        ('value', 'What good cyber risk management is worth', '''
-<p>Owners usually see cyber security as the cost of staying safe. It is also one of the few areas of technology that shows up directly in what the business is worth.</p>
-<ul>
-<li><strong>It protects earnings.</strong> One diverted payment or a week offline can wipe out a quarter&rsquo;s profit.</li>
-<li><strong>It protects the multiple.</strong> A business is valued on a multiple of its profit. Buyers now examine cyber security in due diligence, and a recent breach or weak controls is a reason to lower the offer, hold back part of the price or walk away. Clean, evidenced controls remove that reason.</li>
-<li><strong>It protects the brand.</strong> Trust takes years to build and one badly handled incident to lose. That is goodwill, and goodwill is on the balance sheet when you sell.</li>
-<li><strong>It keeps doors open.</strong> Insurers, banks and larger customers increasingly ask for evidence before they will cover you, lend to you or buy from you.</li>
-</ul>
-<p>Our <a href="/value-calculator">exit value calculator</a> shows what a change in profit or risk does to the value of your business. It is the same discipline we apply to <a href="/guide">every technology decision</a>: what it costs, and what it does to the value of the business.</p>
+<div class="note"><p><strong>See how your business scores.</strong> Our free <a href="/payment-fraud-check">payment fraud check</a> takes about three minutes: ten questions, half on finance controls and half on email. It also has a free <a href="/payment-fraud-check#card">first-hour fraud card</a> to pin up beside whoever makes payments. For how these frauds unfold step by step, read our <a href="/invoice-fraud">guide to invoice fraud and payment diversion</a>.</p></div>
 '''),
         ('start', 'Where to start this month', '''
-<p>If this all feels like a lot, start with five things. Most businesses can do all of them within 30 days.</p>
 <ol>
-<li><strong>Run the <a href="/cyber-risk-calculator">calculator</a></strong> and share the number with your fellow directors.</li>
-<li><strong>Ask when the backups were last test-restored,</strong> and whether they can be deleted by someone with an admin password.</li>
-<li><strong>Turn on two-step sign-in for every account,</strong> starting with yours and the finance team&rsquo;s.</li>
-<li><strong>Introduce a call-back rule</strong> for any change of bank details, using a number you already hold, never one from the email.</li>
-<li><strong>Write a one-page incident plan:</strong> who decides, who to call, and where the phone numbers are kept if email is down.</li>
+<li><strong>Place your business</strong> on the table in step 2, and agree with your fellow directors which of the three risks would hurt most.</li>
+<li><strong>Write down your recovery time and recovery point,</strong> and ask your IT provider when a backup was last actually restored. If nobody knows, the answer is never.</li>
+<li><strong>Check you have an immutable copy</strong> of everything, including the data in your cloud software.</li>
+<li><strong>Take the payment fraud check</strong> with whoever runs your finances, and put the call-back rule in writing this week.</li>
+<li><strong>Ask what would spot an attack at 2am on a Sunday.</strong> If the answer is nothing, that&rsquo;s your next conversation.</li>
 </ol>
-<p>Then ask for the eight monthly numbers above. If nobody can give them to you, that tells you as much as any assessment.</p>
+<p>Cyber risk is real, but it&rsquo;s manageable. Treat it like any other business risk, do the basics well, and you&rsquo;ll be a harder target than most.</p>
 '''),
     ],
     faqs=[
-        ('What is cyber risk management?', 'Cyber risk management is the ongoing process of identifying what a cyber attack would cost your business, reducing the chance of it happening, and making sure you can recover and keep customer trust when it does. For a smaller business it comes down to six steps: assess, measure, make sure you can recover, protect, detect and respond, and govern.'),
+        ('What is cyber risk management?', 'Cyber risk management is the ongoing process of working out what a cyber attack would cost your business, reducing the chance of it happening, and making sure you can recover and keep customer trust when it does. For a smaller business it comes down to five steps: ask what a breach would cost you, decide which kind of business you are, start with backup, build the rest on a proven framework such as NIST, and look after the money.'),
         ('Who is responsible for cyber risk in a small business?', 'The directors. Day-to-day work can be done by an internal IT person or an outsourced partner, but accountability for how the business manages risk stays with the board. One named director should own it and receive a short monthly report.'),
-        ('What should a small business do first about cyber security?', 'Make sure you can recover. Backups that cannot be deleted, tested by actually restoring from them, limit how bad any attack can get. Then turn on two-step sign-in everywhere and add a phone call-back check before any change of bank details is paid.'),
+        ('What should a small business do first about cyber security?', 'Make sure you can recover. Backups that cannot be changed or deleted, tested by actually restoring from them, limit how bad any attack can get. Then turn on two-step sign-in everywhere and add a phone call-back check before any change of bank details is paid.'),
+        ('What is the NIST Cybersecurity Framework?', 'A free framework from the US National Institute of Standards and Technology, used by businesses of every size worldwide. It organises cyber security into six areas: govern, identify, protect, detect, respond and recover. It lines up with ISO 27001 and the EU&rsquo;s NIS2 rules.'),
         ('How much should a business spend on cyber security?', 'Work it out from the risk rather than a percentage of revenue. Estimate what your most likely incidents would cost and how likely they are, then compare that with the cost of the controls that prevent them. For most smaller businesses, properly managed security costs a small fraction of a single serious incident.'),
         ('Is cyber risk mainly a financial risk or a reputational one?', 'Both, but owners tend to underestimate the reputational side. The direct costs of an incident are often survivable and partly insurable. The loss of customer trust, especially in businesses that hold money or sensitive information, can last far longer and shows up in the value of the business.'),
     ],
-    sources=[CSBS26, SOPHOS_BK, HISCOX, DPC, ICO, NCSC_UK],
-    related=['cyber-risk-calculator', 'immutable-backups', 'cyber-incident-response-plan', 'data-breach-notification', 'lost-or-stolen-laptop', 'outsourced-cyber'],
+    sources=[
+        '<a href="https://www.nist.gov/cyberframework" target="_blank" rel="noopener">NIST Cybersecurity Framework 2.0</a>',
+        '<a href="https://digital-strategy.ec.europa.eu/en/policies/data-act" target="_blank" rel="noopener">European Commission, The Data Act</a>',
+        '<a href="https://bpfi.ie/payrightnow/verification-of-payee-vop/" target="_blank" rel="noopener">BPFI, Verification of Payee</a>',
+    ],
+    related=['payment-fraud-check', 'cyber-risk-calculator', 'downtime-calculator', 'immutable-backups', 'business-continuity-plan', 'cyber-incident-response-plan'],
     cta_h='Want a straight read on your cyber risk?',
     cta_p='Twenty minutes, no jargon, no obligation. You will leave knowing where the business is exposed, what it could cost, and what to fix first.',
-    cta_secondary=('Run the cyber risk calculator', '/cyber-risk-calculator'),
 ),
 
 # ==========================================================================

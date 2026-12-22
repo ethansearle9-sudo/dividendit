@@ -23,7 +23,14 @@ STYLE = r'''
 .dtc-kpi span{font-size:.8rem;color:rgba(255,255,255,.72);line-height:1.35;display:block;margin-top:.3rem}
 .dtc-out p{color:rgba(255,255,255,.85);font-size:.92rem;margin:.6rem 0 0;max-width:none}
 .dtc-out a{color:#b7dac9}
+.dtc-out p strong{color:#fff!important}
 .dtc-cta{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:1.2rem}
+.dtc-ramp{background:var(--accent-green-light);border:1px solid var(--accent-green-mid);border-radius:12px;padding:1.6rem;margin:1.5rem 0}
+.dtc-ramp .label{margin-bottom:.6rem}
+.dtc-ramp h3{margin:0 0 .5rem;font-family:var(--font-display);font-weight:400;font-size:1.45rem;color:var(--text-dark)}
+.dtc-ramp p{font-size:.95rem;margin:0;max-width:none}
+.dtc-ramp .dtc-cta{align-items:center}
+.dtc-ramp small{font-size:.8rem;color:var(--text-muted)}
 .bcp-dl{background:#fff;border:2px solid var(--accent-green);border-radius:12px;padding:1.5rem 1.6rem;margin:1.5rem 0 2rem}
 .bcp-dl h3{margin:0 0 .4rem}
 .bcp-dl .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin:.9rem 0}
@@ -64,6 +71,7 @@ CALC = STYLE + r'''
   </div>
 </form>
 <div class="dtc-out" id="dtc-out" aria-live="polite"></div>
+<aside class="dtc-ramp" id="dtc-ramp" aria-label="The upside: AI automation calculator"></aside>
 <script>
 (function(){
   function num(id){ var v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; }
@@ -94,10 +102,21 @@ CALC = STYLE + r'''
       + '<p>The number that changes this most is how fast you can recover, which comes down to backups you have actually tested and a plan everyone knows. Our free <a href="/business-continuity-plan#template">business continuity plan template</a> walks you through both.</p>'
       + '<div class="dtc-cta"><a class="btn green" href="/business-continuity-plan#template">Get the free plan template</a>'
       + '<a class="btn" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" onclick="trackEvent(\'book_call_click\',{location:\'downtime-calculator-result\'})">Talk through your number: 20 minutes, free</a></div>';
+    /* The off-ramp: the same numbers, the upside. Typical settings from /ai-automation-calculator:
+       25% of time on routine work, half of it taken on by AI, 37.5-hour week. */
+    var freed = staff * 0.25 * 0.5, people = freed >= 10 ? Math.round(freed) : Math.round(freed * 2) / 2;
+    var q = 'cur=' + cur + '&rev=' + Math.round(rev) + '&staff=' + Math.round(staff) + '&pay=' + Math.round(pay);
+    document.getElementById('dtc-ramp').innerHTML = '<div class="label">The other side of the ledger</div>'
+      + '<h3>Technology is a risk you can manage. It is also how you grow.</h3>'
+      + '<p>Downtime is worth planning for, not losing sleep over. The same systems, set up well, can give your team time back: with your numbers and typical settings, AI could free about <strong>'
+      + Math.round(freed * 37.5) + ' hours a week</strong>, ' + (people === 1 ? 'one person' : people + ' people') + '&rsquo;s worth of time, for work that grows the business and what it is worth.</p>'
+      + '<div class="dtc-cta"><a class="btn green" href="/ai-automation-calculator?' + q + '" onclick="trackEvent(\'offramp_click\',{from:\'downtime-calculator\',to:\'ai-automation-calculator\'})">See what AI could add</a>'
+      + '<small>Your numbers carry across.</small></div>';
   }
   var f = document.getElementById('dtc'), used = false;
   f.addEventListener('input', calc); f.addEventListener('change', calc);
-  f.addEventListener('change', function(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } });
+  function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } }
+  f.addEventListener('input', track); f.addEventListener('change', track);
   calc();
 })();
 </script>
@@ -141,7 +160,8 @@ DOWNLOAD = STYLE + r'''
     if (!f.email.value || f.email.value.indexOf('@') < 1 || !f.name.value) { f.reportValidity && f.reportValidity(); return; }
     var data = {}; new FormData(f).forEach(function(v, k){ data[k] = v; });
     fetch(f.action, {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'}, body: JSON.stringify(data)})
-      .finally(function(){ show(); if (typeof trackEvent === 'function') trackEvent('generate_lead', {form: 'bcp-template'}); });
+      .then(function(r){ return r.ok; }, function(){ return false; })
+      .then(function(sent){ show(); if (typeof trackEvent === 'function') trackEvent(sent ? 'generate_lead' : 'form_send_failed', {form: 'bcp-template'}); });
   });
 })();
 </script>
@@ -162,14 +182,14 @@ dict(
     extra_schema=[{
         '@context': 'https://schema.org', '@type': 'DigitalDocument',
         'name': 'Business Continuity Plan Template',
-        'description': 'A free seven-section business continuity plan template for businesses of 10 to 150 people, in Word and PDF.',
+        'description': 'A free seven-section business continuity plan template for businesses of six people or more, in Word and PDF.',
         'url': 'https://dividendit.com/business-continuity-plan#template',
         'encodingFormat': ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/pdf'],
         'isAccessibleForFree': True,
         'author': {'@id': 'https://dividendit.com/#org'},
     }],
     h1='Business continuity plan for a small business, <em>with a free template</em>',
-    sub='A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of 10 to 150 people it should fit on a few pages, and it is mostly about your systems, your people and your cash.',
+    sub='A business continuity plan is a short written answer to one question: if something stops us working tomorrow, what do we do in the first hour, the first day and the first week? For a business of six people or more it should fit on a few pages, and it is mostly about your systems, your people and your cash.',
     sections=[
         ('what', 'What a business continuity plan is, in one paragraph', '''
 <p>A business continuity plan says which parts of the business must keep going, what they depend on, how long each can stop, and who does what when something goes wrong. It is written before the bad day, so that on the bad day nobody is guessing.</p>
@@ -281,7 +301,7 @@ dict(
         ('Do you store the numbers I enter?', 'No. The calculation runs in your browser and nothing is sent anywhere.'),
     ],
     sources=[],
-    related=['business-continuity-plan', 'cyber-risk-calculator', 'backup-dr', 'immutable-backups', 'cost-calculator', 'true-cost'],
+    related=['business-continuity-plan', 'cyber-risk-calculator', 'ai-automation-calculator', 'backup-dr', 'immutable-backups', 'cost-calculator'],
     cta_h='Want to bring that number down?',
     cta_p='A 20-minute call on how fast you could really recover, and what would shorten it. No jargon, no obligation.',
     cta_secondary=('Get the free continuity plan template', '/business-continuity-plan#template'),

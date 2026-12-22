@@ -34,6 +34,16 @@ clone): byline dates come from git, and a shallow clone stamps every page with t
 Every form that posts to Formspree is covered by the spam trap in `assets/site.js`: a hidden
 `_gotcha` field plus a three-second minimum. Nothing to add per form.
 
+## Own visits
+Open `https://dividendit.com/notme` once in each browser that should not be counted. Google Analytics and
+HubSpot then ignore it, wherever it connects from. `/notme?off=1` undoes it.
+Deploy previews and automated browsers are never counted.
+
+To test a tracked link from an excluded browser, add `testvisit=1` to it: that tab is counted until it is closed.
+
+The check is `_shell/analytics.html`, which `tools/shell.js` puts into every page on deploy. The lasting cookie is
+set by `netlify/edge-functions/notme.js`, because Safari deletes anything a script stores after 7 days.
+
 ## Housekeeping
 - Retired URLs are redirected in `netlify.toml`.
 - Old drafts and previews (`v1`, `v2`, `v3`, `old-*`, `*-preview`) carry a `noindex` tag and are not in the sitemap.

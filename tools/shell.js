@@ -38,6 +38,12 @@ const blocks = {
   scripts: `<script src="${stamp('assets/site.js')}"></script>`,
 };
 
+// Who gets counted (own visits, previews and bots are not). Pages carry an older
+// copy of this block; on Netlify it is swapped for _shell/analytics.html, so the
+// committed pages, and the byline dates git gives them, do not move.
+const analytics = read('_shell/analytics.html');
+const oldAnalytics = /<!-- Self-exclusion\.[\s\S]*?<script[^>]*id="hs-script-loader"[^>]*><\/script>/;
+
 const check = process.argv.includes('--check');
 let changed = 0, pages = 0;
 
@@ -56,6 +62,13 @@ for (const file of fs.readdirSync(root)) {
       continue;
     }
     out = out.replace(re, () => `<!-- shell:${name} -->\n${html}\n<!-- /shell:${name} -->`);
+  }
+  if (process.env.NETLIFY && src.includes('googletagmanager.com/gtag')) {
+    if (!oldAnalytics.test(out)) {
+      console.error(`${file}: tracking block not found`);
+      process.exitCode = 1;
+    }
+    out = out.replace(oldAnalytics, () => analytics);
   }
   if (process.env.NETLIFY) out = out.replace(/\/assets\/page\.css(\?v=\w+)?/g, stamp('assets/page.css'));
   if (out !== src) {

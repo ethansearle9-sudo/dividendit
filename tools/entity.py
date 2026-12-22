@@ -32,12 +32,13 @@ LOCATIONS = {
     'it-support-limerick':      {'city': 'Limerick',   'region': 'Co. Limerick',  'country': 'IE', 'phone': '', 'street': '', 'postcode': ''},
     'it-support-galway':        {'city': 'Galway',     'region': 'Co. Galway',    'country': 'IE', 'phone': '', 'street': '', 'postcode': ''},
     'it-support-ennis-shannon': {'city': 'Ennis',      'region': 'Co. Clare',     'country': 'IE', 'phone': '', 'street': '', 'postcode': ''},
+    'it-support-london':        {'city': 'London',     'region': 'Greater London', 'country': 'GB', 'phone': '', 'street': '', 'postcode': ''},
+    'it-support-edinburgh':     {'city': 'Edinburgh',  'region': 'City of Edinburgh', 'country': 'GB', 'phone': '', 'street': '', 'postcode': ''},
     'it-support-winchester':    {'city': 'Winchester', 'region': 'Hampshire',     'country': 'GB', 'phone': '', 'street': '', 'postcode': ''},
-    'it-support-johannesburg':  {'city': 'Johannesburg', 'region': 'Gauteng',     'country': 'ZA', 'phone': '', 'street': '', 'postcode': ''},
 }
 
 # The registered/primary contact point, used on the Organization node.
-PRIMARY = {'phone': '', 'email': 'ethan@dividendit.com',
+PRIMARY = {'phone': '', 'email': 'info@dividendit.com',
            'street': '', 'city': '', 'region': '', 'postcode': '', 'country': 'IE'}
 
 
