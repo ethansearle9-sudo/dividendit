@@ -113,6 +113,9 @@ CALC = STYLE + r'''
       + '<div class="dtc-cta"><a class="btn green" href="/ai-automation-calculator?' + q + '" onclick="trackEvent(\'offramp_click\',{from:\'downtime-calculator\',to:\'ai-automation-calculator\'})">See what AI could add</a>'
       + '<small>Your numbers carry across.</small></div>';
   }
+  /* Links to UK owners carry ?cur=GBP so the calculator opens in sterling. */
+  var qc = new URLSearchParams(location.search).get('cur');
+  if (qc === 'GBP' || qc === 'EUR') document.getElementById('dtc-cur').value = qc;
   var f = document.getElementById('dtc'), used = false;
   f.addEventListener('input', calc); f.addEventListener('change', calc);
   function track(){ if (!used && typeof trackEvent === 'function') { used = true; trackEvent('calculator_used', {calculator: 'downtime'}); } }
