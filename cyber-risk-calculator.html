@@ -382,6 +382,8 @@
       + '; expected per year ' + money(eal, cur) + '; value at risk ' + money(valueHit, cur)
       + '; revenue ' + money(rev, cur) + ', staff ' + staff + '; missing: ' + CTL.filter(function(c){ return !has(c[0]); }).map(function(c){ return c[0]; }).join(',');
   }
+  var qc = new URLSearchParams(location.search).get('cur');
+  if (qc === 'GBP' || qc === 'EUR') document.getElementById('crc-cur').value = qc;
   document.getElementById('crc').addEventListener('input', calc);
   document.getElementById('crc').addEventListener('change', calc);
   calc();
