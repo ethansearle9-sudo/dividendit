@@ -8,7 +8,7 @@ Contact: info@dividendit.com. Book a 20-minute call: https://calendly.com/divide
 
 - [AI Automation Calculator: Savings and Growth](https://dividendit.com/ai-automation-calculator): A free AI automation calculator for business owners: the hours your team gets back, the cost saved, the extra work it can take on, and your revenue per employee.
 - [Business Valuation Calculator Ireland (EBITDA Method, 2026)](https://dividendit.com/business-valuation-calculator-ireland): Free business valuation calculator for Irish SMEs. Enter your EBITDA and sector to see a value range based on 2025 UK and Ireland deal multiples, and what moves it.
-- [Cost of Downtime Calculator](https://dividendit.com/downtime-calculator): A free cost of downtime calculator for business owners: what an hour, a day and a week without your systems would cost in lost revenue and idle staff.
+- [Cost of Downtime Calculator](https://dividendit.com/downtime-calculator): A free cost of downtime calculator for business owners: what an hour, a day and a week without systems would cost, adjusted to how your business makes money.
 - [Cyber Risk Calculator for Business Owners](https://dividendit.com/cyber-risk-calculator): A free cyber risk calculator for business owners: estimate what a cyber attack would cost your business, how likely it is, and what it would do to the value of the business.
 - [Exit Value Impact Calculator](https://dividendit.com/value-calculator): See what your IT is worth at exit. Every euro of recurring profit becomes a multiple of enterprise value. Free calculator for shareholders.
 - [In-House vs Outsourced IT Cost Calculator](https://dividendit.com/cost-calculator): An outsourced IT cost calculator for business owners: see what you would actually save against hiring in-house. Free and interactive.
@@ -61,7 +61,7 @@ Contact: info@dividendit.com. Book a 20-minute call: https://calendly.com/divide
 ## Company
 
 - [About — Why Dividend IT Exists](https://dividendit.com/about): Built by an operator who watched value slip away, and spent a decade learning how owners keep it. Why Dividend IT exists, and what we mean by an IT partner.
-- [Contact — Book a Call](https://dividendit.com/contact): Book a free 20-minute call about your IT support, or send a message. No obligation, no hard sell, no jargon.
+- [Contact Us: IT Support and Cyber Security](https://dividendit.com/contact): Contact Dividend IT about IT support or cyber security in Ireland and the UK. Email us, send a message or book a 20-minute call. We reply within one business day.
 - [Outsourced IT & Cybersecurity](https://dividendit.com/): Outsourced IT support and cybersecurity that pays back. For owners who want technology to protect the business, drive efficiency and build enterprise value.
 - [Outsourced IT Services](https://dividendit.com/services): Outsourced IT services and cybersecurity for SMBs: service desk, security, Microsoft 365 and infrastructure, on rolling monthly contracts with no lock-in.
 - [Privacy Policy](https://dividendit.com/privacy): How Dividend IT collects, uses and protects your personal data, which cookies the site uses, and how to exercise your rights under GDPR.
