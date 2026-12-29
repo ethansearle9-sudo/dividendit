@@ -391,6 +391,9 @@ def build_service(p, cards):
   <div class="steps{' n3' if n == 3 else ''}">{steps}</div>
 </div></section>
 ''')
+    # optional extra section, already marked up
+    if p.get('after_steps'):
+        o.append(p['after_steps'])
     # value
     vl = ''.join(f'<li><strong>{h}</strong>{d}</li>' for h, d in p['value'])
     o.append(f'''<section class="blk alt"><div class="wrap"><div class="split">

@@ -37,10 +37,16 @@ def _git_dates():
     return out
 
 
+# git --follow can mistake a page copied from _template.html for the template
+# itself and report the template's age. True first-publish dates for those.
+PUBLISHED = {'penetration-testing': '2026-12-29'}
+
+
 def for_slug(slug):
     """(published, modified) as YYYY-MM-DD. Today/today for an uncommitted page."""
     today = datetime.date.today().isoformat()
-    return _git_dates().get(slug, (today, today))
+    pub, mod = _git_dates().get(slug, (today, today))
+    return PUBLISHED.get(slug, pub), mod
 
 
 def pretty(iso):

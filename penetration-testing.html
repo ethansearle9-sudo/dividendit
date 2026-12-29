@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="robots" content="noindex">
   <meta charset="UTF-8" />
   <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
        measured, ?notme=0 to start again. Survives IP and country changes. -->
@@ -15,6 +14,8 @@
         }
         var off = localStorage.getItem('ddit_optout') === '1';
         if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
         if (q.has('notme')) {
           document.addEventListener('DOMContentLoaded', function(){
             var n = document.createElement('div');
@@ -42,86 +43,26 @@
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penetration Testing | Dividend IT</title>
-  <meta name="description" content="Penetration testing test page." />
-  <meta property="og:title" content="Penetration Testing | Dividend IT" />
-  <meta property="og:description" content="Penetration testing test page." />
+  <title>Penetration Testing Ireland | Dividend IT</title>
+  <meta name="description" content="Penetration testing for businesses in Ireland and the UK. Independent testers try to break in, then show you what they reached and what to fix first." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://dividendit.com/penetration-testing" />
+  <meta property="og:title" content="Penetration Testing Ireland" />
+  <meta property="og:description" content="Penetration testing for businesses in Ireland and the UK. Independent testers try to break in, then show you what they reached and what to fix first." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dividendit.com/penetration-testing" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
-  <link rel="canonical" href="https://dividendit.com/penetration-testing" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --white: #ffffff; --off-white: #f8f8f6; --light-grey: #f0efed;
-      --mid-grey: #e2e0dc; --text-muted: #8a8780; --text-body: #3d3c3a;
-      --text-dark: #1a1917; --accent-green: #2d6a4f; --accent-green-light: #e8f4ef;
-      --border: #e2e0dc; --font-display: 'DM Serif Display', serif;
-      --font-body: 'DM Sans', sans-serif; --max-w: 1160px; --radius: 4px;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body { font-family: var(--font-body); color: var(--text-body); background: var(--white);
-      font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-
-    /* Page content */
-    .page-wrap { max-width: calc(var(--max-w) + 4rem); margin: 0 auto; padding: 120px 2rem 80px; }
-
-    h1 { font-family: var(--font-display); font-size: clamp(2rem,4vw,3rem);
-      line-height: 1.1; letter-spacing: -0.02em; color: var(--text-dark); margin-bottom: 1.25rem; }
-
-    h1 em { font-style: italic; color: var(--accent-green); }
-
-    h2 { font-family: var(--font-display); font-size: 1.6rem; color: var(--text-dark);
-      margin: 2.5rem 0 0.75rem; }
-
-    h3 { font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin: 1.5rem 0 0.4rem; }
-
-    p { margin-bottom: 1rem; max-width: 680px; }
-
-    .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
-      text-transform: uppercase; color: var(--accent-green); margin-bottom: 1rem; display: block; }
-
-    .lead { font-size: 1.15rem; color: var(--text-body); line-height: 1.7; max-width: 640px; margin-bottom: 2rem; }
-
-    .pill-list { display: flex; flex-wrap: wrap; gap: 0.6rem; list-style: none; margin: 1rem 0 2rem; }
-
-    .pill-list li { background: var(--accent-green-light); color: var(--accent-green);
-      padding: 0.35rem 0.85rem; border-radius: 100px; font-size: 0.82rem; font-weight: 500; }
-
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 1.5rem; margin: 2rem 0; }
-
-    .card { background: var(--off-white); border-radius: 8px; padding: 1.5rem; }
-
-    .card h3 { margin-top: 0; }
-
-    .card p { font-size: 0.9rem; margin-bottom: 0; }
-
-    .cta-strip { background: var(--text-dark); color: var(--white); border-radius: 10px;
-      padding: 2.5rem; margin-top: 4rem; display: flex; align-items: center;
-      justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-
-    .cta-strip h2 { font-family: var(--font-display); font-size: 1.6rem; color: var(--white); margin: 0; }
-
-    .cta-strip p { color: rgba(255,255,255,0.7); margin: 0.5rem 0 0; max-width: none; }
-
-    .btn-primary { display: inline-block; background: var(--accent-green); color: var(--white);
-      padding: 0.75rem 1.75rem; border-radius: var(--radius); font-weight: 600;
-      font-size: 0.9rem; text-decoration: none; transition: opacity 0.2s; white-space: nowrap; }
-
-    .btn-primary:hover { opacity: 0.88; }
-
-    @media (max-width: 960px) {
-      .cta-strip { flex-direction: column; gap: 1.25rem; }
-    }
-    
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Penetration Testing", "serviceType": "Penetration Testing", "description": "Penetration testing for businesses in Ireland and the UK. Independent testers try to break in, then show you what they reached and what to fix first.", "url": "https://dividendit.com/penetration-testing", "provider": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "info@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}], "audience": {"@type": "BusinessAudience", "name": "Business owners and shareholders"}, "datePublished": "2026-12-29", "dateModified": "2026-12-29", "author": {"@type": "Person", "@id": "https://dividendit.com/#author", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT", "description": "Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.", "worksFor": {"@id": "https://dividendit.com/#org"}}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Outsourced Cyber Security", "item": "https://dividendit.com/outsourced-cyber"}, {"@type": "ListItem", "position": 3, "name": "Penetration Testing", "item": "https://dividendit.com/penetration-testing"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is penetration testing?", "acceptedAnswer": {"@type": "Answer", "text": "Penetration testing, or pen testing, is an authorised attempt to break into a business's systems using the methods a real attacker would use. The aim is to find the weaknesses and fix them before a criminal finds them."}}, {"@type": "Question", "name": "How much does a penetration test cost in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on what is tested. The main factors are the number of systems and applications, how complex they are and how deep the test goes, because most of the cost is the tester's time. One small external test costs far less than a full test of networks, applications and people. We agree the scope first and give you a price before any work begins."}}, {"@type": "Question", "name": "How often should we have a penetration test?", "acceptedAnswer": {"@type": "Answer", "text": "Once a year is common, plus another after a major change such as a new application, an office move or a new cloud platform. A test shows how things stood on the day, so it works alongside regular scanning and updates and does not replace them. Our Grow service level includes a yearly independent test."}}, {"@type": "Question", "name": "Will it disrupt the business?", "acceptedAnswer": {"@type": "Answer", "text": "It should not. Timing and limits are agreed in writing, riskier techniques are kept away from live systems and you have a direct contact throughout. No test is completely free of risk, so we also agree what happens if something reacts unexpectedly."}}, {"@type": "Question", "name": "Is penetration testing a legal requirement in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Not for most businesses. GDPR does not name penetration testing, but Article 32 does expect a process for regularly testing and evaluating your security. Financial firms covered by the EU's DORA rules have specific testing duties, and card payment rules (PCI DSS) can require a test depending on how you take payments. Customer contracts may ask for one too. Check your own obligations with your legal adviser."}}, {"@type": "Question", "name": "Who carries out the test?", "acceptedAnswer": {"@type": "Answer", "text": "Specialist testers who are independent of the people who run your IT day to day. That matters most if we manage your IT ourselves, because nobody should mark their own work."}}, {"@type": "Question", "name": "How do I choose a penetration testing company?", "acceptedAnswer": {"@type": "Answer", "text": "Ask five things. Are the testers independent of whoever runs your systems? What qualifications do they hold, such as CREST or OSCP? Is the scope in writing? Can they show you a sample report you can understand? Is a retest included in the price?"}}]}</script>
 <!-- shell:head -->
 <link rel="stylesheet" href="/assets/site.css">
 <!-- /shell:head -->
@@ -242,10 +183,128 @@
 </nav>
 <!-- /shell:nav -->
 <main>
-<div class="page-wrap">
-  <h1>Penetration testing</h1>
-  <p class="lead">This is a test page.</p>
+<section class="sv-hero"><div class="wrap">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/outsourced-cyber">Outsourced Cyber Security</a><span>/</span>Penetration Testing</div>
+  <div class="sv-hero-grid">
+    <div>
+      <div class="label">Outsourced Cyber Security</div>
+      <h1>Penetration testing in Ireland: <em>find out if your defences work</em></h1>
+      <p class="sv-lead">A penetration test is a controlled break-in, carried out with your permission. Independent testers use the methods a criminal would, then show you what they reached, what it would mean for the business and what to fix first. We scope the test with you, help you act on the results and have the fixes checked.</p>
+      <div class="actions"><a class="btn" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a><a class="link-arrow" href="#included">See what's included</a></div>
+    </div>
+    <aside class="glance" aria-label="At a glance"><h2>At a glance</h2><dl><dt>Best for</dt><dd>Owners who need proof, for themselves or for someone asking</dd><dt>What can be tested</dt><dd>Networks, web applications, cloud, WiFi and people</dd><dt>What you get</dt><dd>Ranked findings in plain English, clear fixes and a retest</dd><dt>How often</dt><dd>Usually once a year, and after a major change</dd></dl></aside>
+  </div>
+</div></section>
+<section class="blk"><div class="wrap"><div class="narrow prose">
+  <div class="label">Why test</div>
+  <h2 class="h2">You have paid for security. Does it work?</h2>
+  <p>Most owners cannot answer that. You have a firewall, antivirus and an IT provider who says everything is fine. It may well be. But nobody has tried the doors.</p><p>Think of it like a financial audit. Your finance team keeps the books every day, and once a year someone independent checks them. A penetration test does the same job for your security.</p><p>What testers find is often undramatic: a few small gaps that nobody has joined up. <strong>A good tester joins them up before a criminal does.</strong></p>
+  
+  
+  <style>
+.pt-fig{margin:2.25rem 0 0}
+.pt-fig svg{display:block;width:100%;height:auto}
+.pt-fig figcaption{font-size:.88rem;color:#77746d;margin-top:.9rem;text-align:center;line-height:1.55}
+.pt-fig .pt-phone{display:none;max-width:360px;margin:0 auto}
+@media(max-width:700px){.pt-fig .pt-wide{display:none}.pt-fig .pt-phone{display:block}}
+.pt-find{border:1px solid var(--border);border-radius:12px;background:var(--white);margin-top:2rem;overflow:hidden}
+.pt-find-h{background:var(--off-white);border-bottom:1px solid var(--border);padding:1.3rem 1.6rem}
+.pt-find-h .k{display:block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--warn);margin-bottom:.35rem}
+.pt-find-h h3{font-size:1.15rem;line-height:1.35}
+.pt-find dl{display:grid;grid-template-columns:1fr 1fr}
+.pt-find dl>div{padding:1.3rem 1.6rem;border-top:1px solid var(--border)}
+.pt-find dl>div:nth-child(-n+2){border-top:0}
+.pt-find dl>div:nth-child(odd){border-right:1px solid var(--border)}
+.pt-find dt{font-size:.8rem;font-weight:700;color:var(--accent-green);margin-bottom:.3rem}
+.pt-find dd{font-size:.96rem;line-height:1.65}
+@media(max-width:640px){.pt-find dl{grid-template-columns:1fr}.pt-find dl>div:nth-child(2){border-top:1px solid var(--border)}.pt-find dl>div:nth-child(odd){border-right:0}}
+@media(max-width:640px){
+.cmp-wrap{overflow:visible}.cmp-wrap .cmp{min-width:0;display:block}
+.cmp-wrap .cmp caption{display:block}.cmp-wrap .cmp thead{display:none}
+.cmp-wrap .cmp tbody,.cmp-wrap .cmp tr,.cmp-wrap .cmp td,.cmp-wrap .cmp tbody th{display:block;width:100%}
+.cmp-wrap .cmp tr{border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:.9rem}
+.cmp-wrap .cmp th,.cmp-wrap .cmp td{border:0;padding:.7rem 1rem}
+.cmp-wrap .cmp td{border-top:1px solid var(--border);font-size:.94rem}
+.cmp-wrap .cmp td::before{display:block;font-size:.8rem;font-weight:700;color:var(--accent-green)}
+.cmp-wrap .cmp td:nth-child(2)::before{content:"Vulnerability scan"}
+.cmp-wrap .cmp td:nth-child(3)::before{content:"Risk assessment"}
+.cmp-wrap .cmp td:nth-child(4)::before{content:"Penetration test"}
+}
+</style><figure class="pt-fig"><svg class="pt-wide" viewBox="0 0 760 262" role="img" aria-label="Four small gaps join up into one way in, and fixing any one of them breaks the path" font-family="DM Sans, Arial, sans-serif"><defs><marker id="ptw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs><text x="380" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#77746d">What the tester finds</text><rect x="10" y="34" width="161" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="90.5" y="68" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">An old supplier</text><text x="90.5" y="88" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">login still works</text><rect x="10" y="150" width="161" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="90.5" y="184" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Close accounts</text><text x="90.5" y="204" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">when people leave</text><path d="M90.5 150V114" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M173 73H201" stroke="#8a8780" stroke-width="1.5" marker-end="url(#ptw)"/><rect x="203" y="34" width="161" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="283.5" y="68" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">It has no second</text><text x="283.5" y="88" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">sign-in step</text><rect x="203" y="150" width="161" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="283.5" y="184" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Two-step sign-in</text><text x="283.5" y="204" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">on every account</text><path d="M283.5 150V114" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M366 73H394" stroke="#8a8780" stroke-width="1.5" marker-end="url(#ptw)"/><rect x="396" y="34" width="161" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="476.5" y="68" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">It can see more</text><text x="476.5" y="88" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">than it needs</text><rect x="396" y="150" width="161" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="476.5" y="184" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Limit access</text><text x="476.5" y="204" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">by role</text><path d="M476.5 150V114" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M559 73H587" stroke="#8a8780" stroke-width="1.5" marker-end="url(#ptw)"/><rect x="589" y="34" width="161" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="669.5" y="68" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">Payroll and client</text><text x="669.5" y="88" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">files are open</text><rect x="589" y="150" width="161" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="669.5" y="184" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Lock down and log</text><text x="669.5" y="204" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">sensitive files</text><path d="M669.5 150V114" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><text x="380" y="254" text-anchor="middle" font-size="13" font-weight="600" fill="#2d6a4f">What closes it</text></svg><svg class="pt-phone" viewBox="0 0 340 460" role="img" aria-label="Four small gaps join up into one way in, and fixing any one of them breaks the path" font-family="DM Sans, Arial, sans-serif"><defs><marker id="ptp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8780"/></marker></defs><text x="82" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#77746d">What the tester finds</text><text x="258" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#2d6a4f">What closes it</text><rect x="2" y="34" width="160" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="82" y="68" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">An old supplier</text><text x="82" y="88" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">login still works</text><rect x="178" y="34" width="160" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="258" y="68" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Close accounts</text><text x="258" y="88" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">when people leave</text><path d="M162 73H178" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M82 114V140" stroke="#8a8780" stroke-width="1.5" marker-end="url(#ptp)"/><rect x="2" y="142" width="160" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="82" y="176" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">It has no second</text><text x="82" y="196" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">sign-in step</text><rect x="178" y="142" width="160" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="258" y="176" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Two-step sign-in</text><text x="258" y="196" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">on every account</text><path d="M162 181H178" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M82 222V248" stroke="#8a8780" stroke-width="1.5" marker-end="url(#ptp)"/><rect x="2" y="250" width="160" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="82" y="284" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">It can see more</text><text x="82" y="304" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">than it needs</text><rect x="178" y="250" width="160" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="258" y="284" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Limit access</text><text x="258" y="304" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">by role</text><path d="M162 289H178" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M82 330V356" stroke="#8a8780" stroke-width="1.5" marker-end="url(#ptp)"/><rect x="2" y="358" width="160" height="78" rx="8" fill="#ffffff" stroke="#c9c6c0" stroke-width="1.25"/><text x="82" y="392" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">Payroll and client</text><text x="82" y="412" text-anchor="middle" font-size="14.5" font-weight="600" fill="#1a1917">files are open</text><rect x="178" y="358" width="160" height="78" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.25"/><text x="258" y="392" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">Lock down and log</text><text x="258" y="412" text-anchor="middle" font-size="14.5" font-weight="500" fill="#24573f">sensitive files</text><path d="M162 397H178" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="4 4"/></svg><figcaption>None of these gaps looks serious on its own. Together they are a way in. Fix any one and the path is broken.</figcaption></figure>
+</div></div></section>
+<section class="blk alt" id="included"><div class="wrap">
+  <div class="label">What's included</div>
+  <h2 class="h2">Six types of penetration test</h2>
+  <p class="intro">You are unlikely to need all six. We start with what would hurt the business most, and test that first.</p>
+  <div class="grid3"><div class="card"><span class="tick">&#10003;</span><h3>External network</h3><p>What can someone on the internet see and get into? This covers remote access, exposed systems and weak sign-in. It is the usual place to start.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Internal network</h3><p>If one laptop or password were stolen, how far could someone get? This shows whether a small problem stays small.</p></div><div class="card"><span class="tick">&#10003;</span><h3>Web applications and APIs</h3><p>Can a customer portal, online shop or booking system be tricked into showing one customer another customer&rsquo;s data?</p></div><div class="card"><span class="tick">&#10003;</span><h3>Cloud and Microsoft 365</h3><p>Are your email, files and cloud systems set up safely? One wrong setting can share far more than you intended.</p></div><div class="card"><span class="tick">&#10003;</span><h3>WiFi</h3><p>Can someone in the car park reach your business systems? Is the guest network really separate?</p></div><div class="card"><span class="tick">&#10003;</span><h3>People and process</h3><p>Would a convincing email or phone call get a password or a payment out of your team? This is agreed with you first, and it is never about blaming staff.</p></div></div>
+</div></section>
+<section class="blk"><div class="wrap"><div class="narrow">
+  <div class="label">Which one do you need?</div>
+  <h2 class="h2">Penetration test, vulnerability scan or risk assessment?</h2>
+  <p class='intro'>These three are often sold as if they were the same thing. They answer different questions.</p>
+  <div class="cmp-wrap"><table class="cmp">
+    <caption>Vulnerability scan, risk assessment and penetration test compared</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Vulnerability scan</th><th scope="col">Risk assessment</th><th scope="col">Penetration test</th></tr></thead>
+    <tbody><tr><th scope="row">The question it answers</th><td>Do we have known weak spots?</td><td>Where is the business most exposed?</td><td>Can someone actually get in?</td></tr><tr><th scope="row">Who does it</th><td>Software, on a schedule</td><td>An adviser, with your team</td><td>A skilled, independent tester</td></tr><tr><th scope="row">What you get</th><td>A list of known weaknesses</td><td>Gaps ranked by business impact, with a plan</td><td>Proof of what was reached, and how to close it</td></tr><tr><th scope="row">When to use it</th><td>All year round</td><td>First, if you have never had a review</td><td>Once the basics are in place</td></tr></tbody>
+  </table></div>
+  <p class='cmp-note'>Never had a security review? Start with a <a href="/cyber-risk-assessment">cyber risk assessment</a>. A penetration test would mostly tell you what a review can find for less.</p>
+</div></div></section>
+<section class="blk dark"><div class="wrap">
+  <div class="label">How it works</div>
+  <h2 class="h2">How a penetration test works</h2>
+  <div class="steps"><div class="step"><h3>Agree the scope</h3><p>We agree what matters most, what will be tested and when, and what is off limits. You get a written scope and a price before you commit.</p></div><div class="step"><h3>Test</h3><p>The testers do their work inside those limits. If they find something critical, you hear about it straight away.</p></div><div class="step"><h3>Explain and fix</h3><p>We go through the findings with you in plain English. Your IT team or ours makes the fixes, in order of risk.</p></div><div class="step"><h3>Retest</h3><p>The testers check that the fixes hold. You are left with a report you can show to anyone who asks.</p></div></div>
+</div></section>
+<section class="blk"><div class="wrap"><div class="narrow">
+  <div class="label">What you receive</div>
+  <h2 class="h2">What a finding looks like in the report</h2>
+  <p class="intro">A report is only useful if you can act on it. Each finding should answer four questions in language a director can follow, with the technical detail behind it for your IT team. This is an invented example.</p>
+  <div class="pt-find">
+    <div class="pt-find-h"><span class="k">Example finding &middot; Fix first</span><h3>A former supplier&rsquo;s login still opens your file server</h3></div>
+    <dl>
+      <div><dt>What we found</dt><dd>An account set up for a supplier three years ago is still active, with a weak password and no second sign-in step.</dd></div>
+      <div><dt>What it means for the business</dt><dd>Anyone who guesses or buys that password can read payroll and client files without setting off an alert.</dd></div>
+      <div><dt>What to do about it</dt><dd>Close the account today. Then review every outside login, and require two-step sign-in on the ones you keep.</dd></div>
+      <div><dt>How you know it is fixed</dt><dd>The tester tries the same route again. The report is updated to show the finding as closed, with the date.</dd></div>
+    </dl>
+  </div>
+</div></div></section>
+<section class="blk alt"><div class="wrap"><div class="split">
+  <div><div class="label">What it's worth</div><h2 class="h2">Proof is worth more than reassurance</h2><p class="intro">Sooner or later, someone outside the business will ask how you know your security works. A recent independent test, with the findings closed, is a strong answer.</p></div>
+  <ul class="vlist"><li><strong>It helps you win and keep customers. </strong>Larger customers and public tenders may ask suppliers for evidence of independent testing. Having it ready keeps the sale moving.</li><li><strong>It puts your money in the right place. </strong>You fix what a tester could really use against you, not what a salesperson says you need.</li><li><strong>It protects the value you have built. </strong>Whether you plan to keep the business, hand it on or sell it, a clean and recent report is one less question about what it is worth.</li></ul>
+</div></div></section>
+<section class="blk"><div class="wrap">
+  <div class="label">Is it right for you?</div>
+  <h2 class="h2">An honest fit check</h2>
+  <div class="fit"><div class="yes"><h3>A good fit if</h3><ul><li>A customer, insurer, auditor or buyer has asked for one</li><li>You have launched or changed a website, portal or application</li><li>You have invested in security and want to know it works</li><li>You are getting the business ready to sell or hand on</li></ul></div><div class="no"><h3>Probably not the right fit if</h3><ul><li>You have never reviewed your security. Start with a <a href="/cyber-risk-assessment">risk assessment</a></li><li>You only want an automated scan. That is a lighter, cheaper job</li><li>You have nobody to make the fixes. Sort out <a href="/fully-managed-cyber">managed security</a> first</li><li>You think you are being attacked now. Go to our <a href="/been-hacked-first-24-hours">first 24 hours guide</a></li></ul></div></div>
+</div></section>
+<section class="blk alt"><div class="wrap"><div class="narrow">
+  <div class="label">Questions owners ask</div>
+  <h2 class="h2">Frequently asked questions</h2>
+  <div class="faq">
+<details><summary><h3>What is penetration testing?</h3></summary><div class="a"><p>Penetration testing, or pen testing, is an authorised attempt to break into a business's systems using the methods a real attacker would use. The aim is to find the weaknesses and fix them before a criminal finds them.</p></div></details>
+<details><summary><h3>How much does a penetration test cost in Ireland?</h3></summary><div class="a"><p>It depends on what is tested. The main factors are the number of systems and applications, how complex they are and how deep the test goes, because most of the cost is the tester's time. One small external test costs far less than a full test of networks, applications and people. We agree the scope first and give you a price before any work begins.</p></div></details>
+<details><summary><h3>How often should we have a penetration test?</h3></summary><div class="a"><p>Once a year is common, plus another after a major change such as a new application, an office move or a new cloud platform. A test shows how things stood on the day, so it works alongside regular scanning and updates and does not replace them. Our <a href="/services">Grow service level</a> includes a yearly independent test.</p></div></details>
+<details><summary><h3>Will it disrupt the business?</h3></summary><div class="a"><p>It should not. Timing and limits are agreed in writing, riskier techniques are kept away from live systems and you have a direct contact throughout. No test is completely free of risk, so we also agree what happens if something reacts unexpectedly.</p></div></details>
+<details><summary><h3>Is penetration testing a legal requirement in Ireland?</h3></summary><div class="a"><p>Not for most businesses. GDPR does not name penetration testing, but Article 32 does expect a process for regularly testing and evaluating your security. Financial firms covered by the EU's DORA rules have specific testing duties, and card payment rules (PCI DSS) can require a test depending on how you take payments. Customer contracts may ask for one too. Check your own obligations with your legal adviser.</p></div></details>
+<details><summary><h3>Who carries out the test?</h3></summary><div class="a"><p>Specialist testers who are independent of the people who run your IT day to day. That matters most if we manage your IT ourselves, because nobody should mark their own work.</p></div></details>
+<details><summary><h3>How do I choose a penetration testing company?</h3></summary><div class="a"><p>Ask five things. Are the testers independent of whoever runs your systems? What qualifications do they hold, such as CREST or OSCP? Is the scope in writing? Can they show you a sample report you can understand? Is a retest included in the price?</p></div></details>
 </div>
+</div></div></section>
+<section class="blk"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related services and guides</h2>
+  <div class="rel"><a class="rc" href="/cyber-risk-assessment"><span class="rk">Cyber security service</span><span class="rt">Cyber Risk Assessment</span><span class="rd">Your real exposure, rated by business impact, with a 90-day roadmap.</span></a><a class="rc" href="/cyber-risk-management"><span class="rk">Pillar guide</span><span class="rt">Cyber Risk Without the Panic</span><span class="rd">A business owner&#x27;s guide to managing cyber risk in five steps, in plain English.</span></a><a class="rc" href="/ma-cyber-due-diligence"><span class="rk">Cyber security service</span><span class="rt">M&amp;A Cyber Due Diligence</span><span class="rd">Know the cyber risk you are buying, and what it costs to fix, before you sign.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Find out what a tester would find.</h2>
+  <p>Book a 20-minute call. We will talk through what needs testing and why, and tell you if something else should come first.</p>
+  <div class="actions"><a class="btn green" href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener">Book a 20-minute call</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-29">29 December 2026</time></p>
+</div></div></section>
 </main>
 <!-- shell:footer -->
 <footer>
@@ -302,7 +361,24 @@
   </div>
 </footer>
 <!-- /shell:footer -->
-
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
 <!-- shell:scripts -->
 <script src="/assets/site.js"></script>
 <!-- /shell:scripts -->
