@@ -157,3 +157,56 @@
     return realFetch.apply(this, arguments);
   };
 })();
+/* dd-adconsent-v1: Meta (Facebook and Instagram) remarketing pixel, only after consent.
+   Nothing loads and no banner shows until META_PIXEL_ID is filled in. Once it is,
+   visitors see a two-button banner; the pixel loads only after "Accept", and the
+   choice is kept in localStorage. "Cookie settings" in the footer reopens it. */
+(function(){
+  var META_PIXEL_ID = ''; /* e.g. '123456789012345' from Meta Events Manager */
+  if (!META_PIXEL_ID) return;
+  var KEY = 'ddit_ad_consent';
+  var choice = null;
+  try { choice = localStorage.getItem(KEY); } catch (e) {}
+  try { if (localStorage.getItem('ddit_optout') === '1') choice = 'no'; } catch (e) {}
+
+  function loadPixel(){
+    if (window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+    /* A completed form (guide, card, calculator result) counts as a Lead. */
+    document.addEventListener('submit', function(){ try { fbq('track', 'Lead'); } catch (x) {} }, true);
+  }
+
+  function save(v){ try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function banner(){
+    if (document.querySelector('.consent')) { document.querySelector('.consent').hidden = false; return; }
+    var b = document.createElement('div');
+    b.className = 'consent';
+    b.setAttribute('role', 'dialog');
+    b.setAttribute('aria-label', 'Cookie choice');
+    b.innerHTML = '<p>May we use a Meta cookie to show you our guides and tools on Facebook and Instagram? '
+      + 'Nothing else changes either way. <a href="/privacy#cookies">Details</a></p>'
+      + '<div class="consent-actions"><button type="button" class="consent-no">No thanks</button>'
+      + '<button type="button" class="consent-yes">Accept</button></div>';
+    b.querySelector('.consent-yes').addEventListener('click', function(){ save('yes'); b.hidden = true; loadPixel(); });
+    b.querySelector('.consent-no').addEventListener('click', function(){ save('no'); b.hidden = true; });
+    document.body.appendChild(b);
+  }
+
+  var base = document.querySelector('.footer-base');
+  if (base) {
+    var s = document.createElement('button');
+    s.type = 'button'; s.className = 'footer-consent'; s.textContent = 'Cookie settings';
+    s.addEventListener('click', banner);
+    base.appendChild(s);
+  }
+
+  if (choice === 'yes') loadPixel();
+  else if (choice !== 'no') banner();
+})();
