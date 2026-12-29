@@ -1,8 +1,6 @@
-"""/penetration-testing: the fuller penetration testing page for Irish and UK owners.
+"""/penetration-testing: penetration testing page for Irish and UK owners.
 
-noindex while the older /pen-testing page is still live, so the two do not
-compete in search. To switch over: drop noindex here, retire pen-testing in
-c_cyber_services.py, redirect /pen-testing in netlify.toml and update the links.
+Replaced /pen-testing on 29 December 2026 (301 in netlify.toml).
 """
 
 STYLE = '''<style>
@@ -99,7 +97,7 @@ FINDING = '''<section class="blk"><div class="wrap"><div class="narrow">
 '''
 
 PAGES = [dict(
-    kind='service', slug='penetration-testing', noindex=True,
+    kind='service', slug='penetration-testing',
     service_name='Penetration Testing', card_kind='Cyber security service', card_title='Penetration Testing in Ireland',
     card_desc='What a penetration test covers, what you get back and when you need one.',
     eyebrow='Outsourced Cyber Security',

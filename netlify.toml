@@ -18,6 +18,12 @@
   force = true
 
 [[redirects]]
+  from = "/pen-testing"
+  to = "/penetration-testing"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/microsoft-solutions"
   to = "/microsoft-365"
   status = 301
