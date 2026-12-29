@@ -43,6 +43,7 @@ PAGES = [dict(
         ]),
         ('Cyber security for owners', 'The controls that matter, what they are worth and how to fund them sensibly.', [
             ('outsourced-cyber', '16 min read', True),
+            ('cyber-security-tips-small-business-ireland', '5 min read', False),
             ('cyber-insurance', '9 min read', False),
             ('true-cost', 'Research', False),
             ('cyber-risk', 'Research', False),

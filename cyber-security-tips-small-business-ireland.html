@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Self-exclusion. Visit any page with ?notme=1 to stop this browser being
+       measured, ?notme=0 to start again. Survives IP and country changes. -->
+  <script>
+    (function(){
+      try {
+        var q = new URLSearchParams(location.search);
+        if (q.has('notme')) {
+          if (q.get('notme') === '0') localStorage.removeItem('ddit_optout');
+          else localStorage.setItem('ddit_optout', '1');
+        }
+        var off = localStorage.getItem('ddit_optout') === '1';
+        if (off) window['ga-disable-G-NRJXMHZ0N7'] = true;
+        // Only when the switch was just used: show a visible confirmation, so it
+        // can be checked on a phone where there is no console to read.
+        if (q.has('notme')) {
+          document.addEventListener('DOMContentLoaded', function(){
+            var n = document.createElement('div');
+            n.setAttribute('role', 'status');
+            n.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:99999;'
+              + 'max-width:92vw;padding:14px 18px;border-radius:10px;font:600 15px/1.4 system-ui,sans-serif;'
+              + 'color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.28);text-align:center;'
+              + 'background:' + (off ? '#2d6a4f' : '#8a1c1c');
+            n.textContent = off
+              ? 'Analytics OFF on this browser. Your visits are no longer counted.'
+              : 'Analytics ON for this browser. Your visits are being counted again.';
+            document.body.appendChild(n);
+            setTimeout(function(){ n.style.transition = 'opacity .6s'; n.style.opacity = '0'; }, 6000);
+            setTimeout(function(){ n.remove(); }, 6800);
+          });
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <!-- HubSpot tracking -->
+  <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/149750315.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-NRJXMHZ0N7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-NRJXMHZ0N7');
+    // Same helper the hand-built pages use, so event names stay consistent.
+    function trackEvent(name, params){ try { gtag('event', name, params || {}); } catch(e){} }
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Security Tips for Small Businesses in Ireland</title>
+  <meta name="description" content="Eight cyber security tips for small businesses in Ireland, in plain English: what to do today, this week and this month, plus a free one-page guide to print." />
+  <link rel="canonical" href="https://dividendit.com/cyber-security-tips-small-business-ireland" />
+  <meta property="og:title" content="Cyber Security Tips for Small Businesses in Ireland" />
+  <meta property="og:description" content="Eight cyber security tips for small businesses in Ireland, in plain English: what to do today, this week and this month, plus a free one-page guide to print." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://dividendit.com/cyber-security-tips-small-business-ireland" />
+  <meta property="og:image" content="https://dividendit.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232d6a4f'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='38' font-weight='bold' fill='%23f8f8f6' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/page.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Cyber security tips for small businesses in Ireland", "description": "Eight cyber security tips for small businesses in Ireland, in plain English: what to do today, this week and this month, plus a free one-page guide to print.", "author": {"@type": "Person", "name": "Ethan Searle", "jobTitle": "Founder, Dividend IT"}, "publisher": {"@type": ["Organization", "ProfessionalService"], "@id": "https://dividendit.com/#org", "name": "Dividend IT", "url": "https://dividendit.com/", "email": "info@dividendit.com", "areaServed": [{"@type": "Country", "name": "Ireland"}, {"@type": "City", "name": "Dublin"}, {"@type": "Country", "name": "United Kingdom"}]}, "datePublished": "2026-12-29", "dateModified": "2026-12-29", "mainEntityOfPage": "https://dividendit.com/cyber-security-tips-small-business-ireland", "url": "https://dividendit.com/cyber-security-tips-small-business-ireland", "image": "https://dividendit.com/og-image.png"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://dividendit.com/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://dividendit.com/insights"}, {"@type": "ListItem", "position": 3, "name": "Managing cyber risk", "item": "https://dividendit.com/cyber-risk-management"}, {"@type": "ListItem", "position": 4, "name": "Cyber security tips", "item": "https://dividendit.com/cyber-security-tips-small-business-ireland"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is the biggest cyber threat to small businesses in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Payment fraud by email. Banking & Payments Federation Ireland names invoice redirection and CEO impersonation as the top threats. In both, someone pretends to be a supplier or your boss and asks for a payment to a new account. See how business email compromise works."}}, {"@type": "Question", "name": "What does the National Cyber Security Centre advise small businesses to do?", "acceptedAnswer": {"@type": "Answer", "text": "It sets out six measures: identify what matters most, keep devices and software up to date, put basic protections in place, turn on multi-factor authentication (two-step sign-in), back up your information, and create long, strong passwords. Its guidance for Irish SMEs is free."}}, {"@type": "Question", "name": "Is there a cyber security grant for small businesses in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Enterprise Ireland has a Cyber Security Review Grant that covers 80% of a €3,000 security review. Check with them that your business qualifies before you book anything. The separate Cyber Security Improvement Grant has closed and won’t reopen."}}, {"@type": "Question", "name": "Is cyber security a legal requirement for small businesses in Ireland?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. If you hold personal data, GDPR says you must protect it, and report a breach that puts people at risk within 72 hours. The EU’s NIS2 rules mostly cover medium and large organisations in critical sectors, with a few smaller ones included. The Irish law behind them, the National Cyber Security Bill 2026, was published on 11 December 2026 and has not been passed yet."}}, {"@type": "Question", "name": "Can a small business manage cyber security without an IT person?", "acceptedAnswer": {"@type": "Answer", "text": "Partly. An owner can bring in the call-back rule, two approvers and two-step sign-in without technical help. Backups that can’t be deleted, and someone watching for attacks at night, usually need an IT provider."}}]}</script>
+<!-- shell:head -->
+<link rel="stylesheet" href="/assets/site.css">
+<!-- /shell:head -->
+</head>
+<body>
+<!-- shell:nav -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand-lockup"><a href="/" class="nav-logo">Dividend <span>IT</span></a><div class="brand-tag">Outsourced Cybersecurity &amp; IT</div></div>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="nav-links">
+
+      <!-- Solutions mega-menu -->
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">What We Do <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <div class="nav-mega-menu">
+
+          <!-- Left col: Cyber Security -->
+          <div class="nav-mega-col">
+            <a href="/outsourced-cyber" class="nav-mega-label">Outsourced Cyber Security</a>
+            <ul>
+              <li><a href="/outsourced-cyber">Overview</a></li>
+              <li><a href="/fully-managed-cyber">Fully Managed Cyber Security</a></li>
+              <li><a href="/co-managed-cyber">Co-Managed Cyber Security</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/iam">Identity &amp; Access Management (IAM)</a></li>
+              <li><a href="/endpoint-security">Endpoint Security</a></li>
+              <li><a href="/network-security">Network Security</a></li>
+              <li><a href="/detection-response">Detection &amp; Response</a></li>
+              <li><a href="/backup-dr">Recover (Backup &amp; DR)</a></li>
+              <li><a href="/governance-cyber">Governance</a></li>
+              <li><a href="/vciso">Virtual CISO (vCISO)</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/cyber-risk-assessment">Cyber Risk Assessment</a></li>
+              <li><a href="/pen-testing">Pen Testing</a></li>
+              <li><a href="/ma-cyber-due-diligence">M&amp;A Cyber Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Middle-right col: Outsourced IT -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/outsourced-it" class="nav-mega-label">Outsourced IT</a>
+            <ul>
+              <li><a href="/outsourced-it">Overview</a></li>
+              <li><a href="/fully-managed-it">Fully Managed IT Support</a></li>
+              <li><a href="/co-managed-it">Co-Managed IT Support</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Services</span>
+            <ul>
+              <li><a href="/service-desk">Service Desk &amp; Admin</a></li>
+              <li><a href="/proactive-pc">Proactive PC Support</a></li>
+              <li><a href="/proactive-server">Proactive Server Support</a></li>
+              <li><a href="/network-wifi">Seamless Network</a></li>
+              <li><a href="/wifi">Seamless WiFi</a></li>
+              <li><a href="/it-procurement">IT Procurement</a></li>
+            </ul>
+            <div class="nav-mega-divider"></div>
+            <span class="nav-mega-sublabel">Advisory</span>
+            <ul>
+              <li><a href="/it-strategy">IT Strategy</a></li>
+              <li><a href="/cio-as-a-service">CIO as a Service</a></li>
+              <li><a href="/it-consulting">IT Consulting &amp; Projects</a></li>
+              <li><a href="/ma-it-strategy">M&amp;A IT Strategy</a></li>
+              <li><a href="/ma-it-due-diligence">M&amp;A Due Diligence</a></li>
+            </ul>
+          </div>
+
+          <!-- Far-right col: Communication & Collaboration -->
+          <div class="nav-mega-col nav-mega-col--right">
+            <a href="/communication-collaboration" class="nav-mega-label">Communication &amp; Collaboration</a>
+            <ul>
+              <li><a href="/communication-collaboration">Overview</a></li>
+              <li><a href="/microsoft-365">Microsoft 365</a></li>
+              <li><a href="/public-cloud">Public Cloud</a></li>
+              <li><a href="/private-cloud">Private Cloud</a></li>
+              <li><a href="/telephony">Telephony</a></li>
+              <li><a href="/crm">CRM</a></li>
+              <li><a href="/ai-for-business">AI for Business</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </li>
+
+      <li><a href="/who-we-serve">Who We Serve</a></li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Tools <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/cost-calculator">Cost Calculator</a></li>
+          <li><a href="/value-calculator">Value Calculator</a></li>
+          <li><a href="/cyber-risk-calculator">Cyber Risk Calculator</a></li>
+          <li><a href="/downtime-calculator">Downtime Calculator</a></li>
+          <li><a href="/ai-automation-calculator">AI Automation Calculator</a></li>
+        </ul>
+      </li>
+      <li class="nav-dd">
+        <button class="nav-dd-trigger" aria-haspopup="true">Insights <svg viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <ul class="nav-dd-menu">
+          <li><a href="/guide">Owner&rsquo;s Guide to Outsourced IT</a></li>
+          <li><a href="/been-hacked-first-24-hours">Been Hacked? The First 24 Hours</a></li>
+          <li><a href="/invoice-fraud">Invoice Fraud Explained</a></li>
+          <li><a href="/insights">All Insights</a></li>
+          <li><a href="/#tools">Calculators</a></li>
+          <li><a href="/#about">About</a></li>
+        </ul>
+      </li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" class="nav-cta">Get a Straight Answer</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- /shell:nav -->
+<main>
+<section class="ar-hero"><div class="wrap"><div class="narrow">
+  <div class="crumbs" role="navigation" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights">Insights</a><span>/</span><a href="/cyber-risk-management">Managing cyber risk</a><span>/</span>Cyber security tips</div>
+  <div class="label">Owner guide</div>
+  <h1>Cyber security tips <em>for small businesses in Ireland</em></h1>
+  <p class="ar-sub">The best cyber security tips for a small business in Ireland are simple. Ring suppliers before you change their bank details, turn on two-step sign-in, keep a backup nobody can delete, let updates install themselves, and agree who to call if something goes wrong. The first one costs nothing, and you can start it today.</p>
+  <div class="ar-meta"><span>By Ethan Searle, Founder</span><span>&middot;</span><span>5 min read</span><span>&middot;</span><span>Updated December 2026</span></div>
+  
+  <div class="toc" role="navigation" aria-label="Contents"><h2>In this article</h2><ol><li><a href="#myth">Do small businesses in Ireland really get hacked?</a></li><li><a href="#tips">What are the best cyber security tips for a small business?</a></li><li><a href="#first">Which cyber security tip should you do first?</a></li><li><a href="#report">Who do you contact after a cyber attack in Ireland?</a></li></ol></div>
+</div></div></section>
+<section class="ar-sec" id="myth"><div class="wrap"><div class="narrow">
+<h2>Do small businesses in Ireland really get hacked?</h2>
+
+<p><strong>Yes, but rarely the way people picture it.</strong> The myth is a genius in a hoodie breaking through your firewall. The reality is usually an email that asks you for money, and looks like it came from someone you know.</p>
+<p>In a survey of Irish SME Association members in February and March 2026, 67% had been targeted by a scam in the previous 12 months. It was a small survey, with 65 replies, but the losses are real. Irish SMEs lost about &euro;18.9 million to email scams over two years, at an average of more than &euro;22,000 a time, according to Banking &amp; Payments Federation Ireland.</p>
+<p>So don&rsquo;t panic, and don&rsquo;t start by buying software. Start with the eight habits below.</p>
+
+</div></div></section>
+<section class="ar-sec" id="tips"><div class="wrap"><div class="narrow">
+<h2>What are the best cyber security tips for a small business?</h2>
+
+<p>These eight tips cover the four things criminals go after: your money, your sign-ins, your systems and your people.</p>
+<figure style="margin:1.5rem auto 2rem;max-width:520px;text-align:center"><svg style="width:100%;height:auto;display:block" viewBox="0 0 360 344" role="img" aria-labelledby="ct-t ct-d" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, Helvetica, Arial, sans-serif"><title id="ct-t">Eight cyber security tips in four groups</title><desc id="ct-d">Money: ring before you pay, and have two people approve. Sign-in: use two-step sign-in, and long, unique passwords. Systems: keep a locked backup, and update automatically. People: make it safe to ask, and write down who to call.</desc><rect x="8" y="8" width="166" height="158" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.5"/><text x="91" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#2d6a4f">Money</text><circle cx="31" cy="70" r="12" fill="#2d6a4f"/><text x="31" y="74.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">1</text><text x="51" y="66" font-size="12.5" fill="#1a1917">Ring before</text><text x="51" y="82" font-size="12.5" fill="#1a1917">you pay</text><circle cx="31" cy="124" r="12" fill="#2d6a4f"/><text x="31" y="128.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">2</text><text x="51" y="120" font-size="12.5" fill="#1a1917">Two people</text><text x="51" y="136" font-size="12.5" fill="#1a1917">approve</text><rect x="186" y="8" width="166" height="158" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.5"/><text x="269" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#2d6a4f">Sign-in</text><circle cx="209" cy="70" r="12" fill="#2d6a4f"/><text x="209" y="74.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">3</text><text x="229" y="66" font-size="12.5" fill="#1a1917">Two-step</text><text x="229" y="82" font-size="12.5" fill="#1a1917">sign-in</text><circle cx="209" cy="124" r="12" fill="#2d6a4f"/><text x="209" y="128.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">4</text><text x="229" y="120" font-size="12.5" fill="#1a1917">Long, unique</text><text x="229" y="136" font-size="12.5" fill="#1a1917">passwords</text><rect x="8" y="178" width="166" height="158" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.5"/><text x="91" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#2d6a4f">Systems</text><circle cx="31" cy="240" r="12" fill="#2d6a4f"/><text x="31" y="244.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">5</text><text x="51" y="236" font-size="12.5" fill="#1a1917">A backup nobody</text><text x="51" y="252" font-size="12.5" fill="#1a1917">can delete</text><circle cx="31" cy="294" r="12" fill="#2d6a4f"/><text x="31" y="298.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">6</text><text x="51" y="290" font-size="12.5" fill="#1a1917">Automatic</text><text x="51" y="306" font-size="12.5" fill="#1a1917">updates</text><rect x="186" y="178" width="166" height="158" rx="8" fill="#e8f4ef" stroke="#2d6a4f" stroke-width="1.5"/><text x="269" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#2d6a4f">People</text><circle cx="209" cy="240" r="12" fill="#2d6a4f"/><text x="209" y="244.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">7</text><text x="229" y="236" font-size="12.5" fill="#1a1917">Make it safe</text><text x="229" y="252" font-size="12.5" fill="#1a1917">to ask</text><circle cx="209" cy="294" r="12" fill="#2d6a4f"/><text x="209" y="298.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">8</text><text x="229" y="290" font-size="12.5" fill="#1a1917">Write down</text><text x="229" y="306" font-size="12.5" fill="#1a1917">who to call</text></svg><figcaption style="font-size:.88rem;color:var(--text-muted);margin-top:.6rem">Eight tips, two for each part of the business that criminals go after.</figcaption></figure>
+<ol>
+<li><strong>Ring before you pay a new account.</strong>
+<ul><li>Confirm every new payee or change of bank details by phone.</li><li>Use a number you already had, never the one in the email.</li></ul></li>
+<li><strong>Put two people on every new payee and large payment.</strong>
+<ul><li>One sets it up and another approves it in the banking app.</li><li>No exceptions for the boss. Fraudsters love to pretend to be the boss.</li></ul></li>
+<li><strong>Turn on two-step sign-in.</strong>
+<ul><li>Start with email, then banking, accounts and remote access.</li><li>Use an app instead of a text message where you can.</li></ul></li>
+<li><strong>Use long passwords, and never the same one twice.</strong>
+<ul><li>The National Cyber Security Centre advises at least 12 characters. A password manager remembers them for you.</li><li>Close a leaver&rsquo;s accounts on their last day.</li></ul></li>
+<li><strong>Keep one backup that nobody can delete.</strong>
+<ul><li>Criminals go for backups first. An <a href="/immutable-backups">immutable backup</a> is one they can&rsquo;t change or wipe.</li><li>Restore something from it regularly. Until you have, you don&rsquo;t know that it works.</li></ul></li>
+<li><strong>Let updates install themselves.</strong>
+<ul><li>Switch on automatic updates for computers, phones and apps.</li><li>Replace anything the maker no longer supports.</li></ul></li>
+<li><strong>Make it safe to ask, &ldquo;Is this real?&rdquo;</strong>
+<ul><li>In the same survey, 53% had no fraud guidelines or staff training. Ten minutes at a team meeting is a start.</li><li>Tell people they will never be in trouble for pausing a payment or owning up to a click.</li></ul></li>
+<li><strong>Write down who to call.</strong>
+<ul><li>Your bank&rsquo;s fraud line, your IT provider and your insurer.</li><li>Keep it on paper. Our <a href="/payment-fraud-check#card">first-hour fraud card</a> has the blanks ready to fill in.</li></ul></li>
+</ol>
+<div class="note"><p><strong>Print it for the office wall.</strong> <a href="/assets/downloads/cyber-security-tips-small-business-ireland.pdf" target="_blank" rel="noopener" onclick="trackEvent('file_download',{file:'cyber-tips-pdf'})">Open the one-page guide (PDF)</a>. No form to fill in.</p></div>
+
+</div></div></section>
+<section class="ar-sec" id="first"><div class="wrap"><div class="narrow">
+<h2>Which cyber security tip should you do first?</h2>
+
+<p>Start with the call-back rule. It needs no technology, and you can bring it in today. Then work down this table.</p>
+<div class="tbl-wrap"><table class="cmp" style="table-layout:fixed"><colgroup><col style="width:20%"><col style="width:44%"><col style="width:36%"></colgroup>
+<tr><th>When</th><th>What to do</th><th>What it helps stop</th></tr>
+<tr><td>Today</td><td>Call-back rule, two approvers, list of who to call</td><td>Money going to the wrong account</td></tr>
+<tr><td>This week</td><td>Two-step sign-in, leavers&rsquo; accounts closed, automatic updates</td><td>Someone getting into your email and files</td></tr>
+<tr><td>This month</td><td>Password manager, locked backup with a test restore, team talk</td><td>A bad day turning into a lost month</td></tr>
+</table></div>
+<p>Once these are in place, <a href="/cyber-risk-management">our guide to managing cyber risk</a> shows you how to decide what else is worth paying for. If nobody in the business has time to keep on top of it, see <a href="/outsourced-cyber">what outsourced cyber security covers</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="report"><div class="wrap"><div class="narrow">
+<h2>Who do you contact after a cyber attack in Ireland?</h2>
+
+<p>If money has moved, ring your bank first. The sooner it knows, the better the chance of stopping the payment.</p>
+<ol>
+<li><strong>Your bank&rsquo;s fraud team,</strong> by phone, to try to recall the payment.</li>
+<li><strong>Your IT provider,</strong> to shut the attacker out and keep the evidence.</li>
+<li><strong>Your local Garda station.</strong> Bring copies of the emails and the account details.</li>
+<li><strong>Your insurer,</strong> before you agree to any large repair costs.</li>
+<li><strong>The Data Protection Commission,</strong> within 72 hours of becoming aware, if the breach puts people&rsquo;s personal data at risk.</li>
+</ol>
+<p>For the full list, see <a href="/been-hacked-first-24-hours">what to do in the first 24 hours</a>.</p>
+
+</div></div></section>
+<section class="ar-sec" id="faq"><div class="wrap"><div class="narrow"><h2>Frequently asked questions</h2><div class="faq">
+<details><summary><h3>What is the biggest cyber threat to small businesses in Ireland?</h3></summary><div class="a"><p>Payment fraud by email. Banking &amp; Payments Federation Ireland names invoice redirection and CEO impersonation as the top threats. In both, someone pretends to be a supplier or your boss and asks for a payment to a new account. See <a href="/business-email-compromise">how business email compromise works</a>.</p></div></details>
+<details><summary><h3>What does the National Cyber Security Centre advise small businesses to do?</h3></summary><div class="a"><p>It sets out six measures: identify what matters most, keep devices and software up to date, put basic protections in place, turn on multi-factor authentication (two-step sign-in), back up your information, and create long, strong passwords. Its guidance for Irish SMEs is free.</p></div></details>
+<details><summary><h3>Is there a cyber security grant for small businesses in Ireland?</h3></summary><div class="a"><p>Enterprise Ireland has a Cyber Security Review Grant that covers 80% of a &euro;3,000 security review. Check with them that your business qualifies before you book anything. The separate Cyber Security Improvement Grant has closed and won&rsquo;t reopen.</p></div></details>
+<details><summary><h3>Is cyber security a legal requirement for small businesses in Ireland?</h3></summary><div class="a"><p>Partly. If you hold personal data, GDPR says you must protect it, and report a breach that puts people at risk within 72 hours. The EU&rsquo;s NIS2 rules mostly cover medium and large organisations in critical sectors, with a few smaller ones included. The Irish law behind them, the National Cyber Security Bill 2026, was published on 11 December 2026 and has not been passed yet.</p></div></details>
+<details><summary><h3>Can a small business manage cyber security without an IT person?</h3></summary><div class="a"><p>Partly. An owner can bring in the call-back rule, two approvers and two-step sign-in without technical help. Backups that can&rsquo;t be deleted, and someone watching for attacks at night, usually need an IT provider.</p></div></details>
+</div></div></div></section>
+<section class="ar-sec"><div class="wrap"><div class="narrow"><h2>Sources</h2><ol class="sources"><li><a href="https://bpfi.ie/almost-e19-million-lost-by-smes-to-email-related-scams-over-the-past-two-years-fraudsmart/" target="_blank" rel="noopener">Banking &amp; Payments Federation Ireland (FraudSMART), Almost &euro;19 million lost by SMEs to email-related scams over the past two years (27 March 2026)</a></li><li><a href="https://sme.ncsc.gov.ie/advice" target="_blank" rel="noopener">National Cyber Security Centre, Advice on cyber security measures for Irish SMEs</a></li><li><a href="https://garda.ie/en/crime/cyber-crime/" target="_blank" rel="noopener">An Garda S&iacute;och&aacute;na, Cyber crime</a></li><li><a href="https://www.dataprotection.ie/organisations/know-your-obligations/breach-notification" target="_blank" rel="noopener">Data Protection Commission, Breach notification</a></li><li><a href="https://www.enterprise-ireland.com/en/supports/cyber-security-review-grant" target="_blank" rel="noopener">Enterprise Ireland, Cyber Security Review Grant</a></li><li><a href="https://ncsc.gov.ie/ncc-ie/grants_for_SMEs/" target="_blank" rel="noopener">National Cyber Security Centre, Cyber Security Improvement Grant (closed)</a></li><li><a href="https://www.ncsc.gov.ie/nis2/FAQ/" target="_blank" rel="noopener">National Cyber Security Centre, NIS2 frequently asked questions</a></li><li><a href="https://www.arthurcox.com/knowledge/ireland-publishes-its-national-cyber-security-bill-2026/" target="_blank" rel="noopener">Arthur Cox, Ireland publishes its National Cyber Security Bill 2026</a></li></ol></div></div></section>
+<section class="blk alt"><div class="wrap">
+  <div class="label">Keep reading</div>
+  <h2 class="h2">Related guides and services</h2>
+  <div class="rel"><a class="rc" href="/payment-fraud-check"><span class="rk">Tool</span><span class="rt">Payment Fraud Check</span><span class="rd">Ten questions on how easy it would be to steal a payment from your business.</span></a><a class="rc" href="/cyber-risk-management"><span class="rk">Pillar guide</span><span class="rt">Cyber Risk Without the Panic</span><span class="rd">A business owner&#x27;s guide to managing cyber risk in five steps, in plain English.</span></a><a class="rc" href="/outsourced-cyber"><span class="rk">Pillar guide</span><span class="rt">Cyber Security for Small Business: The Owner&#x27;s Guide</span><span class="rd">What actually goes wrong, the controls that matter, and when to outsource.</span></a></div>
+</div></section>
+<section class="cta-band"><div class="wrap">
+  <h2>Would a fake invoice get past your business?</h2>
+  <p>Ten questions, about three minutes. You&rsquo;ll see where a payment could be diverted and what to fix first.</p>
+  <div class="actions"><a class="btn green" href="/payment-fraud-check#check">Take the free payment fraud check</a></div>
+</div></section>
+<section class="byline"><div class="wrap"><div class="narrow">
+  <p class="byline-who">Written by <span class="byline-name">Ethan Searle</span>, Founder, Dividend IT</p>
+  <p class="byline-bio">Founder of Dividend IT. Previously scaled and exited a €4 million outsourced IT and cybersecurity company.</p>
+  <p class="byline-dates">Published <time datetime="2026-12-29">29 December 2026</time></p>
+</div></div></section>
+</main>
+<!-- shell:footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo">Dividend <span>IT</span></a>
+      <div class="footer-tagline">Outsourced Cybersecurity &amp; IT for business owners</div>
+      <a href="mailto:info@dividendit.com" class="footer-mail">info@dividendit.com</a>
+      <a href="https://calendly.com/dividendit/an-honest-read-on-your-it" target="_blank" rel="noopener" class="footer-cta">Book a 20 minute call</a>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>What we do</h4>
+        <a href="/outsourced-cyber">Outsourced Cybersecurity</a>
+        <a href="/outsourced-it">Outsourced IT</a>
+        <a href="/communication-collaboration">Communication &amp; Collaboration</a>
+        <a href="/outsourced-it-cost">What outsourced IT costs</a>
+        <a href="/services">All services</a>
+      </div>
+      <div class="footer-col">
+        <h4>Where we work</h4>
+        <a href="/it-support-dublin">Dublin</a>
+        <a href="/it-support-limerick">Limerick</a>
+        <a href="/it-support-shannon">Shannon</a>
+        <a href="/it-support-ennis-shannon">Ennis &amp; Clare</a>
+        <a href="/it-support-galway">Galway</a>
+        <a href="/it-support-london">London</a>
+        <a href="/it-support-edinburgh">Edinburgh</a>
+        <a href="/it-support-winchester">Winchester</a>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <a href="/guide">Owner&rsquo;s Guide</a>
+        <a href="/insights">Insights</a>
+        <a href="/cost-calculator">Cost Calculator</a>
+        <a href="/value-calculator">Value Calculator</a>
+        <a href="/cyber-risk-calculator">Cyber Risk Calculator</a>
+        <a href="/downtime-calculator">Downtime Calculator</a>
+        <a href="/ai-automation-calculator">AI Automation Calculator</a>
+        <a href="/business-continuity-plan">Continuity Plan Template</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/who-we-serve">Who We Serve</a>
+        <a href="/where-we-work">Where We Work</a>
+        <a href="/contact">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-base">
+    <span>&copy; 2026 Dividend IT</span>
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
+<!-- /shell:footer -->
+<script>
+(function(){
+  if (typeof trackEvent !== 'function') return;
+  var hit = {};
+  window.addEventListener('scroll', function(){
+    var d = document.documentElement;
+    var h = Math.max(d.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+    if (h <= 0) return;
+    var pct = (window.scrollY / h) * 100;
+    [50, 75, 90].forEach(function(m){
+      if (pct >= m && !hit[m]) {
+        hit[m] = true;
+        trackEvent('scroll_depth', { page_id: location.pathname, percent: m });
+      }
+    });
+  }, { passive: true });
+})();
+</script>
+<!-- shell:scripts -->
+<script src="/assets/site.js"></script>
+<!-- /shell:scripts -->
+</body>
+</html>

@@ -263,12 +263,16 @@ def mid_cta(p):
 '''
 
 
-def cta_band(h, p, secondary=None):
+def cta_band(h, p, secondary=None, primary=None):
+    """Closing band. `primary` is an on-site (label, href) that replaces the
+    call booking button, for a page whose next step is a tool, not a call."""
     sec = f'<a class="link-arrow" href="{secondary[1]}">{e(secondary[0])}</a>' if secondary else ''
+    btn = (f'<a class="btn green" href="{primary[1]}">{e(primary[0])}</a>' if primary else
+           f'<a class="btn green" href="{CAL}" target="_blank" rel="noopener">Book a 20-minute call</a>')
     return f'''<section class="cta-band"><div class="wrap">
   <h2>{h}</h2>
   <p>{p}</p>
-  <div class="actions"><a class="btn green" href="{CAL}" target="_blank" rel="noopener">Book a 20-minute call</a>{sec}</div>
+  <div class="actions">{btn}{sec}</div>
 </div></section>
 '''
 
@@ -482,7 +486,7 @@ def build_article(p, cards):
 ''')
     o.append(cta_band(p.get('cta_h', 'Want a straight answer on your exposure?'),
                       p.get('cta_p', 'Twenty minutes with someone who will tell you what is working, what is exposed, and what to fix first. No jargon, no obligation.'),
-                      p.get('cta_secondary')))
+                      p.get('cta_secondary'), p.get('cta_primary')))
     o.append(byline(p['slug']))
     o.append(TAIL)
     return ''.join(o)

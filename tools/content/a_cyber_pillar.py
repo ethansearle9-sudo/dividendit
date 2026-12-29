@@ -80,7 +80,7 @@ PAGES = [dict(
 <p><strong>Explore the services:</strong> <a href="/fully-managed-cyber">Fully managed</a> &middot; <a href="/co-managed-cyber">Co-managed</a> &middot; <a href="/iam">Identity and access</a> &middot; <a href="/endpoint-security">Endpoint security</a> &middot; <a href="/network-security">Network security</a> &middot; <a href="/detection-response">Detection and response</a> &middot; <a href="/backup-dr">Backup and recovery</a> &middot; <a href="/governance-cyber">Governance</a> &middot; <a href="/vciso">Virtual CISO</a> &middot; <a href="/cyber-risk-assessment">Risk assessment</a> &middot; <a href="/pen-testing">Penetration testing</a> &middot; <a href="/ma-cyber-due-diligence">M&amp;A cyber due diligence</a></p>
 '''),
         ('this-month', 'Five things to do this month', '''
-<p>Whether or not you ever work with us, these five actions close the most common gaps.</p>
+<p>Whether or not you ever work with us, these five actions close the most common gaps. For a version to print for the team, see our <a href="/cyber-security-tips-small-business-ireland">cyber security tips for small businesses in Ireland</a>.</p>
 <ul class="check">
 <li><strong>Turn on multi-factor sign-in for every email account,</strong> starting with directors and finance. Check that nobody has been left out.</li>
 <li><strong>Agree a call-back rule for bank detail changes.</strong> Any request to change where money goes is confirmed by phone, on a number you already had, before a cent moves.</li>

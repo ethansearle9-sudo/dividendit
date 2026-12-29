@@ -23,7 +23,7 @@ GROUPS = [
     ('Owner guides and research', lambda s: s in (
         'guide', 'exit-value', 'succession', 'startup-survival', 'own-vs-rent-compute', 'true-cost',
         'cyber-risk', 'how-to-value-a-business-ireland', 'increase-business-value-before-selling',
-        'do-i-need-an-it-manager', 'outsourced-it-cost', 'insights')),
+        'do-i-need-an-it-manager', 'cyber-security-tips-small-business-ireland', 'outsourced-it-cost', 'insights')),
     ('Cyber incidents and fraud', lambda s: s in (
         'been-hacked-first-24-hours', 'signs-your-business-has-been-hacked', 'invoice-fraud',
         'how-to-spot-a-phishing-email', 'email-interception-man-in-the-middle', 'cyber-insurance')),
