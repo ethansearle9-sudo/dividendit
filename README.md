@@ -39,7 +39,8 @@ Open `https://dividendit.com/notme` once in each browser that should not be coun
 HubSpot then ignore it, wherever it connects from. `/notme?off=1` undoes it.
 Deploy previews and automated browsers are never counted.
 
-To test a tracked link from an excluded browser, add `testvisit=1` to it: that tab is counted until it is closed.
+To test a tracked link from an excluded browser, add `testvisit=1` to it: that one page is
+counted, and pages opened from it are not.
 
 The check is `_shell/analytics.html`, which `tools/shell.js` puts into every page on deploy. The lasting cookie is
 set by `netlify/edge-functions/notme.js`, because Safari deletes anything a script stores after 7 days.
